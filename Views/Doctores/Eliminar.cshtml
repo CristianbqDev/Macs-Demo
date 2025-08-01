@@ -1,0 +1,291 @@
+﻿@model Nutriciones.Web.ViewModels.DoctorViewModel
+
+@{
+    ViewBag.Title = "Eliminar Doctor";
+}
+
+@Scripts.Render("~/bundles/jquery")
+
+
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-8">
+        <h2>Doctores</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">Inicio</a>
+            </li>
+            <li class="active">
+                <strong>Eliminar</strong>
+            </li>
+
+        </ol>
+
+    </div>
+    <div class="col-sm-4">
+        <div class="title-action">
+            @Html.ActionLink("Volver a la Lista", "Index", "Doctores", null, new { @class = "btn btn-primary" })
+
+        </div>
+    </div>
+</div>
+
+
+
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+
+                <div class="form-horizontal">
+
+                    @using (Html.BeginForm())
+                    {
+
+                        @Html.AntiForgeryToken()
+                        @Html.ValidationSummary(true)
+                        @Html.HiddenFor(model => model.DoctorId)
+                        @Html.HiddenFor(moddel => moddel.RowVersion)
+                        @Html.HiddenFor(moddel => moddel.Activo)
+                        @Html.HiddenFor(moddel => moddel.DoctoresEspecialidades)
+                        @Html.HiddenFor(moddel => moddel.DoctoresPrestadores)
+
+                        <div class="ibox">
+                            <div class="ibox-title">
+                                <h5>Datos Doctor(a)</h5>
+                                <div class="ibox-tools">
+                                    <a class="collapse-link">
+                                        <i class="fa fa-chevron-up"></i>
+                                    </a>
+                                    <a class="fullscreen-link">
+                                        <i class="fa fa-expand"></i>
+                                    </a>
+
+                                </div>
+                            </div>
+                            <div class="ibox-content">
+
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Cedula, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.Cedula, new { htmlAttributes = new { data_mask = "999-9999999-9" }, })
+                                        @Html.ValidationMessageFor(model => model.Cedula)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Nombres, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.Nombres)
+                                        @Html.ValidationMessageFor(model => model.Nombres)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Apellidos, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.Apellidos)
+                                        @Html.ValidationMessageFor(model => model.Apellidos)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Correo, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.Correo)
+                                        @Html.ValidationMessageFor(model => model.Correo)
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Celular, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.Celular, new { htmlAttributes = new { data_mask = "(999)-999-9999" }, })
+                                        @Html.ValidationMessageFor(model => model.Celular)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Telefono, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.Telefono, new { htmlAttributes = new { data_mask = "(999)-999-9999" }, })
+                                        @Html.ValidationMessageFor(model => model.Telefono)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Direccion, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.Direccion)
+                                        @Html.ValidationMessageFor(model => model.Direccion)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Residente, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.Residente)
+                                        @Html.ValidationMessageFor(model => model.Residente)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Firma, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        <input type="file" name="FirmaFile">
+                                        @if (Model != null && Model.Firma != null)
+                                        {
+                                            <img src="@Url.Content(Model.Firma)" height="100" multiple />
+                                        }
+                                    </div>
+                                </div>
+
+
+                                <div class="ibox collapsed">
+                                    <div class="ibox-title">
+                                        <h5>Especialidades</h5>
+                                        <div class="ibox-tools">
+                                            <a class="collapse-link">
+                                                <i class="fa fa-chevron-up"></i>
+                                            </a>
+                                            <a class="fullscreen-link">
+                                                <i class="fa fa-expand"></i>
+                                            </a>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="ibox-content">
+                                        <div class="form-group">
+                                            <div class="col-md-12" id="replaceEspecialidades">
+                                                @{ Html.RenderAction("_PartialEspecialidades", "Doctores", new { }); }
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="ibox collapsed">
+                                    <div class="ibox-title">
+                                        <h5>Prestadores</h5>
+                                        <div class="ibox-tools">
+                                            <a class="collapse-link">
+                                                <i class="fa fa-chevron-up"></i>
+                                            </a>
+                                            <a class="fullscreen-link">
+                                                <i class="fa fa-expand"></i>
+                                            </a>
+
+                                        </div>
+                                    </div>
+
+                                    <div class="ibox-content">
+                                        <div class="form-group" style="height:80px;">
+                                            <div class="col-md-12" id="replacePrestadores">
+                                                @{ Html.RenderAction("_PartialPrestadores", "Doctores", new { }); }
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+
+
+                                <div class="form-group ">
+                                    <div class="col-md-12">
+                                        <div class="pull-right">
+                                            @Html.ActionLink("Cancelar", "Doctores", null, new { @class = "btn btn-white" })
+                                            <input type="submit" value="Eliminar" class="btn btn-primary" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                                                    }
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="modal inmodal" id="myModal" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog">
+            <div id='myModalContent'></div>
+        </div>
+    </div>
+
+    @section Styles {
+
+        @Styles.Render("~/plugins/jasnyBootstrapStyles")
+        @Styles.Render("~/plugins/dataPickerStyles")
+        @Styles.Render("~/Content/plugins/chosen/chosenStyles")
+
+    }
+
+    @section Scripts {
+        @Scripts.Render("~/plugins/dataPicker")
+        @Scripts.Render("~/plugins/jasnyBootstrap")
+        @Scripts.Render("~/plugins/chosen")
+
+        <script type="text/javascript">
+
+
+        function bindForm(dialog) {
+
+            $('form', dialog).submit(function () {
+                $.ajax({
+                    url: this.action,
+                    type: this.method,
+                    data: $(this).serialize(),
+                    success: function (result) {
+                        if (result.success) {
+                            $('#myModal').modal('hide');
+
+                            var partial = result.url.substring(0, result.url.lastIndexOf('?') + 1);
+                            if (result.url == "/Doctores/_PartialEspecialidades") {
+                                $('#replaceEspecialidades').load(result.url);
+                            }
+                            else if (result.url == "/Doctores/_PartialPrestadores") {
+                                $('#replacePrestadores').load(result.url);
+                            }
+                            else {
+                                $('#replacetarget').load(result.url);
+                            }
+
+
+                            //  Load data from the server and place the returned HTML into the matched element
+                        } else {
+                            $('#myModalContent').html(result);
+                            bindForm(dialog);
+                        }
+                    }
+                });
+                return false;
+            });
+
+        };
+
+        $(document).ready(function () {
+
+
+
+            var config = {
+                '.chosen-select': {},
+                '.chosen-select-deselect': { allow_single_deselect: true },
+                '.chosen-select-no-single': { disable_search_threshold: 10 },
+                '.chosen-select-no-results': { no_results_text: 'Oops, nothing found!' },
+                '.chosen-select-width': { width: "95%" }
+            }
+
+            for (var selector in config) {
+                $(selector).chosen(config[selector]);
+            }
+
+        });
+
+
+        </script>
+    }
+

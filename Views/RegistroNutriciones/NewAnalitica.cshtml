@@ -1,0 +1,58 @@
+﻿
+
+@using Nutriciones.Web.Helpers
+@model Nutriciones.Web.ViewModels.NutricionAnaliticaViewModel
+
+
+
+    <tr id="analitica_@Model.Id">
+
+        <td>
+
+            @Html.Hidden("Analiticas.index", Model.Id)
+            @Html.Hidden("Analiticas[" + @Model.Id + "].NutricionAnaliticaId", Model.NutricionAnaliticaId)
+            @Html.Hidden("Analiticas[" + @Model.Id + "].NutricionId", Model.NutricionId)
+            @Html.Hidden("Analiticas[" + @Model.Id + "].Id")
+
+
+
+            @Html.DropDownList("Analiticas[" + @Model.Id + "].AnaliticaId", new SelectList(ViewBag.analiticas, "Value", "Text", Model.AnaliticaId), "Seleccione ", new { @class = "form-control chosen-select dropup" })
+            @Html.ValidationMessageFor(model => model.AnaliticaId)
+
+
+        </td>
+        <td>
+            @Html.TextBox("Analiticas[" + @Model.Id + "].Valor", Model.Valor, new { @class = "form-control", @style = "width:100%;" })
+            @Html.ValidationMessageFor(model => model.Valor)
+        </td>
+        <td>
+            @Html.DropDownList("Analiticas[" + @Model.Id + "].UnidadId", new SelectList(ViewBag.unidadesComp, "Value", "Text", Model.UnidadId), new { @class = "form-control" })
+            @Html.ValidationMessageFor(model => model.UnidadId)
+            @*@Html.TextBox("Analiticas[" + @Model.Id + "].UnidadDes", Model.UnidadDes, new { @class = "form-control", @style = "width:100%;" })
+                @Html.ValidationMessageFor(model => model.UnidadDes)*@
+        </td>
+        <td>
+            <div class="pull-right">
+                <a class="btn-bitbucket pull-right fa fa-trash EliminarAnalitica" title="Eliminar" data-original-title="Default tooltip" data-toggle="tooltip" data-id="analitica_@Model.Id"></a>
+            </div>
+
+        </td>
+    </tr>
+
+
+<script type="text/javascript">
+                                                   var config = {
+                '.chosen-select': { width: "100%" },
+                '.chosen-select-deselect': { allow_single_deselect: true },
+                '.chosen-select-no-single': { disable_search_threshold: 10 },
+                '.chosen-select-no-results': { no_results_text: 'Oops, nothing found!' },
+                '.chosen-select-width': { width: "95%" },
+
+                                                                }
+
+                                                   for (var selector in config) {
+                                                       $(selector).chosen(config[selector]);
+                                                       //$(selector).next().find(".chosen-drop").addClass("dropup");
+                                                   }
+
+ </script>

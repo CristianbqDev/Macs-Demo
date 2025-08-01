@@ -1,0 +1,1230 @@
+﻿@model Nutriciones.Web.ViewModels.CitasViewModel
+
+@{
+    ViewBag.Title = "Consulta";
+}
+
+@Scripts.Render("~/bundles/jquery")
+
+
+@using (Html.BeginForm())
+{
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-8">
+        <h2>Consuta</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">Inicio</a>
+            </li>
+            <li>
+                <a>Citas</a>
+            </li>
+            <li class="active">
+                <strong>Consulta</strong>
+            </li>
+
+        </ol>
+
+    </div>
+    <div class="col-sm-4">
+
+        <div class="title-action">
+            <input type="submit" value="Guardar" class="btn btn-primary" />
+            @Html.ActionLink("Volver a la Lista", "Index","Citas",null, new { @class = "btn btn-primary" })
+          
+        </div>
+    </div>
+</div>
+
+
+
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="tabs-container">
+                <div class="tabs-right">
+                    <ul class="nav nav-tabs">
+                        <li class="active"><a data-toggle="tab" href="#tab-1"><i class="fa fa-user"></i>Paciente</a></li>
+                        <li id="tab2" class=""><a data-toggle="tab" href="#tab-2"><i class="fa fa-briefcase"></i> <span> Datos Cita</span></a></li>
+                        <li id="tab3" class=""><a data-toggle="tab" href="#tab-3"><i class="fa fa-briefcase"></i> <span> Antecedentes</span></a></li>
+                        <li id="tab4" class=""><a data-toggle="tab" href="#tab-4"><i class="fa fa-briefcase"></i> <span> Examenes Físicos</span></a></li>
+                        <li id="tab5" class=""><a data-toggle="tab" href="#tab-5"><i class="fa fa-briefcase"></i> <span> Examenes de Sistemas</span></a></li>
+                        <li id="tab6" class=""><a data-toggle="tab" href="#tab-6"><i class="fa fa-briefcase"></i> <span> Conclusión Diagnostica</span></a></li>
+                        <li id="tab7" class=""><a data-toggle="tab" href="#tab-7"><i class="fa fa-briefcase"></i> <span> Recetas</span></a></li>
+                        <li id="tab8" class=""><a data-toggle="tab" href="#tab-8"><i class="fa fa-briefcase"></i> <span> Estudios</span></a></li>
+                        <li id="tab9" class=""><a data-toggle="tab" href="#tab-9"><i class="fa fa-briefcase"></i> <span> Archivos</span></a></li>
+                    </ul>
+
+
+    <div class="form-horizontal">
+        @Html.AntiForgeryToken()
+        @Html.ValidationSummary(true)
+        @Html.HiddenFor(model => model.Paciente.PacienteId)
+        @Html.HiddenFor(model => model.PacienteId)
+        @Html.HiddenFor(model => model.CitaId)
+        @Html.HiddenFor(model => model.Paciente.Antecedente.AntecedenteId)
+        @Html.HiddenFor(model => model.ExamenFisico.ExamenFisicoId)
+        @Html.HiddenFor(model => model.ExamenSistema.ExamenSistemaId)
+        @Html.HiddenFor(model => model.RowVersion)
+        @Html.HiddenFor(model => model.Activo)
+
+
+
+        <div class="tab-content ">
+            <div id="tab-1" class="tab-pane active">
+                <div class="panel-body">
+                    <div class="col-xs-12">
+                        <div class="animated fadeInDown">
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.Paciente.CedulaPasaporte, new { @class = "control-label col-md-2" })
+                                <div class="col-md-10">
+                                    @Html.EditorFor(model => model.Paciente.CedulaPasaporte)
+                                    @Html.ValidationMessageFor(model => model.Paciente.CedulaPasaporte)
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.Paciente.Nombres, new { @class = "control-label col-md-2" })
+                                <div class="col-md-10">
+                                    @Html.EditorFor(model => model.Paciente.Nombres)
+                                    @Html.ValidationMessageFor(model => model.Paciente.Nombres)
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.Paciente.Apellidos, new { @class = "control-label col-md-2" })
+                                <div class="col-md-10">
+                                    @Html.EditorFor(model => model.Paciente.Apellidos)
+                                    @Html.ValidationMessageFor(model => model.Paciente.Apellidos)
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.Paciente.Correo, new { @class = "control-label col-md-2" })
+                                <div class="col-md-10">
+                                    @Html.EditorFor(model => model.Paciente.Correo)
+                                    @Html.ValidationMessageFor(model => model.Paciente.Correo)
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.Paciente.Celular, new { @class = "control-label col-md-2" })
+                                <div class="col-md-10">
+                                    @Html.EditorFor(model => model.Paciente.Celular)
+                                    @Html.ValidationMessageFor(model => model.Paciente.Celular)
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.Paciente.Telefono, new { @class = "control-label col-md-2" })
+                                <div class="col-md-10">
+                                    @Html.EditorFor(model => model.Paciente.Telefono)
+                                    @Html.ValidationMessageFor(model => model.Paciente.Telefono)
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.Paciente.FechaNacimiento, new { @class = "control-label col-md-2" })
+                                <div class="col-md-10">
+                                    @Html.EditorFor(model => model.Paciente.FechaNacimiento, new { htmlAttributes = new { data_mask = "99/99/9999" }, })
+                                    <span class="help-block">dd/mm/yyyy</span>
+                                    @Html.ValidationMessageFor(model => model.Paciente.FechaNacimiento)
+                                </div>
+                            </div>
+
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.Paciente.Direccion, new { @class = "control-label col-md-2" })
+                                <div class="col-md-10">
+                                    @Html.EditorFor(model => model.Paciente.Direccion)
+                                    @Html.ValidationMessageFor(model => model.Paciente.Direccion)
+                                </div>
+                            </div>
+
+                            <div class="ibox collapsed">
+                                <div class="ibox-title">
+                                    <h5>Responsable (si es menor)</h5>
+                                    <div class="ibox-tools">
+                                        <a class="collapse-link">
+                                            <i class="fa fa-chevron-up"></i>
+                                        </a>
+                                        <a class="fullscreen-link">
+                                            <i class="fa fa-expand"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="ibox-content">
+
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.Paciente.ResponsableCedula, new { @class = "control-label col-md-2" })
+                                        <div class="col-md-10">
+                                            @Html.EditorFor(model => model.Paciente.ResponsableCedula)
+                                            @Html.ValidationMessageFor(model => model.Paciente.ResponsableCedula)
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.Paciente.ResponsableNombre, new { @class = "control-label col-md-2" })
+                                        <div class="col-md-10">
+                                            @Html.EditorFor(model => model.Paciente.ResponsableNombre)
+                                            @Html.ValidationMessageFor(model => model.Paciente.ResponsableNombre)
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="ibox collapsed">
+                                <div class="ibox-title">
+                                    <h5>Datos Medicos</h5>
+                                    <div class="ibox-tools">
+                                        <a class="collapse-link">
+                                            <i class="fa fa-chevron-up"></i>
+                                        </a>
+                                        <a class="fullscreen-link">
+                                            <i class="fa fa-expand"></i>
+                                        </a>
+
+                                    </div>
+                                </div>
+
+
+                                <div class="ibox-content">
+
+                                    <div class="form-group">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.Paciente.ArsId, new { @class = "control-label col-md-2" })
+                                            <div class="col-md-10">
+                                                @Html.DropDownListFor(model => model.Paciente.ArsId.Value, (IEnumerable<SelectListItem>)ViewBag.ars, "Seleccione una opción", new { @class = "form-control chosen-select" })
+                                                @Html.ValidationMessageFor(model => model.Paciente.ArsId)
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.Paciente.PlanAfiliado, new { @class = "control-label col-md-2" })
+                                            <div class="col-md-10">
+                                                @Html.EditorFor(model => model.Paciente.PlanAfiliado)
+                                                @Html.ValidationMessageFor(model => model.Paciente.PlanAfiliado)
+                                            </div>
+                                        </div>
+
+
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="ibox collapsed">
+                                <div class="ibox-title">
+                                    <h5>Contacto Emergencia</h5>
+                                    <div class="ibox-tools">
+                                        <a class="collapse-link">
+                                            <i class="fa fa-chevron-up"></i>
+                                        </a>
+                                        <a class="fullscreen-link">
+                                            <i class="fa fa-expand"></i>
+                                        </a>
+
+                                    </div>
+                                </div>
+
+
+                                <div class="ibox-content">
+
+                                    <div class="form-group">
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.Paciente.CtoNombre, new { @class = "control-label col-md-2" })
+                                            <div class="col-md-10">
+                                                @Html.EditorFor(model => model.Paciente.CtoNombre)
+                                                @Html.ValidationMessageFor(model => model.Paciente.CtoNombre)
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.Paciente.CtoApodo, new { @class = "control-label col-md-2" })
+                                            <div class="col-md-10">
+                                                @Html.EditorFor(model => model.Paciente.CtoApodo)
+                                                @Html.ValidationMessageFor(model => model.Paciente.CtoApodo)
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.Paciente.CtoCelular, new { @class = "control-label col-md-2" })
+                                            <div class="col-md-10">
+                                                @Html.EditorFor(model => model.Paciente.CtoCelular)
+                                                @Html.ValidationMessageFor(model => model.Paciente.CtoCelular)
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.Paciente.CtoTelefono, new { @class = "control-label col-md-2" })
+                                            <div class="col-md-10">
+                                                @Html.EditorFor(model => model.Paciente.CtoTelefono)
+                                                @Html.ValidationMessageFor(model => model.Paciente.CtoTelefono)
+                                            </div>
+                                        </div>
+
+
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="ibox collapsed">
+                                <div class="ibox-title">
+                                    <h5>Datos Empleador</h5>
+                                    <div class="ibox-tools">
+                                        <a class="collapse-link">
+                                            <i class="fa fa-chevron-up"></i>
+                                        </a>
+                                        <a class="fullscreen-link">
+                                            <i class="fa fa-expand"></i>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="ibox-content">
+
+
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.Paciente.EmpleadorNombre, new { @class = "control-label col-md-2" })
+                                        <div class="col-md-10">
+                                            @Html.EditorFor(model => model.Paciente.EmpleadorNombre)
+                                            @Html.ValidationMessageFor(model => model.Paciente.EmpleadorNombre)
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.Paciente.EmpleadorRnc, new { @class = "control-label col-md-2" })
+                                        <div class="col-md-10">
+                                            @Html.EditorFor(model => model.Paciente.EmpleadorRnc)
+                                            @Html.ValidationMessageFor(model => model.Paciente.EmpleadorRnc)
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.Paciente.EmpleadorDireccion, new { @class = "control-label col-md-2" })
+                                        <div class="col-md-10">
+                                            @Html.EditorFor(model => model.Paciente.EmpleadorDireccion)
+                                            @Html.ValidationMessageFor(model => model.Paciente.EmpleadorDireccion)
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-2" class="tab-pane">
+                <div class="panel-body">
+                    <div class="form-horizontal col-md-12 col-xs-12">
+                        <div class="animated fadeInDown">
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FechaPropuesta, new { @class = "control-label col-md-2" })
+                                <div class="input-group date estimada col-md-10">
+                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                    @Html.EditorFor(model => model.FechaPropuesta)
+                                    @Html.ValidationMessageFor(model => model.FechaPropuesta)
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.FechaCita, new { @class = "control-label col-md-2" })
+                                <div class="input-group date establecida col-md-10">
+                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                    @Html.EditorFor(model => model.FechaCita)
+                                    @Html.ValidationMessageFor(model => model.FechaCita)
+                                </div>
+                            </div>
+
+
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.DescripcionEvento, new { @class = "control-label col-md-2" })
+                                <div class="col-md-10">
+                                    @Html.EditorFor(model => model.DescripcionEvento)
+                                    @Html.ValidationMessageFor(model => model.DescripcionEvento)
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.NoReferencia, new { @class = "control-label col-md-2" })
+                                <div class="col-md-10">
+                                    @Html.EditorFor(model => model.NoReferencia)
+                                    @Html.ValidationMessageFor(model => model.NoReferencia)
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.NoAprobacion, new { @class = "control-label col-md-2" })
+                                <div class="col-md-10">
+                                    @Html.EditorFor(model => model.NoAprobacion)
+                                    @Html.ValidationMessageFor(model => model.NoAprobacion)
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.PrestadorId, new { @class = "control-label col-md-2" })
+                                <div class="col-md-10">
+                                    @Html.DropDownListFor(model => model.PrestadorId, (IEnumerable<SelectListItem>)ViewBag.prestadores, "Seleccione una opción", new { @class = "form-control chosen-select" })
+                                    @Html.ValidationMessageFor(model => model.PrestadorId)
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.DoctorId, new { @class = "control-label col-md-2" })
+                                <div class="col-md-10">
+                                    @Html.DropDownListFor(model => model.DoctorId, (IEnumerable<SelectListItem>)ViewBag.doctores, "Seleccione una opción", new { @class = "form-control chosen-select" })
+                                    @Html.ValidationMessageFor(model => model.DoctorId)
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.EstadoCitaId, new { @class = "control-label col-md-2" })
+                                <div class="col-md-10">
+                                    @Html.DropDownListFor(model => model.EstadoCitaId, (IEnumerable<SelectListItem>)ViewBag.estados, "Seleccione una opción", new { @class = "form-control chosen-select" })
+                                    @Html.ValidationMessageFor(model => model.EstadoCitaId)
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-3" class="tab-pane">
+                <div class="panel-body">
+                    <div class="col-xs-12">
+                        <div class="animated fadeInDown">
+
+
+                            <h5>Antecedentes personales, familiares y patológicos</h5>
+
+                            <div class="ibox-content">
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Paciente.Antecedente.Infancia, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.TextAreaFor(model => model.Paciente.Antecedente.Infancia)
+                                        @Html.ValidationMessageFor(model => model.Paciente.Antecedente.Infancia)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Paciente.Antecedente.Adolescencia, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.TextAreaFor(model => model.Paciente.Antecedente.Adolescencia)
+                                        @Html.ValidationMessageFor(model => model.Paciente.Antecedente.Adolescencia)
+                                    </div>
+                                </div>
+
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Paciente.Antecedente.Adultez, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.TextAreaFor(model => model.Paciente.Antecedente.Adultez)
+                                        @Html.ValidationMessageFor(model => model.Paciente.Antecedente.Adultez)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Paciente.Antecedente.Familiares, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.TextAreaFor(model => model.Paciente.Antecedente.Familiares)
+                                        @Html.ValidationMessageFor(model => model.Paciente.Antecedente.Familiares)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <div class="col-md-2">
+                                    </div>
+                                    <div class="col-md-10">
+                                        @Html.CheckBoxFor(model => model.Paciente.Antecedente.FamiliaresCancerMama)
+                                        @Html.LabelFor(model => model.Paciente.Antecedente.FamiliaresCancerMama)
+                                        @Html.ValidationMessageFor(model => model.Paciente.Antecedente.FamiliaresCancerMama)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <div class="col-md-2">
+                                    </div>
+                                    <div class="col-md-10">
+                                        @Html.CheckBoxFor(model => model.Paciente.Antecedente.FamiliaresCancerOvario)
+                                        @Html.LabelFor(model => model.Paciente.Antecedente.FamiliaresCancerOvario)
+                                        @Html.ValidationMessageFor(model => model.Paciente.Antecedente.FamiliaresCancerOvario)
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <h5>Hábitos tóxicos</h5>
+
+                            <div class="ibox-content">
+
+
+                                <div class="form-group">
+                                    <div class="col-md-2">
+                                        @Html.LabelFor(model => model.Paciente.Antecedente.Cigarrillo)
+                                    </div>
+                                    <div class="col-md-10">
+                                        @Html.CheckBoxFor(model => model.Paciente.Antecedente.Cigarrillo)
+                                        @Html.LabelFor(model => model.Paciente.Antecedente.CigarrilloCantidad)&nbsp;
+                                        @Html.EditorFor(model => model.Paciente.Antecedente.CigarrilloCantidad)
+                                        @Html.LabelFor(model => model.Paciente.Antecedente.CigarrilloFrecuencia)&nbsp;
+                                        @Html.EditorFor(model => model.Paciente.Antecedente.CigarrilloFrecuencia)
+                                        @Html.ValidationMessageFor(model => model.Paciente.Antecedente.Cigarrillo)
+                                    </div>
+
+                                </div>
+
+                                <div class="form-group">
+                                    <div class="col-md-2">
+                                        @Html.LabelFor(model => model.Paciente.Antecedente.Pipa)
+                                    </div>
+                                    <div class="col-md-10">
+                                        @Html.CheckBoxFor(model => model.Paciente.Antecedente.Pipa)
+                                        @Html.LabelFor(model => model.Paciente.Antecedente.PipaCantidad)&nbsp;
+                                        @Html.EditorFor(model => model.Paciente.Antecedente.PipaCantidad)
+                                        @Html.LabelFor(model => model.Paciente.Antecedente.PipaFrecuencia)&nbsp;
+                                        @Html.EditorFor(model => model.Paciente.Antecedente.PipaFrecuencia)
+                                        @Html.ValidationMessageFor(model => model.Paciente.Antecedente.Pipa)
+                                    </div>
+
+                                </div>
+
+                                <div class="form-group">
+                                    <div class="col-md-2">
+                                        @Html.LabelFor(model => model.Paciente.Antecedente.Alcohol)
+                                    </div>
+                                    <div class="col-md-10">
+                                        @Html.CheckBoxFor(model => model.Paciente.Antecedente.Alcohol)
+                                        @Html.LabelFor(model => model.Paciente.Antecedente.AlcoholCantidad)&nbsp;
+                                        @Html.EditorFor(model => model.Paciente.Antecedente.AlcoholCantidad)
+                                        @Html.LabelFor(model => model.Paciente.Antecedente.AlcoholFrecuencia)&nbsp;
+                                        @Html.EditorFor(model => model.Paciente.Antecedente.AlcoholFrecuencia)
+                                        @Html.ValidationMessageFor(model => model.Paciente.Antecedente.Alcohol)
+                                    </div>
+
+                                </div>
+                            </div>
+
+                            <h5>Antecedentes alérgicos y reacción a medicamentos</h5>
+
+                            <div class="ibox-content">
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Paciente.Antecedente.AlimentosAlergicos, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.TextAreaFor(model => model.Paciente.Antecedente.AlimentosAlergicos)
+                                        @Html.ValidationMessageFor(model => model.Paciente.Antecedente.AlimentosAlergicos)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Paciente.Antecedente.MedicamentosAlergicos, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.TextAreaFor(model => model.Paciente.Antecedente.MedicamentosAlergicos)
+                                        @Html.ValidationMessageFor(model => model.Paciente.Antecedente.MedicamentosAlergicos)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Paciente.Antecedente.OtrosAlergicos, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.TextAreaFor(model => model.Paciente.Antecedente.OtrosAlergicos)
+                                        @Html.ValidationMessageFor(model => model.Paciente.Antecedente.OtrosAlergicos)
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <h5>Otros antecedentes</h5>
+
+                            <div class="ibox-content">
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Paciente.Antecedente.MedicamentosHabituales, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.TextAreaFor(model => model.Paciente.Antecedente.MedicamentosHabituales)
+                                        @Html.ValidationMessageFor(model => model.Paciente.Antecedente.MedicamentosHabituales)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Paciente.Antecedente.Quirurgicos, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.TextAreaFor(model => model.Paciente.Antecedente.Quirurgicos)
+                                        @Html.ValidationMessageFor(model => model.Paciente.Antecedente.Quirurgicos)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Paciente.Antecedente.TransfucionesSanguineas, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.TextAreaFor(model => model.Paciente.Antecedente.TransfucionesSanguineas)
+                                        @Html.ValidationMessageFor(model => model.Paciente.Antecedente.TransfucionesSanguineas)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Paciente.Antecedente.Traumatismos, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.TextAreaFor(model => model.Paciente.Antecedente.Traumatismos)
+                                        @Html.ValidationMessageFor(model => model.Paciente.Antecedente.Traumatismos)
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-4" class="tab-pane">
+                <div class="panel-body">
+                    <div class="col-xs-12">
+                        <div class="animated fadeInDown">
+
+                            <h5>Signos Vitales</h5>
+
+                            <div class="ibox-content">
+
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.ExamenFisico.PesoLibs, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.EditorFor(model => model.ExamenFisico.PesoLibs)
+                                            @Html.ValidationMessageFor(model => model.ExamenFisico.PesoLibs)
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.ExamenFisico.Pies, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.EditorFor(model => model.ExamenFisico.Pies)
+                                            @Html.ValidationMessageFor(model => model.ExamenFisico.Pies)
+                                        </div>
+                                    </div>
+
+
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.ExamenFisico.Imc, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.EditorFor(model => model.ExamenFisico.Imc)
+                                            @Html.ValidationMessageFor(model => model.ExamenFisico.Imc)
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.ExamenFisico.Diastolica, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.EditorFor(model => model.ExamenFisico.Diastolica)
+                                            @Html.ValidationMessageFor(model => model.ExamenFisico.Diastolica)
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.ExamenFisico.Sistolica, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.EditorFor(model => model.ExamenFisico.Sistolica)
+                                            @Html.ValidationMessageFor(model => model.ExamenFisico.Sistolica)
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                                <div class="col-md-6">
+
+
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.ExamenFisico.FrecuenciaArterial, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.EditorFor(model => model.ExamenFisico.FrecuenciaArterial)
+                                            @Html.ValidationMessageFor(model => model.ExamenFisico.FrecuenciaArterial)
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.ExamenFisico.TemperaturaC, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.EditorFor(model => model.ExamenFisico.TemperaturaC)
+                                            @Html.ValidationMessageFor(model => model.ExamenFisico.TemperaturaC)
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.ExamenFisico.FrecuenciaCardiaca, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.EditorFor(model => model.ExamenFisico.FrecuenciaCardiaca)
+                                            @Html.ValidationMessageFor(model => model.ExamenFisico.FrecuenciaCardiaca)
+                                        </div>
+                                    </div>
+
+
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.ExamenFisico.PulsoPm, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            @Html.EditorFor(model => model.ExamenFisico.PulsoPm)
+                                            @Html.ValidationMessageFor(model => model.ExamenFisico.PulsoPm)
+                                        </div>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+
+                            <h5 class="col-md-12">Exámenes</h5>
+                            <div class="ibox-content">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.ExamenFisico.Neurologico, new { @class = "col-md-12" })
+                                        <div class="col-md-12">
+                                            @Html.TextAreaFor(model => model.ExamenFisico.Neurologico)
+                                            @Html.ValidationMessageFor(model => model.ExamenFisico.Neurologico)
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.ExamenFisico.Abdomen, new { @class = "col-md-12" })
+                                        <div class="col-md-12">
+                                            @Html.TextAreaFor(model => model.ExamenFisico.Abdomen)
+                                            @Html.ValidationMessageFor(model => model.ExamenFisico.Abdomen)
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.ExamenFisico.CabezaCuello, new { @class = "col-md-12" })
+                                        <div class="col-md-12">
+                                            @Html.TextAreaFor(model => model.ExamenFisico.CabezaCuello)
+                                            @Html.ValidationMessageFor(model => model.ExamenFisico.CabezaCuello)
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.ExamenFisico.ZonaPelvica, new { @class = "col-md-12" })
+                                        <div class="col-md-12">
+                                            @Html.TextAreaFor(model => model.ExamenFisico.ZonaPelvica)
+                                            @Html.ValidationMessageFor(model => model.ExamenFisico.ZonaPelvica)
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.ExamenFisico.EvaluacionMamas, new { @class = "col-md-12" })
+                                        <div class="col-md-12">
+                                            @Html.TextAreaFor(model => model.ExamenFisico.EvaluacionMamas)
+                                            @Html.ValidationMessageFor(model => model.ExamenFisico.EvaluacionMamas)
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.ExamenFisico.InspeccionGenital, new { @class = "col-md-12" })
+                                        <div class="col-md-12">
+                                            @Html.TextAreaFor(model => model.ExamenFisico.InspeccionGenital)
+                                            @Html.ValidationMessageFor(model => model.ExamenFisico.InspeccionGenital)
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.ExamenFisico.ExamenTorax, new { @class = "col-md-12" })
+                                        <div class="col-md-12">
+                                            @Html.TextAreaFor(model => model.ExamenFisico.ExamenTorax)
+                                            @Html.ValidationMessageFor(model => model.ExamenFisico.ExamenTorax)
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.ExamenFisico.ColumnaDorsal, new { @class = "col-md-12" })
+                                        <div class="col-md-12">
+                                            @Html.TextAreaFor(model => model.ExamenFisico.ColumnaDorsal)
+                                            @Html.ValidationMessageFor(model => model.ExamenFisico.ColumnaDorsal)
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.ExamenFisico.Corazon, new { @class = "col-md-12" })
+                                        <div class="col-md-12">
+                                            @Html.TextAreaFor(model => model.ExamenFisico.Corazon)
+                                            @Html.ValidationMessageFor(model => model.ExamenFisico.Corazon)
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.ExamenFisico.Extremidades, new { @class = "col-md-12" })
+                                        <div class="col-md-12">
+                                            @Html.TextAreaFor(model => model.ExamenFisico.Extremidades)
+                                            @Html.ValidationMessageFor(model => model.ExamenFisico.Extremidades)
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.ExamenFisico.Pulmones, new { @class = "col-md-12" })
+                                        <div class="col-md-12">
+                                            @Html.TextAreaFor(model => model.ExamenFisico.Pulmones)
+                                            @Html.ValidationMessageFor(model => model.ExamenFisico.Pulmones)
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.ExamenFisico.Otros, new { @class = "col-md-12" })
+                                        <div class="col-md-12">
+                                            @Html.TextAreaFor(model => model.ExamenFisico.Otros)
+                                            @Html.ValidationMessageFor(model => model.ExamenFisico.Otros)
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-5" class="tab-pane">
+                <div class="panel-body">
+                    <div class="col-xs-12">
+                        <div class="animated fadeInDown">
+                            <h5 class="col-md-12">Exámenes por Sistema</h5>
+                            <div class="ibox-content">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.ExamenSistema.SistemaNervioso, new { @class = "col-md-12" })
+                                        <div class="col-md-12">
+                                            @Html.TextAreaFor(model => model.ExamenSistema.SistemaNervioso)
+                                            @Html.ValidationMessageFor(model => model.ExamenSistema.SistemaNervioso)
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.ExamenSistema.SistemaLinfatico, new { @class = "col-md-12" })
+                                        <div class="col-md-12">
+                                            @Html.TextAreaFor(model => model.ExamenSistema.SistemaLinfatico)
+                                            @Html.ValidationMessageFor(model => model.ExamenSistema.SistemaLinfatico)
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.ExamenSistema.SistemaRespiratorio, new { @class = "col-md-12" })
+                                        <div class="col-md-12">
+                                            @Html.TextAreaFor(model => model.ExamenSistema.SistemaRespiratorio)
+                                            @Html.ValidationMessageFor(model => model.ExamenSistema.SistemaRespiratorio)
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.ExamenSistema.SistemaGenitourinario, new { @class = "col-md-12" })
+                                        <div class="col-md-12">
+                                            @Html.TextAreaFor(model => model.ExamenSistema.SistemaGenitourinario)
+                                            @Html.ValidationMessageFor(model => model.ExamenSistema.SistemaGenitourinario)
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.ExamenSistema.SistemaDigestivo, new { @class = "col-md-12" })
+                                        <div class="col-md-12">
+                                            @Html.TextAreaFor(model => model.ExamenSistema.SistemaDigestivo)
+                                            @Html.ValidationMessageFor(model => model.ExamenSistema.SistemaDigestivo)
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.ExamenSistema.SistemaReproductor, new { @class = "col-md-12" })
+                                        <div class="col-md-12">
+                                            @Html.TextAreaFor(model => model.ExamenSistema.SistemaReproductor)
+                                            @Html.ValidationMessageFor(model => model.ExamenSistema.SistemaReproductor)
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.ExamenSistema.SistemaEndocrino, new { @class = "col-md-12" })
+                                        <div class="col-md-12">
+                                            @Html.TextAreaFor(model => model.ExamenSistema.SistemaEndocrino)
+                                            @Html.ValidationMessageFor(model => model.ExamenSistema.SistemaEndocrino)
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.ExamenSistema.SistemaOtros, new { @class = "col-md-12" })
+                                        <div class="col-md-12">
+                                            @Html.TextAreaFor(model => model.ExamenSistema.SistemaOtros)
+                                            @Html.ValidationMessageFor(model => model.ExamenSistema.SistemaOtros)
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-6" class="tab-pane">
+                <div class="panel-body">
+                    <div class="col-xs-12">
+                        <div class="animated fadeInDown">
+                            <h5 class="col-md-12">Conclusión Diagnostica</h5>
+                            <div class="ibox-content">
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.DiagnosticoPlan, new { @class = "control-label col-md-3" })
+                                    <div class="col-md-9">
+                                        @Html.TextAreaFor(model => model.DiagnosticoPlan)
+                                        @Html.ValidationMessageFor(model => model.DiagnosticoPlan)
+                                    </div>
+                                </div>
+
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.DiagnosticoPresuntivos, new { @class = "control-label col-md-3" })
+                                    <div class="col-md-9">
+                                        @Html.DropDownListFor(model => model.DiagnosticoPresuntivos, (IEnumerable<SelectListItem>)ViewBag.diagnosticos, "", new { @class = "form-control chosen-select", multiple = "" })
+                                        @Html.ValidationMessageFor(model => model.DiagnosticoPresuntivos)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.DiagnosticoOtros, new { @class = "control-label col-md-3" })
+                                    <div class="col-md-9">
+                                        @Html.DropDownListFor(model => model.DiagnosticoOtros, (IEnumerable<SelectListItem>)ViewBag.otrosDiagnosticos, "", new { @class = "form-control chosen-select", multiple = "" })
+                                        @Html.ValidationMessageFor(model => model.DiagnosticoOtros)
+                                    </div>
+                                </div>
+
+
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.DiagnosticoProcedimiento, new { @class = "control-label col-md-3" })
+                                    <div class="col-md-9">
+                                        @Html.DropDownListFor(model => model.DiagnosticoProcedimiento, (IEnumerable<SelectListItem>)ViewBag.procedimientos, "", new { @class = "form-control chosen-select", multiple = "" })
+                                        @Html.ValidationMessageFor(model => model.DiagnosticoProcedimiento)
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div id="tab-7" class="tab-pane">
+                <div class="panel-body">
+                    <div class="col-xs-12">
+                        <div class="animated fadeInDown">
+                            <div class="row">
+                                <br />
+                                <div class="col-md-12" id="target">
+                                    @{ Html.RenderAction("_PartialRecetas", "Citas", new { }); }
+                                </div>
+
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div id="tab-8" class="tab-pane">
+                <div class="panel-body">
+                    <div class="col-md-12">
+                        <div class="animated fadeInDown">
+                            <div class="row">
+                                <br />
+                                <div class="col-md-12" id="replacetarget">
+                                  
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div id="tab-9" class="tab-pane">
+                <div class="panel-body">
+                    <div class="col-md-12">
+                        <div class="animated fadeInDown">
+                            <h5 class="col-md-12">Archivos Relacionados</h5>
+                            <div class="ibox-content">
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+                    </div>
+         
+
+                </div>
+
+
+            </div>
+      </div>
+</div>
+}
+
+<div class="modal inmodal" id="myModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div id='myModalContent'></div>
+    </div>
+</div>
+
+<script src="~/Scripts/plugins/jquery-2.1.4.min.js"></script>
+
+
+@section Styles {
+  
+    @Styles.Render("~/plugins/jasnyBootstrapStyles")
+    @Styles.Render("~/Content/plugins/chosen/chosenStyles")
+    @Styles.Render("~/plugins/clockpickerStyles")
+   
+<link href="~/Content/plugins/datetime/bootstrap-datetimepicker.min.css" rel="stylesheet" />
+
+    
+
+}
+
+@section Scripts {
+
+    
+
+    @Scripts.Render("~/plugins/jasnyBootstrap")
+    @Scripts.Render("~/plugins/chosen")
+    @Scripts.Render("~/plugins/clockpicker")
+    @Scripts.Render("~/moment")
+    @Scripts.Render("~/plugins/datetimepicker")
+    
+<script src="~/Scripts/plugins/datetime/locales/bootstrap-datetimepicker.en.js" charset="utf-8"></script>
+
+ 
+<script type='text/javascript'>
+
+
+
+    $('.estimada').datetimepicker({
+        language: 'en',
+        format: 'd/mm/yyyy HH:ii:ss P',
+        pickerPosition: "top-right",
+        weekStart: 1,
+        todayBtn: true,
+        autoclose: true,
+        todayHighlight: 1,
+        startView: 2,
+        showMeridian: true,
+        forceParse: 0,
+    });
+
+
+
+    $('.establecida').datetimepicker({
+        language: 'en',
+        format: 'd/mm/yyyy HH:ii:ss P',
+        pickerPosition: "top-right",
+        weekStart: 1,
+        todayBtn: true,
+        autoclose: true,
+        todayHighlight: 1,
+        startView: 2,
+        showMeridian: true,
+        forceParse: 0,
+    });
+
+
+    $('.clockpicker').clockpicker();
+
+    $("#Paciente_CedulaPasaporte").change(function () {
+
+        //Update the item to delete id so our model knows which one to delete
+
+        var id = $("#Paciente_CedulaPasaporte").val();
+        if (id == "") {
+            $("#Paciente_CedulaPasaporte").val("");
+            $("#Paciente_Nombres").val("");
+            $("#Paciente_Apellidos").val("");
+            $("#Paciente_Correo").val("");
+            $("#Paciente_Celular").val("");
+            $("#Paciente_Telefono").val("");
+            $("#Paciente_Direccion").val("");
+            $("#Paciente_FechaNacimiento").val("");
+            $("#Paciente_Direccion").val("");
+            $("#Paciente_ArsId").val("");
+            $("#Paciente_PlanAfiliado").val("");
+            $("#Paciente_TipoSangreId").val("");
+            $("#Paciente_Diabetes").val("");
+            $("#Paciente_Asma").val("");
+            $("#Paciente_EmpleadorNombre").val("");
+            $("#Paciente_EmpleadorRnc").val("");
+            $("#Paciente_EmpleadorDireccion").val("");
+            $("#Paciente_ResponsableCedula").val("");
+            $("#Paciente_ResponsableNombre").val("");
+            $("#Paciente_CtoNombre").val("");
+            $("#Paciente_CtoApodo").val("");
+            $("#Paciente_CtoCelular").val("");
+            $("#Paciente_CtoTelefono").val("");
+            $("#Paciente_CtoApodo").val("");
+        }
+
+        if (id.length >= "8") {
+
+            //  $("#loading").show();
+            var url = '@Url.Action("ConsultarPaciente", "Administracion")';
+            $.post(url, { id: id },
+                 function (result) {
+
+                     if (result.success) {
+
+                         $("#Paciente_PacienteId").val(result.PacienteId);
+                         $("#Paciente_Nombres").val(result.Nombres);
+                         $("#Paciente_Apellidos").val(result.Apellidos);
+                         $("#Paciente_Correo").val(result.Correo);
+                         $("#Paciente_Celular").val(result.Celular);
+                         $("#Paciente_Telefono").val(result.Telefono);
+                         $("#Paciente_Direccion").val(result.Direccion);
+                         $("#Paciente_FechaNacimiento").val(result.FechaNacimiento);
+                         $("#Paciente_ArsId").val(result.ArsId);
+                         $("#Paciente_PlanAfiliado").val(result.PlanAfiliado);
+                         $("#Paciente_TipoSangreId").val(result.TipoSangreId);
+                         $("#Paciente_EmpleadorNombre").val(result.EmpleadorNombre);
+                         $("#Paciente_EmpleadorRnc").val(result.EmpleadorRnc);
+                         $("#Paciente_EmpleadorDireccion").val(result.EmpleadorDireccion);
+                         $("#Paciente_ResponsableCedula").val(result.ResponsableCedula);
+                         $("#Paciente_ResponsableNombre").val(result.ResponsableNombre);
+                         $("#Paciente_CtoNombre").val(result.CtoNombre);
+                         $("#Paciente_CtoApodo").val(result.CtoApodo);
+                         $("#Paciente_CtoCelular").val(result.CtoCelular);
+                         $("#Paciente_CtoTelefono").val(result.CtoTelefono);
+
+
+
+                     } else {
+
+                         //alert("Sin resultados...");
+                     }
+                     //  $("#loading").hide();
+                 });
+        }
+
+    });
+
+    $("#PrestadorId").change(function () {
+
+      var prestadorId=  $("#PrestadorId").val();
+
+
+        var url = '@Url.Action("GetSelectedDoctor", "Administracion")';
+        var fill = $("#DoctorId");
+        fill.empty();
+        $.post(url, { id: prestadorId },
+             function (data) {
+
+                 if (data.success) {
+                     fill.append("<option>------Seleccione una opción------</option>");
+                     $.each(data.rows, function (index, item) {
+                         fill.append($('<option/>', {
+                             value: item.Value, text: item.Text
+                         }))
+                     })
+
+                     fill.trigger("chosen:updated");
+                 }
+                 else {
+                     alert('invalid ID' + data.success);
+                 }
+
+                // $("#loading").hide();
+             });
+
+    });
+
+    var prestadorId ='@Model.PrestadorId';
+
+    if (prestadorId != "") {
+
+        var url = '@Url.Action("GetSelectedDoctor", "Administracion")';
+        var fill = $("#DoctorId");
+        fill.empty();
+        $.post(url, { id: prestadorId },
+             function (data) {
+
+                 if (data.success) {
+                     fill.append("<option>------Seleccione una opción------</option>");
+                     $.each(data.rows, function (index, item) {
+                         fill.append($('<option/>', {
+                             value: item.Value, text: item.Text
+                         }))
+                     })
+                     fill.val('@Model.DoctorId');
+                     fill.trigger("chosen:updated");
+                 }
+                 else {
+
+                     alert('invalid ID' + data.success);
+                 }
+
+                 // $("#loading").hide();
+             });
+    }
+
+
+
+    $(document).ready(function () {
+
+        $("#DiagnosticoOtros").chosen(
+        {
+         no_results_text: "Sin resultados ", width: "100%",
+         create_option: true,
+         // persistent_create_option decides if you can add any term, even if part
+         // of the term is also found, or only unique, not overlapping terms
+         persistent_create_option: true,
+         // with the skip_no_results option you can disable the 'No results match..' 
+         // message, which is somewhat redundant when option adding is enabled
+         skip_no_results: true,
+         create_option_text: 'Agregar elemento '
+            });
+
+        var config = {
+            '.chosen-select': { width: "100%"},
+            '.chosen-select-deselect': { allow_single_deselect: true },
+            '.chosen-select-no-single': { disable_search_threshold: 10 },
+            '.chosen-select-no-results': { no_results_text: 'Oops, nothing found!' },
+            '.chosen-select-width': { width: "95%" }
+        }
+
+
+
+    for (var selector in config) {
+    $(selector).chosen(config[selector]);
+    }
+    
+ 
+
+    });
+
+
+    function bindForm(dialog) {
+        $('form', dialog).submit(function () {
+            $.ajax({
+                url: this.action,
+                type: this.method,
+                data: $(this).serialize(),
+                success: function (result) {
+                    if (result.success) {
+                        $('#myModal').modal('hide');
+
+                        var partial = result.url.substring(0, result.url.lastIndexOf('/') + 1);
+                        if (partial == "/Comunicacion/_PartialListDocumentos/") {
+                            $('#targetDoc').load(result.url);
+                        }
+                        else {
+                            $('#target').load(result.url);
+                        }//  Load data from the server and place the returned HTML into the matched element
+                    } else {
+                        $('#myModalContent').html(result);
+                        bindForm(dialog);
+                    }
+                }
+            });
+            return false;
+        });
+
+    }
+</script>
+
+
+    }
+
+

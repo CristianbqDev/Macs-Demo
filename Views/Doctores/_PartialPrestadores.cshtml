@@ -1,0 +1,76 @@
+﻿@using Nutriciones.Web.Helpers;
+@using Nutriciones.Modelo;
+@{
+    ViewBag.Title = "_PartialPrestadores";
+}
+
+@model IEnumerable<Prestador>
+
+    <div class="panel panel-default animated fadeInDown" style="margin-left:0px; ">
+
+        <table class="table">
+            <tr class="panel-heading">
+                <th>
+                    @Html.DisplayName("Nombre")
+                </th>
+                <th>
+                    <div class="pull-right" style="margin-right:10px; ">
+                        @Html.NoEncodeActionLink("<span> Agregar Prestador</span>", "Prestadores", "_PartialListaPrestadores", "Doctores", routeValues: new { }, htmlAttributes: new { prestador_modal = "", @class = "btn btn-primary", @id = "add" })
+                   
+                    </div>
+                </th>
+            </tr>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Nombre)
+                    </td>
+
+
+                    <td>
+
+
+                        <div class="pull-right">
+                            @{
+
+                                if (!User.IsInRole("Admin") && ViewBag.sali != "")
+                                {
+                                    @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-trash'></span>", "Eliminar", "_PartialPrestadorDelete", "Doctores", routeValues: new { PrestadorId = item.PrestadorId }, htmlAttributes: new { prestador_modal = "", @class = "btn btn-danger" })
+                                }
+                                else
+                                {
+                                    @Html.NoEncodeActionLink("<span class='glyphicon glyphicon-trash'></span>", "Eliminar", "_PartialPrestadorDelete", "Doctores", routeValues: new { PrestadorId = item.PrestadorId }, htmlAttributes: new { prestador_modal = "", @class = "btn btn-danger" })
+
+                                }
+                            }
+                        </div>
+
+                    </td>
+                </tr>
+                                }
+
+        </table>
+    </div>
+
+<script type='text/javascript'>
+   $(function () {
+
+        $.ajaxSetup({ cache: false });
+
+        $("a[prestador-modal]").on("click", function (e) {
+
+            $('#myModalContent').load(this.href, function () {
+                $('#myModal').modal({
+                    /*backdrop: 'static',*/
+                    keyboard: true
+                }, 'show');
+                bindForm(this);
+            });
+            return false;
+        });
+   });
+
+
+</script>

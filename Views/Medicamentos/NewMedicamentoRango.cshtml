@@ -1,0 +1,73 @@
+﻿
+
+@using Nutriciones.Web.Helpers
+@model Nutriciones.Web.ViewModels.MedicamentoRangoViewModel
+
+
+
+<tr id="@Model.Id">
+
+    <td>
+
+        @Html.Hidden("MedicamentosRangos.index", Model.Id)
+        @Html.Hidden("MedicamentosRangos[" + @Model.Id + "].MedicamentoRangoId")
+        @Html.Hidden("MedicamentosRangos[" + @Model.Id + "].MedicamentoId")
+        @Html.Hidden("MedicamentosRangos[" + @Model.Id + "].Id")
+
+
+        @Html.TextBox("MedicamentosRangos[" + @Model.Id + "].CodigoSap", Model.CodigoSap, new { @class = "tabla-margen2", @style = "width:100%;" })
+        @Html.ValidationMessageFor(model => model.CodigoSap)
+
+
+    </td>
+    <td>
+        @Html.TextBox("MedicamentosRangos[" + @Model.Id + "].Inicio", Model.Inicio, new { @class = "tabla-margen2", @style = "width:100%;" })
+        @Html.ValidationMessageFor(model => model.Inicio)
+    </td>
+    <td>
+        @Html.TextBox("MedicamentosRangos[" + @Model.Id + "].Fin", Model.Fin, new { @class = "tabla-margen2", @style = "width:100%;" })
+        @Html.ValidationMessageFor(model => model.Fin)
+    </td>
+    <td>
+        @Html.DropDownList("MedicamentosRangos[" + @Model.Id + "].TipoNutricionId", new SelectList(ViewBag.tiposNutriciones, "Value", "Text", Model.TipoNutricionId), "------", new { @class = "tabla-margen2", @style = "width:100%;height:25px" })
+        @Html.ValidationMessageFor(model => model.TipoNutricionId)
+    </td>
+    <td>
+        @Html.TextBox("MedicamentosRangos[" + @Model.Id + "].Prioridad", Model.Prioridad, new { @class = "tabla-margen2", @style = "width:100%;" })
+        @Html.ValidationMessageFor(model => model.Prioridad)
+    </td>
+<td>
+        <div class="pull-right">
+            <a class="btn-bitbucket pull-right fa fa-trash EliminarRango" title="Eliminar" data-original-title="Default tooltip" data-toggle="tooltip" data-id="@Model.Id"></a>
+        </div>
+
+    </td>
+</tr>
+
+
+
+<script type="text/javascript">
+
+            $(".addOption").chosen(
+        {
+            no_results_text: "Sin resultados ", width: "100%",
+            create_option: true,
+            persistent_create_option: true,
+            skip_no_results: true,
+            create_option_text: 'Agregar elemento '
+        });
+
+
+            $('.EliminarRango').click(function (e) {
+                e.preventDefault();
+
+                var id = $(this).data('id');
+                removeRow(id);
+
+            });
+
+
+            function removeRow(id) {
+                $('#' + id).remove();
+            }
+</script>

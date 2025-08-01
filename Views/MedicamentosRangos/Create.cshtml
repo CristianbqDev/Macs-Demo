@@ -1,0 +1,105 @@
+﻿@model Residencial.ViewModels.MedicamentosRangoViewModel
+
+@{
+    
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-sm-4">
+        <h2>MedicamentosRangos</h2>
+        <ol class="breadcrumb">
+            <li>
+                @Html.ActionLink("Lista", "Index")
+            </li>
+            <li class="active">
+                <strong> @ViewBag.Title</strong>
+            </li>
+        </ol>
+    </div>
+    <div class="col-sm-8">
+        <div class="title-action">
+			@Html.ActionLink("Volver a la lista", "Index", null, new { @class = "btn btn-primary"})
+        </div>
+    </div>
+</div>
+
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5> @ViewBag.Title MedicamentosRango</h5>
+                </div>
+                <div class="ibox-content">
+
+				@using (Html.BeginForm()) 
+{
+    @Html.AntiForgeryToken()
+    
+    <div class="form-horizontal">
+        @Html.ValidationSummary(true)
+
+        
+		 <div class="form-group">
+     
+            @Html.LabelFor(model => model.MedicamentoId, "Medicamento", new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("MedicamentoId", null, new { @class = "form-control chosen-select" })
+                @Html.ValidationMessageFor(model => model.MedicamentoId)
+            </div>
+        </div>
+
+        
+		 <div class="form-group">
+            @Html.LabelFor(model => model.CodigoSap, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.CodigoSap)
+                @Html.ValidationMessageFor(model => model.CodigoSap)
+            </div>
+        </div>
+
+        
+		 <div class="form-group">
+            @Html.LabelFor(model => model.Inicio, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Inicio)
+                @Html.ValidationMessageFor(model => model.Inicio)
+            </div>
+        </div>
+
+        
+		 <div class="form-group">
+            @Html.LabelFor(model => model.Fin, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Fin)
+                @Html.ValidationMessageFor(model => model.Fin)
+            </div>
+        </div>
+
+        
+        
+		 <div class="form-group">
+            @Html.LabelFor(model => model.TipoNutricionId, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.TipoNutricionId)
+                @Html.ValidationMessageFor(model => model.TipoNutricionId)
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Crear" class="btn btn-primary" />
+				@Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-white"})
+            </div>
+        </div>
+    </div>
+}
+
+                </div>
+            </div>
+        </div>
+    </div>
+ </div>
+
+ 

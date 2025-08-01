@@ -1,0 +1,442 @@
+﻿
+
+@{
+ 
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+
+
+    <div class="col-lg-8">
+        <h2>@ViewBag.title</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">Inicio</a>
+            </li>
+            <li class="active">
+                <strong>@ViewBag.title</strong>
+            </li>
+
+
+        </ol>
+		 @Html.ValidationSummary(true)
+    </div>
+
+</div>
+
+
+
+
+
+<div class="wrapper wrapper-content animated fadeInRight">
+
+	    
+
+    <div class="ibox-content m-b-sm border-bottom" id="filtros" style="display:none">
+        <div class="row">
+
+				   <div class="col-md-2 padding-0">
+                <div class="input-group">
+                    <span class="input-group-addon"><i class="fa fa-info"></i></span><input type="text" placeholder="NutricionPedidoId" class="input-sm form-control" id="txtNutricionPedidoId">
+                </div>
+            </div>
+		   <div class="col-md-2 padding-0">
+                <div class="input-group">
+                    <span class="input-group-addon"><i class="fa fa-info"></i></span><input type="text" placeholder="Fecha" class="input-sm form-control" id="txtFecha">
+                </div>
+            </div>
+		   <div class="col-md-2 padding-0">
+                <div class="input-group">
+                    <span class="input-group-addon"><i class="fa fa-info"></i></span><input type="text" placeholder="Centro" class="input-sm form-control" id="txtPrestadorId">
+                </div>
+            </div>
+
+		   <div class="col-md-2 padding-0">
+                <div class="input-group">
+                    <span class="input-group-addon"><i class="fa fa-sun-o"></i></span> @Html.DropDownList("txtTipoNutricionId", (IEnumerable<SelectListItem>)ViewBag.tiposNutriciones, "Tipo Nutrición", new { @class = "form-control chosen-select" })
+                </div>
+            </div>
+		   <div  class="col-md-2 padding-0"  style="display:none">
+                <div class="input-group">
+                    <span class="input-group-addon"><i class="fa fa-info"></i></span><input type="text" placeholder="Conduce" class="input-sm form-control" id="txtConduce">
+                </div>
+            </div>
+		   <div class="col-md-2 padding-0">
+                <div class="input-group">
+                   
+                </div>
+            </div>
+		   <div class="col-md-2 padding-0" style="display:none">
+                <div class="input-group">
+                    <span class="input-group-addon"><i class="fa fa-sun-o"></i></span> @Html.DropDownList("txtEstadoNutricionId", (IEnumerable<SelectListItem>)ViewBag.estados, "Estado", new { @class = "form-control chosen-select" })
+                </div>
+            </div>
+      
+	    </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-content">
+				        <div class="input-group pull-left col-lg-4" style="padding-left:0px;">
+                                <input type="text" placeholder="Buscar" class="input-sm form-control" id="txtBuscar"> <span class="input-group-btn">
+                                    <button type="button" class="btn btn-sm btn-primary" id="btnSearch"><i class="fa fa-search"></i></button>
+                                    <button type="button" class="btn btn-sm btn-default" id="btnFiltro"><i class="fa fa-filter"></i></button>
+									<button type="button" class="btn btn-sm btn-default" id="btnUpload"><i class="fa fa-cloud-upload"></i></button>
+                                </span>
+
+                            </div>
+
+<table class="table table-striped table-bordered table-hover" id="tNutricionesPedidos" cellspacing="0" width="100%">
+    <thead>
+
+    <tr>
+        <th>Opciones</th>
+		<th>
+            No.
+        </th>
+        <th>
+            Fecha
+        </th>
+        <th>
+            Centro
+        </th>
+        <th>
+            Tipo Nutrición
+        </th>
+        <th>
+            Conduce
+        </th>
+        <th>
+            Estado
+        </th>
+        <th>
+            Lock
+        </th>
+
+    </tr>
+	</thead>
+ </table>
+
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+ </div>
+
+
+
+
+
+
+
+@section Styles {
+
+	<link href="~/Content/style.css" rel="stylesheet" />
+
+    @Styles.Render("~/Content/plugins/dataTables/dataTablesStyles")
+    @Styles.Render("~/Content/plugins/chosen/chosenStyles")
+    @Styles.Render("~/plugins/datetimepicker")
+	@Styles.Render("~/plugins/toastrStyles")
+    @Styles.Render("~/Content/plugins/sweetalert/sweetalertStyles")
+    <link href="~/Content/plugins/datetime/bootstrap-datetimepicker.min.css" rel="stylesheet" />
+
+}
+
+
+@section Scripts {
+
+    @Scripts.Render("~/plugins/dataTables")
+    @Scripts.Render("~/plugins/chosen")
+    @Scripts.Render("~/plugins/datetimepicker")
+	@Scripts.Render("~/plugins/toastr")
+    @Scripts.Render("~/plugins/sweetalert")
+
+
+
+    <script type="text/javascript">
+
+        setTimeout(function () {
+            window.location.reload(1);
+        }, 120000);
+
+
+        $(document).ready(function () {
+
+
+            if ('@ViewBag.Blockeado') {
+
+                var pedidoId = '@ViewBag.BlockPedido';
+                var usuario = '@ViewBag.BlockUser';
+                swal({
+                    title: "Pedido Bloqueado!",
+                    text: "El Pedido No. " + pedidoId + " esta siendo trabajado por el Usuario " + usuario + " !",
+                    type: "war0ning",
+                    timer: 3000
+                }, function () {
+                    @*var url = '@Url.Action("Index", "Produccion",new { estatusId=Model.EstatusActual,proxima=true})';
+                    window.location.href = url;*@
+                });
+            }
+
+            //jQuery DataTables initialization
+            $('#tNutricionesPedidos').DataTable({
+                "processing": true, // for show processing bar
+                "serverSide": true, // for process on server side
+                "orderMulti": false, // for disable multi column order
+                "dom": '<"html5buttons"B>Trtglp', // for hide default global search box // little confusion? don't worry I explained in the tutorial website
+                "ajax": {
+                    "url": "@Url.Action("JPedidos", "Aprobacion")",
+                    "type": "POST",
+                    "datatype": "json"
+                },
+                "order": [[1, "desc"]],
+                buttons: [
+                    {
+                        extend: 'copy', exportOptions: {
+                columns: [0,1,2,3,4,5,6,7,]
+                        }
+                    },
+                    {
+                        extend: 'csv', exportOptions: {
+                            columns: [0,1,2,3,4,5,6,7,]
+                        }
+                    },
+                    {
+                        extend: 'excel', title: 'NutricionesPedidos', exportOptions: {
+                            columns: [0,1,2,3,4,5,6,7,]
+                        } },
+                    {
+                        extend: 'pdf', title: 'NutricionesPedidos', exportOptions: {
+                            columns: [0,1,2,3,4,5,6,7,]
+                        }
+                    },
+
+                    {
+                        extend: 'print',
+                        exportOptions: {
+                            columns: [0,1,2,3,4,5,6,7,]
+                        },
+                        customize: function (win) {
+                            $(win.document.body).addClass('white-bg');
+                            $(win.document.body).css('font-size', '10px');
+
+                            $(win.document.body).find('table')
+                                    .addClass('compact')
+                                    .css('font-size', 'inherit');
+                        }
+                    },
+
+
+                ],
+                "columns": [
+                    
+	 {
+	     "sWidth": "5%",
+	     "render": function (data, type, item) {
+	       
+	             return '<div class="btn-group pull-right">'
+                 + '<a  href="@Url.Action("Actualizar", "Aprobacion")?id=' + item.NutricionPedidoId + '&estatusId=' + '@ViewBag.estatusId' + '" class="btn-primary btn btn-xs">Actualizar</a>'
+                 + '</div>';
+
+	     
+
+	     }
+	 },
+
+   { "data": "NutricionPedidoId", "name": "NutricionPedidoId", "sWidth": "5%" },
+
+                              {
+
+                                  "data": "Fecha",
+                                  "name": "Fecha",
+                                  "visible": true,
+                                  "title": "Fecha",
+                                  "sWidth": "10%",
+                                  "render": function (value) {
+                                      if (value === null) return "";
+
+                                      var pattern = /Date\(([^)]+)\)/;
+                                      var results = pattern.exec(value);
+                                      var dt = new Date(parseFloat(results[1]));
+
+                                      return dt.getDate() + "/" + (dt.getMonth() + 1) + "/" + dt.getFullYear();
+                                  }
+                              },
+
+    { "data": "Prestador", "name": "Prestador", "sWidth": "10%" },
+
+
+    { "data": "TipoNutricion", "name": "TipoNutricion", "sWidth": "10%" },
+
+    { "data": "Conduce", "name": "Conduce", "sWidth": "10%" },
+
+    { "data": "EstadoNutricion", "name": "EstadoNutricion", "sWidth": "15%" },
+
+              {
+                  "sWidth": "2%",
+                  data: "Block",
+                  name: "Block",
+                  render: function (data, type, row) {
+                      if (type === 'display' && row.Block == 1) {
+                          return '<a href="#"  class="desbloquear" data-id=' + row.NutricionPedidoId + '><i class="fa fa-lock"></i></a>';
+                      } else
+                          return '<a href="#"><i class="fa fa-unlock"></i></a>';
+                      return data;
+                  },
+                  className: "dt-body-center"
+              },
+
+                ],
+                "columnDefs": [
+
+           {
+               "targets": [5,7],
+               "visible": false
+           }
+                ]
+            });
+
+
+            //Apply Custom search on jQuery DataTables here
+            oTable = $('#tNutricionesPedidos').DataTable();
+            $(".dataTables_filter :input").on('input', function (e) {
+                oTable.columns(0).search($(this).val().trim());
+                oTable.draw();
+
+            });
+
+            $('#btnSearch').click(function () {
+
+                oTable.columns(0).search($('#txtBuscar').val().trim());
+                oTable.draw();
+            });
+
+            $("#btnFiltro").click(function () {
+
+                var x = document.getElementById("filtros");
+
+                if (x.style.display === "none") {
+                    x.style.display = "block";
+                } else {
+                    x.style.display = "none";
+                }
+            });
+
+			   $("#btnUpload").click(function () {
+
+                var x = document.getElementById("upload");
+
+                if (x.style.display === "none") {
+                    x.style.display = "block";
+                } else {
+                    x.style.display = "none";
+                }
+            });
+
+
+			$('#txtNutricionPedidoId').change(function () {
+
+                oTable.columns(1).search($('#txtNutricionPedidoId').val().trim());
+                oTable.draw();
+            });
+
+		  	$('#txtFecha').change(function () {
+
+                oTable.columns(2).search($('#txtFecha').val().trim());
+                oTable.draw();
+            });
+		  	$('#txtPrestadorId').change(function () {
+
+                oTable.columns(3).search($('#txtPrestadorId').val().trim());
+                oTable.draw();
+		  	});
+
+		  	//$('#txtProveedorId').change(function () {
+
+            //    oTable.columns(4).search($('#txtProveedorId').val().trim());
+            //    oTable.draw();
+		  	//});
+
+		  	$('#txtTipoNutricionId').change(function () {
+
+                oTable.columns(4).search($('#txtTipoNutricionId').val().trim());
+                oTable.draw();
+            });
+		  	$('#txtConduce').change(function () {
+
+                oTable.columns(5).search($('#txtConduce').val().trim());
+                oTable.draw();
+            });
+		  	$('#txtComentarios').change(function () {
+
+                oTable.columns(6).search($('#txtComentarios').val().trim());
+                oTable.draw();
+            });
+		  	$('#txtEstadoNutricionId').change(function () {
+
+                oTable.columns(7).search($('#txtEstadoNutricionId').val().trim());
+                oTable.draw();
+            });
+
+
+			     if ('@ViewBag.message'!="") {
+		  	                // Display a success toast, with a title
+		  	                toastr.options = {
+		  	                    "closeButton": true,
+		  	                    "debug": false,
+		  	                    "progressBar": false,
+		  	                    "positionClass": "toast-top-right",
+		  	                    "showDuration": "400",
+		  	                    "hideDuration": "1000",
+		  	                    "timeOut": "7000",
+		  	                    "extendedTimeOut": "1000",
+		  	                    "showEasing": "swing",
+		  	                    "hideEasing": "linear",
+		  	                    "showMethod": "fadeIn",
+		  	                    "hideMethod": "fadeOut"
+		  	                }
+
+		  	                toastr.error('@ViewBag.message', 'Error al cargar el archivo!')
+
+			     };
+
+            $(document).on('click', '.desbloquear', function (e) {
+                e.preventDefault();
+                var id = $(this).data('id');
+
+                var url = '@Url.Action("Desbloquear", "Produccion")';
+                $.post(url, { nutricionPedidoId: id },
+                     function (data) {
+
+                         if (data.success) {
+
+                             toastr.clear();
+                             $('.custom-alert').fadeOut();
+                             toastr.success('Pedido desbloqueado');
+                             location.reload();
+                         }
+                         else {
+                             // alert('Error al intentar actualizar');
+
+                             toastr.options = {
+                                 "positionClass": "toast-top-right",
+                                 "timeOut": 8000
+                             }
+
+                             toastr.warning('Error al intentar desbloquear el pedido', 'Nutriciones');
+                             $('.custom-alert').fadeIn();
+                             $('.custom-alert-active').fadeOut();
+                         }
+
+                         // $("#loading").hide();
+                     });
+            });
+
+			  });
+    </script>
+}
+

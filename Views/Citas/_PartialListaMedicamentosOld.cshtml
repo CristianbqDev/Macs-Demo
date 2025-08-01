@@ -1,0 +1,145 @@
+﻿
+@using Nutriciones.Web.Helpers
+@using Nutriciones.Modelo
+
+@model IEnumerable<Rol>
+
+
+
+<div class="modal-content animated fadeInDown">
+    <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h2 class="white-bg">Asignar Roles</h2>
+    </div>
+
+    <div class="modal-body">
+
+
+
+        @using (Html.BeginForm("_PartialListaRoles", "Administracion", new { }, FormMethod.Get, htmlAttributes: new { id = "signupform" }))
+            {
+
+            
+            <div class="input-group col-md-12">
+                <form class="form-inline">
+                    <div class="form-group">
+                        <div class="col-xs-3" style=" padding-right:5px;">
+                            @Html.Label("Medicamento")
+                            @Html.DropDownListFor(model => model.DiagnosticoPresuntivos, (IEnumerable<SelectListItem>)ViewBag.estados, "", new { @class = "form-control chosen-select", placeholder = "Medicamentos" })
+                        </div>
+                        <div class="col-xs-2" style="padding-left:0px; padding-right:5px;">
+                            @Html.Label("Frecuencia")
+                            @Html.DropDownListFor(model => model.DiagnosticoPresuntivos, (IEnumerable<SelectListItem>)ViewBag.estados, "", new { @class = "form-control chosen-select" })
+                        </div>
+                        <div class="col-xs-1" style="padding-left:0px; padding-right:5px;">
+                            @Html.Label("Via")
+                            @Html.DropDownListFor(model => model.DiagnosticoPresuntivos, (IEnumerable<SelectListItem>)ViewBag.estados, "", new { @class = "form-control chosen-select" })
+                        </div>
+                        <div class="col-xs-1" style="padding-left:0px; padding-right:5px;">
+                            @Html.Label("Dosis")
+                            @Html.EditorFor(model => model.Paciente.EmpleadorDireccion)
+                        </div>
+                        <div class="col-xs-1" style="padding-left:0px; padding-right:5px;">
+                            @Html.Label("Unidad")
+                            @Html.DropDownListFor(model => model.DiagnosticoPresuntivos, (IEnumerable<SelectListItem>)ViewBag.estados, "", new { @class = "form-control chosen-select" })
+                        </div>
+                        <div class="col-xs-1" style="padding-left:0px; padding-right:5px;">
+                            @Html.Label("Días")
+                            @Html.EditorFor(model => model.Paciente.EmpleadorDireccion)
+                        </div>
+                        <div class="col-xs-1" style="padding-left:0px; padding-right:5px;">
+                            @Html.Label("Cantidad")
+                            @Html.EditorFor(model => model.Paciente.EmpleadorDireccion)
+                        </div>
+                        <div class="col-xs-2" style="padding-left:0px; padding-right:5px; padding-top:25px;">
+                            @Html.ActionLink("Agregar", "Index", "Citas", null, new { @class = "btn btn-primary" })
+
+                        </div>
+                    </div>
+
+                </form>
+
+                <input type="text" name="Buscar" placeholder="Buscar" class="input-sm form-control" id="Buscar"> <span class="input-group-btn">
+                    <button type="submit" class="btn btn-sm btn-primary" id="btnSearch"><i class="fa fa-search"></i></button>
+                </span>
+            </div>
+
+        }
+
+
+        <table class="table">
+            <tr>
+
+                <th>
+                    @Html.DisplayName("Descripción")
+                </th>
+                <th>
+                </th>
+
+            </tr>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Descripcion)
+                    </td>
+
+                    <td>
+
+                        <button type="button" class="btn btn-primary fa fa-check pull-right Agregar" title="Agregar" data-original-title="Default tooltip" data-toggle="tooltip" data-id="@item.RolId" ></button>
+
+
+                    </td>
+                </tr>
+            }
+
+        </table>
+
+    </div>
+    @using (Html.BeginForm())
+    {
+        <div class="modal-footer">
+            <button type="button" class="btn btn-white" data-dismiss="modal">Cerrar</button>
+        </div>
+
+    }
+
+
+</div>
+
+
+
+
+<script type='text/javascript'>
+
+
+    $('.Agregar').click(function (e) {
+        e.preventDefault();
+        //Update the item to delete id so our model knows which one to delete
+
+        var rolId = $(this).data('id');
+      
+   
+        var url = '@Url.Action("_PartialRolesAdd", "Administracion")';
+        $.post(url, { RolId: rolId},
+             function (result) {
+
+                     if (result.success) {
+                      //   $('#myModal').modal('hide');
+                         $('#replacetarget').load(result.url); //  Load data from the server and place the returned HTML into the matched element
+                         $("#signupform").submit();
+                     } else {
+                         $('#myModalContent').html(result);
+                         bindForm(dialog);
+                     }
+
+             });
+
+    });
+
+
+
+
+</script>
+

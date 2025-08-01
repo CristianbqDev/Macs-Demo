@@ -1,0 +1,285 @@
+﻿
+
+@{
+ 
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+
+
+    <div class="col-lg-8">
+        <h2>Areas</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">Inicio</a>
+            </li>
+            <li class="active">
+                <strong>Areas</strong>
+            </li>
+
+
+        </ol>
+		 @Html.ValidationSummary(true)
+    </div>
+
+    <div class="col-lg-4">
+        <div class="title-action">
+            <a onclick="fnClickAddRow();" href="@Url.Action("Create", "Areas")" class="btn btn-primary ">Nuevo Area</a>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+<div class="wrapper wrapper-content animated fadeInRight">
+
+
+
+    <div class="ibox-content m-b-sm border-bottom" id="filtros" style="display:none">
+        <div class="row">
+
+				   <div class="col-md-2 padding-0">
+                <div class="input-group">
+                    <span class="input-group-addon"><i class="fa fa-info"></i></span><input type="text" placeholder="AreaId" class="input-sm form-control" id="txtAreaId">
+                </div>
+            </div>
+		   <div class="col-md-2 padding-0">
+                <div class="input-group">
+                    <span class="input-group-addon"><i class="fa fa-info"></i></span><input type="text" placeholder="PrestadorId" class="input-sm form-control" id="txtPrestadorId">
+                </div>
+            </div>
+		   <div class="col-md-2 padding-0">
+                <div class="input-group">
+                    <span class="input-group-addon"><i class="fa fa-info"></i></span><input type="text" placeholder="Descripcion" class="input-sm form-control" id="txtDescripcion">
+                </div>
+            </div>
+      
+	    </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-content">
+				        <div class="input-group pull-left col-lg-4" style="padding-left:0px;">
+                                <input type="text" placeholder="Buscar" class="input-sm form-control" id="txtBuscar"> <span class="input-group-btn">
+                                    <button type="button" class="btn btn-sm btn-primary" id="btnSearch"><i class="fa fa-search"></i></button>
+                                    <button type="button" class="btn btn-sm btn-default" id="btnFiltro"><i class="fa fa-filter"></i></button>
+									<button type="button" class="btn btn-sm btn-default" id="btnUpload"><i class="fa fa-cloud-upload"></i></button>
+                                </span>
+
+                            </div>
+
+<table class="table table-striped table-bordered table-hover" id="tAreas" cellspacing="0" width="100%">
+    <thead>
+
+    <tr>
+		<th>
+            No.
+        </th>
+        <th>
+            Centro
+        </th>
+        <th>
+            Área
+        </th>
+        
+    <th>Opciones</th>
+    </tr>
+	</thead>
+ </table>
+
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+ </div>
+
+
+
+
+
+
+
+@section Styles {
+
+	<link href="~/Content/style.css" rel="stylesheet" />
+
+    @Styles.Render("~/Content/plugins/dataTables/dataTablesStyles")
+    @Styles.Render("~/Content/plugins/chosen/chosenStyles")
+    @Styles.Render("~/plugins/datetimepicker")
+	@Styles.Render("~/plugins/toastrStyles")
+
+    <link href="~/Content/plugins/datetime/bootstrap-datetimepicker.min.css" rel="stylesheet" />
+
+}
+
+
+@section Scripts {
+
+    @Scripts.Render("~/plugins/dataTables")
+    @Scripts.Render("~/plugins/chosen")
+    @Scripts.Render("~/plugins/datetimepicker")
+	@Scripts.Render("~/plugins/toastr")
+
+    <script type="text/javascript">
+
+	  $(document).ready(function () {
+	         
+            //jQuery DataTables initialization
+            $('#tAreas').DataTable({
+                "processing": true, // for show processing bar
+                "serverSide": true, // for process on server side
+                "orderMulti": false, // for disable multi column order
+                "dom": '<"html5buttons"B>Trtglp', // for hide default global search box // little confusion? don't worry I explained in the tutorial website
+                "ajax": {
+                    "url": "/Areas/JIndex",
+                    "type": "POST",
+                    "datatype": "json"
+                },
+                "order": [[0, "desc"]],
+                buttons: [
+                    {
+                        extend: 'copy', exportOptions: {
+                columns: [0,1,2,]
+                        }
+                    },
+                    {
+                        extend: 'csv', exportOptions: {
+                            columns: [0,1,2,]
+                        }
+                    },
+                    {
+                        extend: 'excel', title: 'Areas', exportOptions: {
+                            columns: [0,1,2,]
+                        } },
+                    {
+                        extend: 'pdf', title: 'Areas', exportOptions: {
+                            columns: [0,1,2,]
+                        }
+                    },
+
+                    {
+                        extend: 'print',
+                        exportOptions: {
+                            columns: [0,1,2,]
+                        },
+                        customize: function (win) {
+                            $(win.document.body).addClass('white-bg');
+                            $(win.document.body).css('font-size', '10px');
+
+                            $(win.document.body).find('table')
+                                    .addClass('compact')
+                                    .css('font-size', 'inherit');
+                        }
+                    },
+
+
+                ],
+                "columns" : [
+
+   { "data": "AreaId", "name": "AreaId", "sWidth": "5%" },
+    
+    { "data": "PrestadorDescripcion", "name": "PrestadorDescripcion", "sWidth": "15%" },
+
+    { "data": "Descripcion", "name": "Descripcion", "sWidth": "15%" },
+
+	 {
+           "sWidth": "15%",
+           "render": function (data, type, item) {
+           return '<div class="btn-group pull-right">'
+           + '<a href="/Areas/Details?id=' + item.AreaId + '" class="btn-primary btn btn-xs">Detalle</a>'
+           + '<a  href="/Areas/Edit?id=' + item.AreaId + '" class="btn-white btn btn-xs">Editar</a>'
+           + '<a href="/Areas/Delete?id=' + item.AreaId + '" class="btn-white btn btn-xs">Eliminar</a>'
+           + '</div>';
+
+         }
+     }
+                    ]
+            });
+            
+
+            //Apply Custom search on jQuery DataTables here
+            oTable = $('#tAreas').DataTable();
+            $(".dataTables_filter :input").on('input', function (e) {
+                oTable.columns(0).search($(this).val().trim());
+                oTable.draw();
+
+            });
+
+            $('#btnSearch').click(function () {
+
+                oTable.columns(0).search($('#txtBuscar').val().trim());
+                oTable.draw();
+            });
+
+            $("#btnFiltro").click(function () {
+
+                var x = document.getElementById("filtros");
+   
+                if (x.style.display === "none") {
+                    x.style.display = "block";
+                } else {
+                    x.style.display = "none";
+                }
+            });
+
+			   $("#btnUpload").click(function () {
+
+                var x = document.getElementById("upload");
+
+                if (x.style.display === "none") {
+                    x.style.display = "block";
+                } else {
+                    x.style.display = "none";
+                }
+            });
+
+
+			$('#txtAreaId').change(function () {
+
+                oTable.columns(1).search($('#txtAreaId').val().trim());
+                oTable.draw();
+            });
+
+		  	$('#txtPrestadorId').change(function () {
+
+                oTable.columns(2).search($('#txtPrestadorId').val().trim());
+                oTable.draw();
+            });
+		  	$('#txtDescripcion').change(function () {
+
+                oTable.columns(3).search($('#txtDescripcion').val().trim());
+                oTable.draw();
+            });
+			 
+
+			     if ('@ViewBag.message'!="") {
+		  	                // Display a success toast, with a title
+		  	                toastr.options = {
+		  	                    "closeButton": true,
+		  	                    "debug": false,
+		  	                    "progressBar": false,
+		  	                    "positionClass": "toast-top-right",
+		  	                    "showDuration": "400",
+		  	                    "hideDuration": "1000",
+		  	                    "timeOut": "7000",
+		  	                    "extendedTimeOut": "1000",
+		  	                    "showEasing": "swing",
+		  	                    "hideEasing": "linear",
+		  	                    "showMethod": "fadeIn",
+		  	                    "hideMethod": "fadeOut"
+		  	                }
+
+		  	                toastr.error('@ViewBag.message', 'Error al cargar el archivo!')
+
+		  	            };
+
+			  });
+    </script>
+}
+

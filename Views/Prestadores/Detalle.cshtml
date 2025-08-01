@@ -1,0 +1,268 @@
+﻿@model Nutriciones.Web.ViewModels.PrestadorViewModel
+
+@{
+    ViewBag.Title = "Detalle Centro";
+}
+
+@Scripts.Render("~/bundles/jquery")
+
+
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-8">
+        <h2>Centros de Servicio</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">Inicio</a>
+            </li>
+            <li>
+                <a>Centros</a>
+            </li>
+            <li class="active">
+                <strong>Detalle</strong>
+            </li>
+
+        </ol>
+
+    </div>
+    <div class="col-sm-4">
+        <div class="title-action">
+            @Html.ActionLink("Volver a la Lista", "Index","Prestadores",null, new { @class = "btn btn-primary" })
+          
+        </div>
+    </div>
+</div>
+
+
+
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+            
+
+
+                <div class="form-horizontal">
+
+                    @using (Html.BeginForm())
+                    {
+
+
+                        <div class="ibox">
+                            <div class="ibox-title">
+                                <h5>Datos Centro</h5>
+                                <div class="ibox-tools">
+                                    <a class="collapse-link">
+                                        <i class="fa fa-chevron-up"></i>
+                                    </a>
+                                    <a class="fullscreen-link">
+                                        <i class="fa fa-expand"></i>
+                                    </a>
+
+                                </div>
+                            </div>
+                            <div class="ibox-content">
+
+                                @Html.AntiForgeryToken()
+                                @Html.ValidationSummary(true)
+                                @Html.HiddenFor(model => model.PrestadorId)
+
+
+
+
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Nombre, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.Nombre)
+                                        @Html.ValidationMessageFor(model => model.Nombre)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Rnc, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.Rnc)
+                                        @Html.ValidationMessageFor(model => model.Rnc)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.TipoPrestadorId, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.DropDownListFor(model => model.TipoPrestadorId, (IEnumerable<SelectListItem>)ViewBag.tiposPrestadores, "Seleccione una opción", new { @class = "form-control" })
+                                        @Html.ValidationMessageFor(model => model.TipoPrestadorId)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Telefono, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.Telefono, new { htmlAttributes = new { data_mask = "(999)-999-9999" }, })
+                                        @Html.ValidationMessageFor(model => model.Telefono)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.RegionSnsId, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.DropDownListFor(model => model.RegionSnsId, (IEnumerable<SelectListItem>)ViewBag.regiones, "Seleccione una opción", new { @class = "form-control chosen-select" })
+                                        @Html.ValidationMessageFor(model => model.RegionSnsId)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.ProvinciaId, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.DropDownListFor(model => model.ProvinciaId, (IEnumerable<SelectListItem>)ViewBag.provincias, "Seleccione una opción", new { @class = "form-control chosen-select" })
+                                        @Html.ValidationMessageFor(model => model.ProvinciaId)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.MunicipioId, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.DropDownListFor(model => model.MunicipioId, (IEnumerable<SelectListItem>)ViewBag.municipios, "Seleccione una opción", new { @class = "form-control chosen-select" })
+                                        @Html.ValidationMessageFor(model => model.MunicipioId)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Direccion, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.Direccion)
+                                        @Html.ValidationMessageFor(model => model.Direccion)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Abacus, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.Abacus)
+                                        @Html.ValidationMessageFor(model => model.Abacus)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.SAC, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.SAC)
+                                        @Html.ValidationMessageFor(model => model.SAC)
+                                    </div>
+                                </div>
+
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.SinLiberacion, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.SinLiberacion)
+                                        @Html.ValidationMessageFor(model => model.SinLiberacion)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Aprobacion, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.Aprobacion)
+                                        @Html.ValidationMessageFor(model => model.Aprobacion)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.OrgVtas, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.OrgVtas)
+                                        @Html.ValidationMessageFor(model => model.OrgVtas)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Canal, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.Canal)
+                                        @Html.ValidationMessageFor(model => model.Canal)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Sector, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.Sector)
+                                        @Html.ValidationMessageFor(model => model.Sector)
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.OficinaVtas, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.OficinaVtas)
+                                        @Html.ValidationMessageFor(model => model.OficinaVtas)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Correo, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.Correo)
+                                        @Html.ValidationMessageFor(model => model.Correo)
+                                    </div>
+                                </div>
+
+
+                                <div class="form-group ">
+                                    <div class="col-md-12">
+                                        <div class="pull-right">
+                                            @Html.ActionLink("Volver a la lista", "Index", null, new { @class = "btn btn-white" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+
+
+
+
+                    }
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+<div class="modal inmodal" id="myModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div id='myModalContent'></div>
+    </div>
+</div>
+
+
+    @section Styles {
+
+        @Styles.Render("~/plugins/jasnyBootstrapStyles")
+        @Styles.Render("~/plugins/dataPickerStyles")
+        @Styles.Render("~/Content/plugins/chosen/chosenStyles")
+        @Styles.Render("~/plugins/datetimepicker")
+        @Styles.Render("~/Content/plugins/sweetalert/sweetalertStyles")
+
+        <link href="~/Content/plugins/datetime/bootstrap-datetimepicker.min.css" rel="stylesheet" />
+
+
+
+    }
+
+    @section Scripts {
+
+        @Scripts.Render("~/plugins/dataPicker")
+        @Scripts.Render("~/plugins/jasnyBootstrap")
+        @Scripts.Render("~/plugins/chosen")
+        @Scripts.Render("~/plugins/datetimepicker")
+        @Scripts.Render("~/plugins/sweetalert")
+
+}
+

@@ -1,0 +1,47 @@
+﻿@using Nutriciones.Web.Helpers
+@model Nutriciones.Modelo.Prestador
+
+
+<div class="modal-content animated fadeInDown">
+    <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h6 class="modal-title" id="myModalLabel">Seguro que desea eliminar este prestador?</h6>
+    </div>
+    @using (Html.BeginForm("_PartialPrestadorDelete", "Administracion", FormMethod.Post))
+    {
+
+        <div class="modal-body">
+
+            @Html.HiddenFor(n => n.PrestadorId)
+
+
+            <div id="per">
+                <dl class="dl-horizontal">
+
+
+                    <dt>
+                        @Html.DisplayName("Rol")
+                    </dt>
+
+                    <dd>
+                        @Html.DisplayFor(model => model.Nombre)
+                    </dd>
+                </dl>
+            </div>
+
+        </div>
+
+
+        <div class="modal-footer">
+            <button class="btn" type="button" data-dismiss="modal">No</button>
+            <input class="btn btn-danger" type="submit" value="Si" />
+        </div>
+    }
+</div>
+
+    @section Scripts {
+        @Scripts.Render("~/bundles/jqueryval")
+
+
+    }
+

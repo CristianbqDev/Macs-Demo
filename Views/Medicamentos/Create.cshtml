@@ -1,0 +1,447 @@
+﻿@model Nutriciones.Web.ViewModels.MedicamentoViewModel
+
+@{
+
+}
+
+
+@using (Html.BeginForm())
+{
+
+
+    <div class="row wrapper border-bottom white-bg page-heading">
+        <div class="col-lg-8">
+            <h2>Medicamentos</h2>
+            <ol class="breadcrumb">
+                <li>
+                    <a href="@Url.Action("Index", "Home")">Inicio</a>
+                </li>
+                <li>
+                    <a href="@Url.Action("Index", "Medicamentos")">Medicamentos</a>
+                </li>
+                <li class="active">
+                    <strong>Crear</strong>
+                </li>
+
+            </ol>
+
+        </div>
+
+        <div class="col-sm-4">
+            <div class="title-action">
+                @Html.ActionLink("Volver a la Lista", "Index", "Medicamentos", null, new { @class = "btn btn-primary" })
+                <input type="submit" value="Crear" class="btn btn-primary" />
+
+            </div>
+        </div>
+    </div>
+
+    <div class="wrapper wrapper-content animated fadeInRight">
+        <div class="row">
+            <div class="tabs-container">
+                <div class="tabs">
+                    <ul class="nav nav-tabs">
+                        <li class="active"><a data-toggle="tab" href="#tab-1"><i class="fa fa-user"></i>Datos Medicamento</a></li>
+                        <li id="tab2" class=""><a data-toggle="tab" href="#tab-2"><i class="fa fa-briefcase"></i> <span> Unidades</span></a></li>
+                        <li id="tab3" class=""><a data-toggle="tab" href="#tab-3"><i class="fa fa-briefcase"></i> <span> Rango Código</span></a></li>
+                    </ul>
+
+
+
+
+
+                    <div class="form-horizontal">
+                        <div class="tab-content ">
+                            @Html.AntiForgeryToken()
+                            @Html.ValidationSummary(true)
+
+                            <div id="tab-1" class="tab-pane active">
+                                <div class="panel-body">
+                                    <div class="col-md-12">
+                                        <div class="animated fadeInDown">
+
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.Codigo, new { @class = "control-label col-md-2" })
+                                                <div class="col-md-10">
+                                                    @Html.EditorFor(model => model.Codigo)
+                                                    @Html.ValidationMessageFor(model => model.Codigo)
+                                                </div>
+                                            </div>
+
+
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.Descripcicon, new { @class = "control-label col-md-2" })
+                                                <div class="col-md-10">
+                                                    @Html.EditorFor(model => model.Descripcicon)
+                                                    @Html.ValidationMessageFor(model => model.Descripcicon)
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.Nomenclatura, new { @class = "control-label col-md-2" })
+                                                <div class="col-md-10">
+                                                    @Html.EditorFor(model => model.Nomenclatura)
+                                                    @Html.ValidationMessageFor(model => model.Nomenclatura)
+                                                </div>
+                                            </div>
+
+
+                                            <div class="form-group">
+
+                                                @Html.LabelFor(model => model.UnidadId, "Unidad", new { @class = "control-label col-md-2" })
+                                                <div class="col-md-10">
+                                                    @Html.DropDownList("UnidadId", null, new { @class = "form-control  chosen-select" })
+                                                    @Html.ValidationMessageFor(model => model.UnidadId)
+                                                </div>
+                                            </div>
+
+
+                                            <div class="form-group">
+
+                                                @Html.LabelFor(model => model.TipoMedicamentoId,  new { @class = "control-label col-md-2" })
+                                                <div class="col-md-10">
+                                                    @Html.DropDownList("TipoMedicamentoId", null, new { @class = "form-control" })
+                                                    @Html.ValidationMessageFor(model => model.TipoMedicamentoId)
+                                                </div>
+                                            </div>
+
+
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.CodigoSap, new { @class = "control-label col-md-2" })
+                                                <div class="col-md-10">
+                                                    @Html.EditorFor(model => model.CodigoSap)
+                                                    @Html.ValidationMessageFor(model => model.CodigoSap)
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.Prioridad, new { @class = "control-label col-md-2" })
+                                                <div class="col-md-10">
+                                                    @Html.EditorFor(model => model.Prioridad)
+                                                    @Html.ValidationMessageFor(model => model.Prioridad)
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.CodigoExactamix, new { @class = "control-label col-md-2" })
+                                                <div class="col-md-10">
+                                                    @Html.EditorFor(model => model.CodigoExactamix)
+                                                    @Html.ValidationMessageFor(model => model.CodigoExactamix)
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.Osmolaridad, new { @class = "control-label col-md-2" })
+                                                <div class="col-md-10">
+                                                    @Html.EditorFor(model => model.Osmolaridad)
+                                                    @Html.ValidationMessageFor(model => model.Osmolaridad)
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                             
+                                                    <div class="col-md-offset-2 col-md-10">
+                                                        @Html.LabelFor(model => model.Hospital, new { @class = "col-md-1" })
+                                                        @Html.CheckBoxFor(model => model.Hospital, new { @class = "col-md-1" })
+                                                        @Html.ValidationMessageFor(model => model.Hospital)
+                                                        @Html.LabelFor(model => model.Clinica, new { @class = "col-md-1" })
+                                                        @Html.CheckBoxFor(model => model.Clinica, new { @class = "col-md-1" })
+                                                        @Html.ValidationMessageFor(model => model.Clinica)
+                                                        @Html.LabelFor(model => model.Domiciliaria, new { @class = "col-md-1" })
+                                                        @Html.CheckBoxFor(model => model.Domiciliaria, new { @class = "col-md-1" })
+                                                        @Html.ValidationMessageFor(model => model.Domiciliaria)
+
+
+                                                    </div>
+                                                </div>
+
+
+                                            <div class="form-group">
+                                                <div class="col-md-offset-2 col-md-10">
+                                                    <input type="submit" value="Crear" class="btn btn-primary" />
+                                                    @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-white" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="tab-2" class="tab-pane">
+                                <div class="panel-body">
+                                    <div class="col-md-12">
+                                        <div class="animated fadeInDown">
+
+                                                <div class="panel panel-default tabla-lista">
+                                                    <div class="panel-heading">
+                                                        <strong>Unidades Alternas</strong>
+                                                    </div>
+                                                    <table class="table table-responsive" id="medicamentosUnidades">
+                                                        <tr>
+                                                            <th style="width:70%">
+                                                                @Html.DisplayName("Unidad")
+                                                            </th>
+                                                            <th style="width:30%">
+                                                                @Html.DisplayName("Conversión")
+                                                            </th>
+
+                                                            <th>
+                                                                <a id="addNewUnidad" class="btn-bitbucket pull-right fa fa-plus" title="Agregar" data-original-title="Default tooltip" data-toggle="tooltip"></a>
+
+                                                            </th>
+                                                            <th></th>
+                                                        </tr>
+
+                                                        @if (Model !=null && Model.MedicamentosUnidades != null)
+                                                        {
+                                                            for (int i = 0; i < Model.MedicamentosUnidades.Count(); i++)
+                                                            {
+
+                                                                <tr id="@i">
+                                                                    <td>
+
+                                                                        @Html.Hidden("MedicamentosUnidades.index", @i)
+                                                                        @Html.Hidden("MedicamentosUnidades[" + @i + "].MedicamentoUnidadId", Model.MedicamentosUnidades[i].MedicamentoUnidadId, new { @readonly = "readonly" })
+
+
+                                                                        @Html.DropDownList("MedicamentosUnidades[" + @i + "].UnidadId", new SelectList(ViewBag.unidades, "Value", "Text", Model.MedicamentosUnidades[i].UnidadId), "Seleccione Unidad", new { @class = "form-control chosen-select" })
+                                                                        @Html.ValidationMessageFor(model => model.MedicamentosUnidades[i].UnidadId)
+
+                                                                    </td>
+                                                                    <td>
+                                                                        @Html.TextBox("MedicamentosUnidades[" + @i + "].Equivalente", Model.MedicamentosUnidades[i].Equivalente, new { @class = "form-control", @style = "width:100%;" })
+                                                                        @Html.ValidationMessageFor(model => model.MedicamentosUnidades[i].Equivalente  )
+
+                                                                    </td>
+                                                                    <td>
+                                                                        <div class="pull-right">
+                                                                            <a class="btn-bitbucket pull-right fa fa-trash EliminarUnidad" title="Eliminar" data-original-title="Default tooltip" data-toggle="tooltip" data-id="@i"></a>
+                                                                        </div>
+
+                                                                    </td>
+
+                                                                </tr>
+
+                                                            }
+                                                        }
+
+                                                    </table>
+                                                </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="tab-3" class="tab-pane">
+                                <div class="panel-body">
+                                    <div class="col-md-12">
+                                        <div class="animated fadeInDown">
+
+                                            <div class="panel panel-default tabla-lista">
+                                                <div class="panel-heading">
+                                                    <strong>Rangos Códigos</strong>
+                                                </div>
+                                                <table class="table table-responsive" id="medicamentosRangos">
+                                                    <tr>
+                                                        <th style="width:30%">
+                                                            @Html.DisplayName("Código SAP")
+                                                        </th>
+                                                        <th style="width:20%">
+                                                            @Html.DisplayName("Minimo")
+                                                        </th>
+                                                        <th style="width:20%">
+                                                            @Html.DisplayName("Maximo")
+                                                        </th>
+                                                        <th style="width:30%">
+                                                            @Html.DisplayName("Nutrición")
+                                                        </th>
+                                                        <th style="width:20%">
+                                                            @Html.DisplayName("Prioridad")
+                                                        </th>
+                                                        <th>
+                                                            <a id="addNewRango" class="btn-bitbucket pull-right fa fa-plus" title="Agregar" data-original-title="Default tooltip" data-toggle="tooltip"></a>
+
+                                                        </th>
+                                                        <th></th>
+                                                    </tr>
+
+                                                    @if (Model != null && Model.MedicamentosRangos != null)
+                                                    {
+                                                        for (int i = 0; i < Model.MedicamentosRangos.Count(); i++)
+                                                        {
+
+                                                            <tr id="@i">
+                                                                <td>
+
+                                                                    @Html.Hidden("MedicamentosRangos.index", @i)
+                                                                    @Html.Hidden("MedicamentosRangos[" + @i + "].MedicamentoRangoId", Model.MedicamentosRangos[i].MedicamentoRangoId, new { @readonly = "readonly" })
+
+                                                                    @Html.TextBox("MedicamentosRangos[" + @i + "].CodigoSap", Model.MedicamentosRangos[i].CodigoSap, new { @class = "tabla-margen2", @style = "width:100%;" })
+                                                                    @Html.ValidationMessageFor(model => model.MedicamentosRangos[i].CodigoSap)
+
+                                                                </td>
+                                                                <td>
+                                                                    @Html.TextBox("MedicamentosRangos[" + @i + "].Inicio", Model.MedicamentosRangos[i].Inicio, new { @class = "tabla-margen2", @style = "width:100%;" })
+                                                                    @Html.ValidationMessageFor(model => model.MedicamentosRangos[i].Inicio)
+
+                                                                </td>
+                                                                <td>
+                                                                    @Html.TextBox("MedicamentosRangos[" + @i + "].Fin", Model.MedicamentosRangos[i].Fin, new { @class = "tabla-margen2", @style = "width:100%;" })
+                                                                    @Html.ValidationMessageFor(model => model.MedicamentosRangos[i].Fin)
+
+                                                                </td>
+                                                                <td>
+                                                                    @Html.DropDownList("MedicamentosRangos[" + @i + "].TipoNutricionId", new SelectList(ViewBag.tiposNutriciones, "Value", "Text", Model.MedicamentosRangos[i]), "Seleccione  tipo Nutrición", new { @class = "tabla-margen2", @style = "width:100%;" })
+                                                                    @Html.ValidationMessageFor(model => model.MedicamentosRangos[i].TipoNutricionId)
+
+                                                                </td>
+                                                                <td>
+                                                                    @Html.TextBox("MedicamentosRangos[" + @i + "].Prioridad", Model.MedicamentosRangos[i].Prioridad, new { @class = "tabla-margen2", @style = "width:100%;" })
+                                                                    @Html.ValidationMessageFor(model => model.MedicamentosRangos[i].Prioridad)
+
+                                                                </td>
+
+<td>
+                                                                    <div class="pull-right">
+                                                                        <a class="btn-bitbucket pull-right fa fa-trash EliminarRango" title="Eliminar" data-original-title="Default tooltip" data-toggle="tooltip" data-id="@i"></a>
+                                                                    </div>
+
+                                                                </td>
+
+                                                            </tr>
+
+                                                        }
+                                                    }
+
+                                                </table>
+                                            </div>
+
+
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+                        </div>
+                      </div>
+                 </div>
+            </div>
+        </div>
+    </div>
+}
+
+
+
+
+<div class="modal inmodal" id="myModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div id='myModalContent'></div>
+    </div>
+</div>
+
+@section Styles {
+
+    @Styles.Render("~/plugins/jasnyBootstrapStyles")
+    @Styles.Render("~/plugins/dataPickerStyles")
+    @Styles.Render("~/Content/plugins/chosen/chosenStyles")
+    @Styles.Render("~/plugins/datetimepicker")
+
+    <link href="~/Content/plugins/datetime/bootstrap-datetimepicker.min.css" rel="stylesheet" />
+
+
+
+}
+
+@section Scripts {
+
+    @Scripts.Render("~/plugins/dataPicker")
+    @Scripts.Render("~/plugins/jasnyBootstrap")
+    @Scripts.Render("~/plugins/chosen")
+    @Scripts.Render("~/plugins/datetimepicker")
+
+
+
+
+
+
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+
+
+            var config = {
+                '.chosen-select': { width: "100%" },
+                '.chosen-select-deselect': { allow_single_deselect: true },
+                '.chosen-select-no-single': { disable_search_threshold: 10 },
+                '.chosen-select-no-results': { no_results_text: 'Oops, nothing found!' },
+                '.chosen-select-width': { width: "95%" }
+            }
+
+
+
+
+            for (var selector in config) {
+                $(selector).chosen(config[selector]);
+            }
+
+
+            
+
+            $("#addNewUnidad").on('click', function () {
+                $("#myloading").show();
+                $.ajax({
+                    async: false,
+                    url: '/Medicamentos/NewMedicamentoUnidad'
+                }).success(function (partialView) {
+
+                    $("#medicamentosUnidades").find("tbody").append(partialView);
+
+                });
+
+                $("#myloading").hide();
+            });
+
+            $('.EliminarUnidad').click(function (e) {
+                e.preventDefault();
+
+                var id = $(this).data('id');
+                removeRow(id);
+
+            });
+
+
+            $("#addNewRango").on('click', function () {
+                $("#myloading").show();
+                $.ajax({
+                    async: false,
+                    url: '/Medicamentos/NewMedicamentoRango'
+                }).success(function (partialView) {
+
+                    $("#medicamentosRangos").find("tbody").append(partialView);
+
+                });
+
+                $("#myloading").hide();
+            });
+
+            $('.EliminarRango').click(function (e) {
+                e.preventDefault();
+
+                var id = $(this).data('id');
+                removeRow(id);
+
+            });
+
+            function removeRow(id) {
+                $('#' + id).remove();
+            }
+
+        });
+
+
+    </script>
+}
+
+
+

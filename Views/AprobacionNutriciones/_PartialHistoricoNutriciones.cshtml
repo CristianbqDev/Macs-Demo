@@ -1,0 +1,95 @@
+﻿
+@using Nutriciones.Modelo
+@using Nutriciones.Web.Helpers
+@using Nutriciones.Web.ViewModels
+@using PagedList.Mvc
+@using PagedList
+
+<link href="/Content/PagedList.css" rel="stylesheet" type="text/css" />
+
+@model PagedList<Nutriciones.Modelo.ListaNutricion>
+
+<table class="table table-bordered table-inverse">
+    <thead>
+        <tr>
+            <th>No.</th>
+            <th>Hospital o Clínica</th>
+            <th>Tipo</th>
+            <th>Fecha</th>
+            <th>Doctor</th>
+            <th>Estado</th>
+            <th>Opciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+
+                    @Html.DisplayFor(modelItem => item.NutricionId)
+
+                </td>
+                <td>
+
+                    @Html.DisplayFor(modelItem => item.Prestador)
+
+                </td>
+                <td>
+
+                    @Html.DisplayFor(modelItem => item.TipoNutricion)
+
+                </td>
+                <td>
+
+                    @Html.DisplayFor(modelItem => item.Fecha)
+
+                </td>
+                <td>
+
+                    @Html.DisplayFor(modelItem => item.Doctor)
+
+                </td>
+                <td>
+
+                    @Html.DisplayFor(modelItem => item.EstadoNutricion)
+
+                </td>
+
+                <td>
+
+                   @Html.ActionLink("Ver","Detalle", new { NutricionId=item.NutricionId})
+
+                </td>
+            </tr>
+        }
+
+
+    </tbody>
+</table>
+@Html.PagedListPager((IPagedList)Model, page => Url.Action("_PartialHistoricoNutriciones", "AprobacionNutriciones", new { pacienteId = ViewBag.pacienteId, page }), new PagedListRenderOptions() { LiElementClasses = new List<string> { "paginacion-detalle" } })
+
+
+@section Scripts {%
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/jquery.maskedinput.min.js"></script>
+
+
+}
+
+
+<script type="text/javascript">
+    $(function () {
+        $.ajaxSetup({ cache: false });
+
+        $(".paginacion-detalle").on("click", function (e) {
+
+            $('#target').load($("a", this).attr('href'));
+
+            return false;
+        });
+    });
+
+
+</script>
+

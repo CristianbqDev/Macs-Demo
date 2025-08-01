@@ -1,0 +1,384 @@
+﻿
+
+@{
+ 
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+
+
+    <div class="col-lg-8">
+        <h2>Pedidos de Nutriciones </h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">Inicio</a>
+            </li>
+            <li class="active">
+                <strong>Pedidos de Nutriciones</strong>
+            </li>
+
+
+        </ol>
+		 @Html.ValidationSummary(true)
+    </div>
+
+    <div class="col-lg-4">
+        <div class="title-action">
+            <a onclick="fnClickAddRow();" href="@Url.Action("Create", "PedidosManuales")" class="btn btn-primary ">Nuevo Pedido</a>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+<div class="wrapper wrapper-content animated fadeInRight">
+
+	    
+
+    <div class="ibox-content m-b-sm border-bottom" id="filtros" style="display:none">
+        <div class="row">
+
+				   <div class="col-md-2 padding-0">
+                <div class="input-group">
+                    <span class="input-group-addon"><i class="fa fa-info"></i></span><input type="text" placeholder="NutricionPedidoId" class="input-sm form-control" id="txtNutricionPedidoId">
+                </div>
+            </div>
+		   <div class="col-md-2 padding-0">
+                <div class="input-group">
+                    <span class="input-group-addon"><i class="fa fa-info"></i></span><input type="text" placeholder="Fecha" class="input-sm form-control" id="txtFecha">
+                </div>
+            </div>
+		   <div class="col-md-2 padding-0">
+                <div class="input-group">
+                    <span class="input-group-addon"><i class="fa fa-info"></i></span><input type="text" placeholder="Centro" class="input-sm form-control" id="txtPrestadorId">
+                </div>
+            </div>
+
+		   <div class="col-md-2 padding-0">
+                <div class="input-group">
+                    <span class="input-group-addon"><i class="fa fa-info"></i></span><input type="text" placeholder="TipoNutricion" class="input-sm form-control" id="txtTipoNutricionId">
+                </div>
+            </div>
+		   <div class="col-md-2 padding-0">
+                <div class="input-group">
+                    <span class="input-group-addon"><i class="fa fa-info"></i></span><input type="text" placeholder="Conduce" class="input-sm form-control" id="txtConduce">
+                </div>
+            </div>
+		   <div class="col-md-2 padding-0">
+                <div class="input-group">
+                    <span class="input-group-addon"><i class="fa fa-info"></i></span><input type="text" placeholder="Comentarios" class="input-sm form-control" id="txtComentarios">
+                </div>
+            </div>
+		   <div class="col-md-2 padding-0">
+                <div class="input-group">
+                    <span class="input-group-addon"><i class="fa fa-info"></i></span><input type="text" placeholder="Estado" class="input-sm form-control" id="txtEstadoNutricionId">
+                </div>
+            </div>
+      
+	    </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-content">
+				        <div class="input-group pull-left col-lg-4" style="padding-left:0px;">
+                                <input type="text" placeholder="Buscar" class="input-sm form-control" id="txtBuscar"> <span class="input-group-btn">
+                                    <button type="button" class="btn btn-sm btn-primary" id="btnSearch"><i class="fa fa-search"></i></button>
+                                    <button type="button" class="btn btn-sm btn-default" id="btnFiltro"><i class="fa fa-filter"></i></button>
+									<button type="button" class="btn btn-sm btn-default" id="btnUpload"><i class="fa fa-cloud-upload"></i></button>
+                                </span>
+
+                            </div>
+
+<table class="table table-striped table-bordered table-hover" id="tPedidosManuales" cellspacing="0" width="100%">
+    <thead>
+
+    <tr>
+		<th>
+            No.
+        </th>
+        <th>
+            Fecha
+        </th>
+        <th>
+            Centro
+        </th>
+        <th>
+            Tipo Nutrición
+        </th>
+        <th>
+            Conduce
+        </th>
+        <th>
+            Comentarios
+        </th>
+        <th>
+            Estado
+        </th>
+        
+    <th>Opciones</th>
+    </tr>
+	</thead>
+ </table>
+
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+ </div>
+
+
+
+
+
+
+
+@section Styles {
+
+	<link href="~/Content/style.css" rel="stylesheet" />
+
+    @Styles.Render("~/Content/plugins/dataTables/dataTablesStyles")
+    @Styles.Render("~/Content/plugins/chosen/chosenStyles")
+    @Styles.Render("~/plugins/datetimepicker")
+	@Styles.Render("~/plugins/toastrStyles")
+
+    <link href="~/Content/plugins/datetime/bootstrap-datetimepicker.min.css" rel="stylesheet" />
+
+}
+
+
+@section Scripts {
+
+    @Scripts.Render("~/plugins/dataTables")
+    @Scripts.Render("~/plugins/chosen")
+    @Scripts.Render("~/plugins/datetimepicker")
+	@Scripts.Render("~/plugins/toastr")
+
+    <script type="text/javascript">
+
+	  $(document).ready(function () {
+	         
+            //jQuery DataTables initialization
+            $('#tPedidosManuales').DataTable({
+                "processing": true, // for show processing bar
+                "serverSide": true, // for process on server side
+                "orderMulti": false, // for disable multi column order
+                "dom": '<"html5buttons"B>Trtglp', // for hide default global search box // little confusion? don't worry I explained in the tutorial website
+                "ajax": {
+                    "url": "/PedidosManuales/JIndex",
+                    "type": "POST",
+                    "datatype": "json"
+                },
+                "order": [[0, "desc"]],
+                buttons: [
+                    {
+                        extend: 'copy', exportOptions: {
+                columns: [0,1,2,3,4,5,6,7,]
+                        }
+                    },
+                    {
+                        extend: 'csv', exportOptions: {
+                            columns: [0,1,2,3,4,5,6,7,]
+                        }
+                    },
+                    {
+                        extend: 'excel', title: 'PedidosManuales', exportOptions: {
+                            columns: [0,1,2,3,4,5,6,7,]
+                        } },
+                    {
+                        extend: 'pdf', title: 'PedidosManuales', exportOptions: {
+                            columns: [0,1,2,3,4,5,6,7,]
+                        }
+                    },
+
+                    {
+                        extend: 'print',
+                        exportOptions: {
+                            columns: [0,1,2,3,4,5,6,7,]
+                        },
+                        customize: function (win) {
+                            $(win.document.body).addClass('white-bg');
+                            $(win.document.body).css('font-size', '10px');
+
+                            $(win.document.body).find('table')
+                                    .addClass('compact')
+                                    .css('font-size', 'inherit');
+                        }
+                    },
+
+
+                ],
+                "columns" : [
+
+   { "data": "NutricionPedidoId", "name": "NutricionPedidoId", "sWidth": "5%" },
+    
+                              {
+
+                                  "data": "Fecha",
+                                  "name": "Fecha",
+                                  "visible": true,
+                                  "title": "Fecha",
+                                  "sWidth": "10%",
+                                  "render": function (value) {
+                                      if (value === null) return "";
+
+                                      var pattern = /Date\(([^)]+)\)/;
+                                      var results = pattern.exec(value);
+                                      var dt = new Date(parseFloat(results[1]));
+
+                                      return dt.getDate() + "/" + (dt.getMonth() + 1) + "/" + dt.getFullYear();
+                                  }
+                              },
+
+    { "data": "Prestador", "name": "Prestador", "sWidth": "10%" },
+
+
+    { "data": "TipoNutricion", "name": "TipoNutricion", "sWidth": "10%" },
+
+    { "data": "Conduce", "name": "Conduce", "sWidth": "10%" },
+
+    { "data": "Comentarios", "name": "Comentarios", "sWidth": "15%" },
+
+    { "data": "EstadoNutricion", "name": "EstadoNutricion", "sWidth": "15%" },
+
+	 {
+           "sWidth": "20%",
+           "render": function (data, type, item) {
+               if (parseInt(item.EstadoNutricionId) < 5) {
+
+                   return '<div class="btn-group pull-right">'
+                   + '<a href="/PedidosManuales/Duplicar?id=' + item.NutricionPedidoId + '" class="btn-white btn btn-xs">Duplicar</a>'
+                   + '<a href="/PedidosManuales/Details?id=' + item.NutricionPedidoId + '" class="btn-primary btn btn-xs">Detalle</a>'
+                   + '<a  href="/PedidosManuales/Edit?id=' + item.NutricionPedidoId + '" class="btn-white btn btn-xs">Editar</a>'
+                   + '<a href="/PedidosManuales/Delete?id=' + item.NutricionPedidoId + '" class="btn-white btn btn-xs">Eliminar</a>'
+                   + '</div>';
+
+               } else {
+
+                   return '<div class="btn-group pull-right">'
+                  + '<a href="/PedidosManuales/Duplicar?id=' + item.NutricionPedidoId + '" class="btn-white btn btn-xs">Duplicar</a>'
+                  + '<a href="/PedidosManuales/Details?id=' + item.NutricionPedidoId + '" class="btn-primary btn btn-xs">Detalle</a>'
+                  + '<button href="" disabled class="btn-white btn btn-xs">Editar</button>'
+                  + '<button href=""  disabled class="btn-white btn btn-xs">Eliminar</button>'
+                  + '</div>';
+
+               }
+
+         }
+     }
+                    ]
+            });
+            
+
+            //Apply Custom search on jQuery DataTables here
+            oTable = $('#tPedidosManuales').DataTable();
+            $(".dataTables_filter :input").on('input', function (e) {
+                oTable.columns(0).search($(this).val().trim());
+                oTable.draw();
+
+            });
+
+            $('#btnSearch').click(function () {
+
+                oTable.columns(0).search($('#txtBuscar').val().trim());
+                oTable.draw();
+            });
+
+            $("#btnFiltro").click(function () {
+
+                var x = document.getElementById("filtros");
+   
+                if (x.style.display === "none") {
+                    x.style.display = "block";
+                } else {
+                    x.style.display = "none";
+                }
+            });
+
+			   $("#btnUpload").click(function () {
+
+                var x = document.getElementById("upload");
+
+                if (x.style.display === "none") {
+                    x.style.display = "block";
+                } else {
+                    x.style.display = "none";
+                }
+            });
+
+
+			$('#txtNutricionPedidoId').change(function () {
+
+                oTable.columns(1).search($('#txtNutricionPedidoId').val().trim());
+                oTable.draw();
+            });
+
+		  	$('#txtFecha').change(function () {
+
+                oTable.columns(2).search($('#txtFecha').val().trim());
+                oTable.draw();
+            });
+		  	$('#txtPrestadorId').change(function () {
+
+                oTable.columns(3).search($('#txtPrestadorId').val().trim());
+                oTable.draw();
+		  	});
+
+		  	//$('#txtProveedorId').change(function () {
+
+            //    oTable.columns(4).search($('#txtProveedorId').val().trim());
+            //    oTable.draw();
+		  	//});
+
+		  	$('#txtTipoNutricionId').change(function () {
+
+                oTable.columns(4).search($('#txtTipoNutricionId').val().trim());
+                oTable.draw();
+            });
+		  	$('#txtConduce').change(function () {
+
+                oTable.columns(5).search($('#txtConduce').val().trim());
+                oTable.draw();
+            });
+		  	$('#txtComentarios').change(function () {
+
+                oTable.columns(6).search($('#txtComentarios').val().trim());
+                oTable.draw();
+            });
+		  	$('#txtEstadoNutricionId').change(function () {
+
+                oTable.columns(7).search($('#txtEstadoNutricionId').val().trim());
+                oTable.draw();
+            });
+			 
+
+			     if ('@ViewBag.message'!="") {
+		  	                // Display a success toast, with a title
+		  	                toastr.options = {
+		  	                    "closeButton": true,
+		  	                    "debug": false,
+		  	                    "progressBar": false,
+		  	                    "positionClass": "toast-top-right",
+		  	                    "showDuration": "400",
+		  	                    "hideDuration": "1000",
+		  	                    "timeOut": "7000",
+		  	                    "extendedTimeOut": "1000",
+		  	                    "showEasing": "swing",
+		  	                    "hideEasing": "linear",
+		  	                    "showMethod": "fadeIn",
+		  	                    "hideMethod": "fadeOut"
+		  	                }
+
+		  	                toastr.error('@ViewBag.message', 'Error al cargar el archivo!')
+
+		  	            };
+
+			  });
+    </script>
+}
+

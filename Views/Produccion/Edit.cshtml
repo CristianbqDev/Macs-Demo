@@ -1,0 +1,1352 @@
+﻿@model  Nutriciones.Web.ViewModels.NutricionesPedidoViewModel
+
+@{
+
+}
+
+
+
+@Scripts.Render("~/bundles/jquery")
+
+ @using (Html.BeginForm("Edit", "Produccion", new { }, FormMethod.Post, htmlAttributes: new { id = "signupProudccion" }))
+ {
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-8">
+        <h2>@ViewBag.title - No. @Model.NutricionPedidoId</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">Inicio</a>
+            </li>
+            <li>
+                <a href="@Url.Action("Index", "Produccion", new { estatusId =  ViewBag.estatusId })">Pedidos de Nutrición</a>
+            </li>
+            <li class="active">
+                <strong>Producción</strong>
+                @Html.TextBox("Lector", null, new { @class = "" })
+            </li>
+       
+              
+           
+</ol>
+
+    </div>
+
+
+    <div class="col-sm-4">
+        <div class="title-action">
+@if (ViewBag.estatusId == 7)
+{
+    @Html.ActionLink("Validar", "Index", "Produccion", null, new { @class = "btn btn-primary" })
+}
+            @Html.ActionLink("Volver a la Lista", "Index", "Produccion", null, new { @class = "btn btn-primary" })
+            <input id="guardar" type="button" value="Listo" class="btn btn-primary" />
+
+        </div>
+    </div>
+</div>
+
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="tabs-container">
+            <div class="tabs">
+                <ul class="nav nav-tabs">
+                    <li class="active"><a data-toggle="tab" href="#tab-1"><i class="fa fa-user"></i>Ordenes</a></li>
+                    <li id="tab2" class=""><a data-toggle="tab" href="#tab-2"><i class="fa fa-briefcase"></i> <span> Estatus</span></a></li>
+                    <li id="tab3" class=""><a data-toggle="tab" href="#tab-3"><i class="fa fa-briefcase"></i> <span> Timeline</span></a></li>
+
+                </ul>
+
+
+                <div class="form-horizontal">
+
+                    <div class="tab-content ">
+                        @Html.AntiForgeryToken()
+                      
+                        @Html.HiddenFor(model => model.NutricionPedidoId)
+                        @Html.HiddenFor(model => model.EstatusActual)
+                        @Html.HiddenFor(model => model.PedidoManual)
+                        @Html.HiddenFor(model => model.TotalNutriciones)
+                        @Html.HiddenFor(model => model.Pedido)
+                        @Html.HiddenFor(model => model.Entrega)
+                        @Html.HiddenFor(model => model.Salida)
+                        @Html.HiddenFor(model => model.Salida)
+
+
+                        <div id="tab-1" class="tab-pane active">
+                            <div class="panel-body">
+                                <div class="col-md-12">
+                                    <div class="wrapper wrapper-content animated fadeInRight">
+                                        @Html.ValidationSummary(true)
+                                        <div class="col-md-12">
+
+
+                                            <div class="col-md-4 padding-0">
+                                                <div class="input-group">
+                                                    <span class="input-group-addon"><i class="fa fa-sun-o"></i></span>@Html.DropDownList("PrestadorId", null, new { @class = "form-control chosen-select" })
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-3 padding-0">
+                                                <div class="input-group">
+                                                    <span class="input-group-addon"><i class="fa fa-sun-o"></i></span>@Html.DropDownList("TipoNutricionId", null, new { @class = "form-control chosen-select" })
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-5 padding-0">
+                                                <div class="input-group">
+                                                    <span class="input-group-addon"><i class="fa fa-info"></i></span><input type="text" placeholder="Comentarios" class="input-sm form-control" id="txtComentarios">
+                                                </div>
+                                            </div>
+
+
+                                        </div>
+                                        <div class="ibox-content p-xl">
+                                   
+
+
+                               
+                                                <table class="table cita-table">
+                                                    <thead>
+                                                        <tr>
+                                                            <th style="text-align:left; width:5%">No.</th>
+                                                              @if (Model.EstatusActual == 5 || Model.EstatusActual == 6 || Model.EstatusActual == 8)
+                                                              {
+                                                                <th style="text-align:left; width:5%">Lote</th>
+                                                              }
+                                                            <th style="text-align:left; width:18%">Fecha</th>
+                                                            <th style="text-align:left; width:10%">Tipo</th>
+                                                            <th style="text-align:left; width:25%">Nombre</th>
+                                                             @if ((Model.EstatusActual == 5 || Model.EstatusActual == 6 || Model.EstatusActual == 9 || Model.EstatusActual == 10 || Model.EstatusActual == 0) && (Model.TipoNutricionId==3 || Model.TipoNutricionId == 5 || Model.TipoNutricionId == 2))
+                                                             {
+                                                                 <th style="text-align:left; width:10%">Sonda</th>
+                                                             }
+                                                             @if (Model.EstatusActual != 8)
+                                                             {
+                                                            <th style="text-align:left">Edad</th>
+                                                            <th style="text-align:left; width:8%">Peso(Kg)</th>
+                                                             }
+@if (Model.EstatusActual == 7)
+{
+                                                            <th style="text-align:left; width:8%">Verificado</th>
+}
+                                                            <th style="text-align:left; width:8%">Detalle</th>
+                                                            
+                                                            @if (Model.EstatusActual == 8)
+                                                            {
+                                                                <th style="text-align:left; width:5%">Coloración</th>
+                                                                <th style="text-align:left; width:5%">Peso Ref.</th>
+                                                                <th style="text-align:left; width:5%">Tole.Min.</th>
+                                                                <th style="text-align:left; width:5%">Tole.Max.</th>
+                                                                <th style="text-align:left; width:5%">Control Grav.</th>
+                                                                <th style="text-align:left; width:5%">Fugas</th>
+                                                                <th style="text-align:left; width:5%">Particulas</th>
+                                                            }
+
+                                                            <th style="text-align:left; width:8%">Observaciones</th>
+                                                            <th style="text-align:left; width:10%">Estado</th>
+                                                        @if (Model.EstatusActual > 5)
+                                                       {
+                                                 
+                                                            <th style="text-align:left; width:200px;"></th>
+                                                        }
+ 
+
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="indicadores">
+
+                                                        @if (Model != null && Model.NutricionesDetalle != null)
+                                                        {
+                                                            for (int i = 0; i < Model.NutricionesDetalle.Count(); i++)
+                                                            {
+                                                                var color = "#000000";
+                                                                var display = "none";
+
+                                                                if (Model.NutricionesDetalle[i].Descartada)
+                                                                {
+                                                                    color = "#ff0000";
+                                                                }
+
+                                                                <tr id="@i" style="color:@color">
+                                                                    <td >
+
+                                                                        @Html.Hidden("NutricionesDetalle.index", @i)
+                                                                        @Html.Hidden("NutricionesDetalle[" + @i + "].NutricionId", Model.NutricionesDetalle[i].NutricionId, new { @readonly = "readonly" })
+                                                                        @Html.Hidden("NutricionesDetalle[" + @i + "].HistEstNutricionId", Model.NutricionesDetalle[i].HistEstNutricionId, new { @readonly = "readonly" })
+                                                                        @Html.Hidden("NutricionesDetalle[" + @i + "].Fecha", Model.NutricionesDetalle[i].Fecha)
+                                                                        @Html.Hidden("NutricionesDetalle[" + @i + "].Nombre", Model.NutricionesDetalle[i].Nombre)
+                                                                        @Html.Hidden("NutricionesDetalle[" + @i + "].Edad", Model.NutricionesDetalle[i].Edad)
+                                                                        @Html.Hidden("NutricionesDetalle[" + @i + "].Verificado", Model.NutricionesDetalle[i].Verificado)
+                                                                        @Html.Hidden("NutricionesDetalle[" + @i + "].Lote", Model.NutricionesDetalle[i].Lote)
+                                                                        @Html.Hidden("NutricionesDetalle[" + @i + "].PesoRef", Model.NutricionesDetalle[i].PesoRef)
+                                                                        @Html.Hidden("NutricionesDetalle[" + @i + "].ToleMin", Model.NutricionesDetalle[i].ToleMin)
+                                                                        @Html.Hidden("NutricionesDetalle[" + @i + "].ToleMax", Model.NutricionesDetalle[i].ToleMax)
+                                                                        @Html.Hidden("NutricionesDetalle[" + @i + "].Descartada", Model.NutricionesDetalle[i].Descartada)
+                                                                        @Model.NutricionesDetalle[i].NutricionId
+
+                                                                    </td>
+                                                                   @if (Model.EstatusActual == 6 || Model.EstatusActual == 8)
+                                                                   {
+                                                                    <td>
+                                                                        @Model.NutricionesDetalle[i].Abacus
+                                                                    </td>
+                                                                   }else    if (Model.EstatusActual == 5)
+                                                                   {
+                                                                    <td>
+                                                                          @Html.TextBox("NutricionesDetalle[" + @i + "].Abacus", Model.NutricionesDetalle[i].Abacus, new { @class = "small-inputX3" })
+                                                                          @Html.ValidationMessageFor(model => model.NutricionesDetalle[i].Abacus)
+                                                                    </td>
+                                                                   }
+                                                                    <td>
+                                                                         @Model.NutricionesDetalle[i].Fecha
+                                                                    </td>
+                                                                    <td>
+                                                                        @Model.NutricionesDetalle[i].Tipo
+                                                                    </td>
+                                                                    <td style="text-align:center">
+                                                                       
+                                                                        <a   data-container="body" data-html="true" data-toggle="popover"  data-placement="top" data-content="@Model.NutricionesDetalle[i].Detalle">
+                                                                           @Model.NutricionesDetalle[i].Nombre</a>
+                                                                           @Html.ValidationMessageFor(model => model.NutricionesDetalle[i].Nombre)
+                                                                       
+                                                                    </td>
+                                                                     @if ((Model.EstatusActual == 10 || Model.EstatusActual == 5|| Model.EstatusActual == 6 || Model.EstatusActual == 9 || Model.EstatusActual == 0) && (Model.TipoNutricionId == 3 || Model.TipoNutricionId == 5 || Model.TipoNutricionId == 2))
+                                                                     {
+                                                                    <td>
+                                                                        @if (@Model.NutricionesDetalle[i].SondaApro) {
+                                                                            @Model.NutricionesDetalle[i].SondaDes
+                                                                        }
+                                                                        else
+                                                                        {
+                                                                            <l>N/A</l>
+                                                                        }
+                                                                    </td>
+                                                                     }
+                                                                     @if (Model.EstatusActual != 8)
+                                                                     {
+                                                                    <td>
+                                                                        @Model.NutricionesDetalle[i].Edad
+                                                                    </td>
+                                                                    <td>
+                                                                        @Model.NutricionesDetalle[i].PesoKg
+                                                                    </td>
+                                                                     }
+
+                                                                   @if (Model.EstatusActual == 7)
+                                                                   {
+                                                                    <td>
+                                                                        @if (Model.NutricionesDetalle[i].Verificado == true)
+                                                                        {
+                                                                            <label>Si</label>
+                                                                        }
+                                                                        else
+                                                                        {
+                                                                            <label>No</label>
+                                                                        }
+                                                                    </td>
+                                                                   }
+
+
+                                                                  
+                                                                    <td style="text-align:center">
+
+                                                                        <a href="@Url.Action("Detalle", "Produccion")?NutricionId=@Model.NutricionesDetalle[i].NutricionId" target="_blank" class="btn-primary btn btn-xs">Detalle</a>
+                                                                     </td>
+
+                                                                     @if (Model.EstatusActual == 8)
+                                                                     {
+                                                                        <td>
+                                                                            @Html.DropDownList("NutricionesDetalle[" + @i + "].Coloracion", new SelectList(ViewBag.detalleExtras, "Value", "Text", Model.NutricionesDetalle[i].Coloracion), new { @class = "small-inputX3" })
+                                                                            @Html.ValidationMessageFor(model => model.NutricionesDetalle[i].Coloracion)
+
+                                                                        </td>
+                                                                        <td>
+                                                                            @Model.NutricionesDetalle[i].PesoRef
+                                                                        </td>
+                                                                        <td>
+                                                                            @Model.NutricionesDetalle[i].ToleMin
+                                                                        </td>
+                                                                        <td>
+                                                                            @Model.NutricionesDetalle[i].ToleMax
+                                                                        </td>
+                                                                      
+                                                                    <td>
+                                                                        @Html.TextBox("NutricionesDetalle[" + @i + "].Gravimetrico", Model.NutricionesDetalle[i].Gravimetrico, new { @class = "small-input" })
+                                                                        @Html.ValidationMessageFor(model => model.NutricionesDetalle[i].Gravimetrico)
+
+                                                                    </td>
+                                                                    <td>
+                                                                        @Html.DropDownList("NutricionesDetalle[" + @i + "].Fugas", new SelectList(ViewBag.detalleExtras, "Value", "Text", Model.NutricionesDetalle[i].Fugas), new { @class = "small-inputX3" })
+                                                                        @Html.ValidationMessageFor(model => model.NutricionesDetalle[i].Fugas)
+
+                                                                    </td>
+                                                                    <td>
+                                                                        @Html.DropDownList("NutricionesDetalle[" + @i + "].Particulas", new SelectList(ViewBag.detalleExtras, "Value", "Text", Model.NutricionesDetalle[i].Particulas), new { @class = "small-inputX3" })
+                                                                        @Html.ValidationMessageFor(model => model.NutricionesDetalle[i].Particulas)
+
+                                                                    </td>
+                                                                     }
+                                                                    <td>
+                                                                        @Html.TextBox("NutricionesDetalle[" + @i + "].DetalleComentarios", null, new { @class = "small-inputX4" } )
+                                                                        @Html.ValidationMessageFor(model => model.NutricionesDetalle[i].DetalleComentarios)
+
+                                                                    </td>
+                                                                    <td>
+                                                                        @if (Model.NutricionesDetalle[i].Descartada)
+                                                                        {
+                                                                              @Html.Hidden("NutricionesDetalle[" + @i + "].DetalleEstadoId", Model.NutricionesDetalle[i].DetalleEstadoId, new { @readonly = "readonly" })
+                                                                              @Html.DropDownList("NutricionesDetalle[" + @i + "].DetalleEstadoId", new SelectList(ViewBag.detalleEstados, "Value", "Text", Model.NutricionesDetalle[i].DetalleEstadoId), new { @disabled = "disabled" })
+                                                                        }else{
+                                                                              @Html.DropDownList("NutricionesDetalle[" + @i + "].DetalleEstadoId", new SelectList(ViewBag.detalleEstados, "Value", "Text", Model.NutricionesDetalle[i].DetalleEstadoId), new { @class = "" })
+                                                                        }
+
+                                                                        @Html.ValidationMessageFor(model => model.NutricionesDetalle[i].DetalleEstadoId)
+
+                                                                    </td>
+                                                               
+                                                                @if (Model.EstatusActual > 5)
+                                                                {
+                                                                    <td>
+                                                                       
+                                                                        <div class="pull-right" style="width:130px">
+                                                                            <a class="btn-primary btn btn-xs Actualizar" title="Actualizar" data-id=@i> <i class="fa fa-check"></i></a>
+                                                                            <a href="@Url.Action("imprimirEtiqueta", "Produccion")?Id=@Model.NutricionPedidoId&size=@Model.Size&lote=@Model.NutricionesDetalle[i].Lote" target="_blank" class="btn-danger btn btn-xs Visualizar" title="Visualizar Etiqueta"> <i class="fa fa-file-text"></i></a>
+                                                                            <a href="@Url.Action("imprimirEtiqueta", "Produccion")?Id=@Model.NutricionPedidoId&size=@Model.Size&lote=@Model.NutricionesDetalle[i].Lote&imprimir=true" target="_blank" class="btn-danger btn btn-xs Etiqueta" title="Etiqueta"> <i class="fa fa-print"></i></a>
+                                                                            <a href="@Url.Action("Conduce", "Produccion")?Id=@Model.NutricionPedidoId&lote=@Model.NutricionesDetalle[i].Lote" target="_blank" class="btn-default btn btn-xs Etiqueta" title="Despacho"> <i class="fa fa-print"></i></a>
+                                                                            <a href="@Url.Action("imprimirCC", "Produccion")?Id=@Model.NutricionPedidoId&lote=@Model.NutricionesDetalle[i].Lote" target="_blank" class="btn-warning btn btn-xs Etiqueta" title="Certificado CC"> <i class="fa fa-print"></i></a>
+                                                                        </div>
+                                                                    </td>
+                                                                }
+                                                                </tr>
+
+                                                            }
+                                                        }
+                                                    </tbody>
+                                                </table>
+                                          
+
+                                            <table class="table invoice-total">
+                                                <tbody>
+                                                    <tr>
+                                                        <td><strong>Total Nutriciones :</strong></td>
+                                                        <td></td>
+                                                        <td></td>
+                                                        <td id="total"> @ViewBag.totalNutriciones</td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="tab-2" class="tab-pane">
+                            <div class="panel-body">
+                                <div class="row animated fadeInRight">
+                                    <div class="col-md-12">
+
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.EstadoNutricionId, new { @class = "control-label col-md-12", @style = "text-align: left;" })
+                                            <div class="col-md-12">
+                                                @Html.DropDownListFor(model => model.EstadoNutricionId, (IEnumerable<SelectListItem>)ViewBag.estadosNutriciones, new { @class = "form-control chosen-select" })
+                                                @Html.ValidationMessageFor(model => model.EstadoNutricionId)
+                                            </div>
+                                        </div>
+
+                                        @if (Model.EstatusActual < 1 || Model.EstatusActual >10)
+                                                                        {
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.UsuarioId, new { @class = "control-label col-md-12", @style = "text-align: left;" })
+                                            <div class="col-md-12">
+                                                @Html.DropDownListFor(model => model.UsuarioId, (IEnumerable<SelectListItem>)ViewBag.personal, new { @class = "form-control chosen-select" })
+                                                @Html.ValidationMessageFor(model => model.UsuarioId)
+                                            </div>
+                                        </div>
+                                        }
+                                        @if (Model.EstatusActual >= 8)
+                                        {
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.UsuarioInspeccion, new { @class = "control-label col-md-12", @style = "text-align: left;" })
+                                                <div class="col-md-12">
+                                                    @Html.DropDownListFor(model => model.UsuarioInspeccion, (IEnumerable<SelectListItem>)ViewBag.usuarios, " ", new { @class = "form-control chosen-select" })
+                                                    @Html.ValidationMessageFor(model => model.UsuarioInspeccion)
+                                                </div>
+                                            </div>
+                                        }
+
+@if (Model.EstatusActual > 3)
+                                                                        {
+
+
+                                                                        
+
+
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.UsuarioCalidad, new { @class = "control-label col-md-12", @style = "text-align: left;" })
+                                            <div class="col-md-12">
+                                                @Html.DropDownListFor(model => model.UsuarioCalidad, (IEnumerable<SelectListItem>)ViewBag.calidadPersonal, " ", new { @class = "form-control chosen-select" })
+                                                @Html.ValidationMessageFor(model => model.UsuarioCalidad)
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.UsuarioProduccion, new { @class = "control-label col-md-12", @style = "text-align: left;" })
+                                            <div class="col-md-12">
+                                                @Html.DropDownListFor(model => model.UsuarioProduccion, (IEnumerable<SelectListItem>)ViewBag.produccionPersonal," ", new { @class = "form-control chosen-select" })
+                                                @Html.ValidationMessageFor(model => model.UsuarioProduccion)
+                                            </div>
+                                        </div>
+    if (Model.TipoNutricionId == 4)
+    {
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.Size, new { @class = "control-label col-md-12", @style = "text-align: left;" })
+                                            <div class="col-md-12">
+                                                @Html.DropDownListFor(model => model.Size, (IEnumerable<SelectListItem>)ViewBag.tamanoEtiqueta, " ", new { @class = "form-control chosen-select" })
+                                                @Html.ValidationMessageFor(model => model.Size)
+                                            </div>
+                                        </div>
+    }
+
+
+    if (string.IsNullOrEmpty(Model.Conduce))
+    {
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Conduce, new { @class = "control-label col-md-12", @style = "text-align: left;" })
+            <div class="col-md-12">
+
+                @Html.EditorFor(model => model.Conduce)
+                @Html.ValidationMessageFor(model => model.Conduce)
+            </div>
+        </div>
+    }
+    else
+    {
+        @Html.HiddenFor(model => model.Conduce)
+        <div class="form-group">
+            @Html.LabelFor(model => model.Conduce, new { @class = "control-label col-md-12", @style = "text-align: left;" })
+            <div class="col-md-12">
+
+                @Html.TextBoxFor(model => model.Conduce, new { @readonly = "readonly", style = "width:100%" })
+                @Html.ValidationMessageFor(model => model.Conduce)
+            </div>
+        </div>
+    }
+
+}
+
+                                        @if (Model.EstatusActual > 5)
+                                        {
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.Pedido, new { @class = "control-label col-md-12", @style = "text-align: left;" })
+                                                <div class="col-md-12">
+
+                                                    @Html.TextBoxFor(model => model.Pedido, new { @readonly = "readonly", style = "width:100%" })
+                                                    @Html.ValidationMessageFor(model => model.Pedido)
+                                                </div>
+                                            </div>
+                                        }
+                                        @if (Model.EstatusActual > 9)
+                                        {
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.Entrega, new { @class = "control-label col-md-12", @style = "text-align: left;" })
+                                                <div class="col-md-12">
+                                                    @Html.EditorFor(model => model.Entrega)
+                                                    @Html.ValidationMessageFor(model => model.Entrega)
+                                                </div>
+                                            </div>
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.Salida, new { @class = "control-label col-md-12", @style = "text-align: left;" })
+                                                <div class="col-md-12">
+                                                    @Html.EditorFor(model => model.Salida)
+                                                    @Html.ValidationMessageFor(model => model.Salida)
+                                                </div>
+                                            </div>
+                                        }
+
+@if (Model.EstatusActual > 10)
+{
+    if (!string.IsNullOrEmpty(Model.Factura))
+    {
+        @Html.HiddenFor(model => model.Factura)
+    }                                  
+    
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.Factura, new { @class = "control-label col-md-12", @style = "text-align: left;" })
+                                            <div class="col-md-12">
+                                                @Html.EditorFor(model => model.Factura)
+                                                @Html.ValidationMessageFor(model => model.Factura)
+                                            </div>
+                                        </div>
+}
+
+@if (Model.EstatusActual > 11)
+                                                                        {
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.Temperatura, new { @class = "control-label col-md-12", @style = "text-align: left;" })
+                                            <div class="col-md-12">
+                                                @Html.EditorFor(model => model.Temperatura)
+                                                @Html.ValidationMessageFor(model => model.Temperatura)
+                                            </div>
+                                        </div>
+
+
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.Recibe, new { @class = "control-label col-md-12", @style = "text-align: left;" })
+                                            <div class="col-md-12">
+                                                @Html.EditorFor(model => model.Recibe)
+                                                @Html.ValidationMessageFor(model => model.Recibe)
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.RetrasoId, new { @class = "control-label col-md-12", @style = "text-align: left;" })
+                                            <div class="col-md-12">
+                                                @Html.DropDownListFor(model => model.RetrasoId, (IEnumerable<SelectListItem>)ViewBag.retrasos,"", new { @class = "form-control chosen-select" })
+                                                @Html.ValidationMessageFor(model => model.RetrasoId)
+                                            </div>
+                                        </div>
+}
+
+
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.Comentarios, new { @class = "control-label col-md-12", @style = "text-align: left;" })
+                                            <div class="col-md-12">
+                                                @Html.TextAreaFor(model => model.Comentarios)
+                                                @Html.ValidationMessageFor(model => model.Comentarios)
+                                            </div>
+                                        </div>
+
+
+@if (Model.EstatusActual > 11)
+                                                                        {
+
+                                        <div class="form-group">
+                                            @Html.LabelFor(model => model.Firma, new { @class = "control-label col-md-12", @style = "text-align: left;" })
+                                            <div class="col-md-12">
+                                                @if (Model.EstadoNutricionId == 12)
+                                                                        {
+                                                                            @Html.EditorFor(model => model.Firma)
+
+                                                }
+                                                else
+                                                {
+                                                    @Html.DisplayFor(model => model.Firma)
+                                                }
+                                                        
+
+                                              
+                                                @Html.ValidationMessageFor(model => model.Firma)
+                                            </div>
+                                        </div>
+}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+                                    <div id="tab-3" class="tab-pane">
+                                        <div class="panel-body">
+                                            <div class="row animated fadeInRight">
+                                                <div class="col-lg-12">
+                                                    <div class="ibox float-e-margins">
+
+                                                        <div class="ibox-content" id="ibox-content">
+                                                            <div id="vertical-timeline" class="vertical-container dark-timeline center-orientation">
+                                                                @foreach (var item in Model.HistEstPedidosViewModel)
+                                                                        {
+
+                                                    <div class="vertical-timeline-block">
+                                                        <div class="vertical-timeline-icon navy-bg">
+
+                                                            @if (item.EstadoNutricionId == 1)
+                                                                        {
+                                                                <i class="fa fa-briefcase"></i>
+                                                            }
+
+                                                            else if (item.EstadoNutricionId == 2)
+                                                            {
+                                                                <i class="fa fa-check-square"></i>
+                                                            }
+
+
+                                                            else if (item.EstadoNutricionId == 3)
+                                                            {
+                                                                <i class="fa fa-times-circle"></i>
+                                                            }
+
+                                                            else if (item.EstadoNutricionId == 4)
+                                                            {
+                                                                <i class="fa fa-user"></i>
+                                                            }
+
+                                                            else if (item.EstadoNutricionId >= 5 && item.EstadoNutricionId <= 9)
+                                                            {
+                                                                <i class="fa fa-flash"></i>
+                                                            }
+
+                                                            else if (item.EstadoNutricionId == 10)
+                                                            {
+                                                                <i class="fa fa-file-text"></i>
+                                                            }
+
+                                                            else if (item.EstadoNutricionId == 11)
+                                                            {
+
+                                                                <i class="fa fa-ambulance"></i>
+                                                            }
+                                                            else
+                                                            {
+                                                                <i class="fa fa-briefcase"></i>
+                                                            }
+
+                                                        </div>
+
+                                                        <div class="vertical-timeline-content">
+                                                            <h3> @item.EstadoNutricion</h3>
+                                                            <p>
+                                                             
+                                                                <label>Asignado: </label> @item.Asignado <br/>
+                                                                @item.Comentarios
+                                                            </p>
+
+                                                            <span class="vertical-date">
+                                                                @item.Fecha - @item.Modificado
+                                                            </span>
+                                                        </div>
+                                                    </div>
+                                                                }
+
+
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+    </div>
+</div>
+
+
+
+}
+
+
+
+
+
+@section Styles {
+
+                                                                            @Styles.Render("~/plugins/jasnyBootstrapStyles")
+    @Styles.Render("~/Content/plugins/chosen/chosenStyles")
+    @Styles.Render("~/Content/plugins/dataTables/dataTablesStyles")
+    @Styles.Render("~/plugins/datetimepicker")
+   @Styles.Render("~/Content/plugins/sweetalert/sweetalertStyles")
+    <link href="~/Content/style.css" rel="stylesheet" />
+    <link href="~/Content/plugins/datetime/bootstrap-datetimepicker.min.css" rel="stylesheet" />
+}
+
+                                                                        @section Scripts {
+
+
+
+                                                                            @Scripts.Render("~/plugins/jasnyBootstrap")
+    @Scripts.Render("~/plugins/chosen")
+    @Scripts.Render("~/plugins/dataTables")
+    @Scripts.Render("~/plugins/datetimepicker")
+    @Scripts.Render("~/plugins/sweetalert")
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/signature_pad/1.5.3/signature_pad.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/signature_pad/1.5.3/signature_pad.min.js"></script>
+    <script type="text/javascript">
+
+
+        $('.fecha').datetimepicker({
+                                                                                language: 'en',
+            format: 'd/mm/yyyy',
+            pickerPosition: "button-right",
+            weekStart: 1,
+            todayBtn: true,
+            autoclose: true,
+            todayHighlight: 1,
+            startView: 2,
+            minView: 2,
+            showMeridian: true,
+            forceParse: 0,
+        });
+
+
+                                                                            var signaturePadWrappers = document.querySelectorAll('.signature-pad');
+
+                                                                            Array.prototype.forEach.call(signaturePadWrappers, function (wrapper) {
+                                                                                var canvas = wrapper.querySelector('canvas');
+                                                                                var clearButton = wrapper.querySelector('.btn-clear-canvas');
+                                                                                var hiddenInput = wrapper.querySelector('input[type="hidden"]');
+
+                                                                                var signaturePad = new SignaturePad(canvas);
+
+                                                                                // Read base64 string from hidden input
+                                                                                var base64str = hiddenInput.value;
+
+                                                                                if (base64str) {
+                                                                                    // Draws signature image from data URL
+                                                                                    signaturePad.fromDataURL('data:image/png;base64,' + base64str);
+                                                                                }
+
+                                                                                if (hiddenInput.disabled) {
+                                                                                    signaturePad.off();
+                                                                                } else {
+                                                                                    signaturePad.onEnd = function () {
+                                                                                        // Returns signature image as data URL and set it to hidden input
+                                                                                        base64str = signaturePad.toDataURL().split(',')[1];
+                                                                                        hiddenInput.value = base64str;
+                                                                                    };
+
+                                                                                    clearButton.addEventListener('click', function () {
+                                                                                        // Clear the canvas and hidden input
+                                                                                        signaturePad.clear();
+                                                                                        hiddenInput.value = '';
+                                                                                    });
+                                                                                }
+                                                                            });
+
+                                                                            $.fn.delayPasteKeyUp = function (fn, ms) {
+                                                                                var timer = 0;
+                                                                                $(this).on("propertychange input", function () {
+                                                                                    clearTimeout(timer);
+                                                                                    timer = setTimeout(fn, ms);
+                                                                                });
+                                                                            };
+
+
+                                                                            $(document).ready(function () {
+
+                                                                                if ('@Model.EstatusActual' == 8) {
+                                                                                    $("body").toggleClass("mini-navbar");
+                                                                                    SmoothlyMenu();
+                                                                                }
+
+
+            var guardar = "False";
+            $('#Lector').focus();
+
+
+
+                                                                                if ('@ViewBag.creada') {
+
+
+                                                                                    if ('@Model.EstatusActual' == 5 && '@Model.PedidoManual'!="True") {
+                                                                                        if ('@Model.TipoNutricionId' == 4) {
+                                                                                            window.open('@Url.Action("imprimirEtiqueta", "Produccion")?Id=' + '@Model.NutricionPedidoId' +  '&size='+ '@Model.Size'+  '&imprimir=true', '_blank')
+                                                                                        } else if  ('@Model.TipoNutricionId' != 1) {
+                                                                                            window.open('@Url.Action("imprimirEtiqueta", "Produccion")?Id=' + '@Model.NutricionPedidoId' + '&imprimir=true', '_blank');
+                                                                                        }
+                                                                                    }else  if ('@Model.EstatusActual' == 8 && '@Model.PedidoManual' != "True") {
+
+                                                                                        window.open('@Url.Action("Conduce", "Produccion")?Id=' + '@Model.NutricionPedidoId', '_blank');
+                                                                                        window.open('@Url.Action("imprimirCC", "Produccion")?Id=' + '@Model.NutricionPedidoId', '_blank');
+
+                                                                                    }
+
+                                                                                    var selectId= '@Model.NutricionPedidoId';
+                                                                                    swal({
+                                                                                        title: "Pedido No. " + selectId + " finalizado!",
+                    text: " ",
+                    type: "success",
+                    timer: 3000
+                                                                                    }, function () {
+
+
+
+                                                                                        var url = '@Url.Action("Index", "Produccion")?estatusId=' + '@Model.EstatusActual' + '&proxima=false';
+                                                                                        window.location.href = url;
+                                                                                    });
+                                                                                }
+
+                                                                                if ('@ViewBag.error') {
+
+                                                                                    swal('@ViewBag.errorMessage', "", "warning");
+                                                                                }
+
+            $(document).on('click', '.Actualizar', function (e) {
+                                                                                    e.preventDefault();
+                                                                                    var id = $(this).data('id');
+
+                                                                                    var nutricionId = $("#NutricionesDetalle_" + id + "__NutricionId").val();
+                                                                                    var histEstNutricionId = $("#NutricionesDetalle_" + id + "__HistEstNutricionId").val();
+                                                                                    var detalleEstadoId = 1;
+                                                                                    var comentarios = $("#NutricionesDetalle_" + id + "__DetalleComentarios").val();
+                                                                                    var gravimetrico = $("#NutricionesDetalle_" + id + "__Gravimetrico").val();
+                                                                                    var colo = $("#NutricionesDetalle_" + id + "__Coloracion").val();
+                                                                                    var fugas = $("#NutricionesDetalle_" + id + "__Fugas").val();
+                                                                                    var part = $("#NutricionesDetalle_" + id + "__Particulas").val();
+
+
+                                                                                    var url = '@Url.Action("actulizarEstadoNutricion", "Produccion")';
+                $.post(url, { nutricionId: nutricionId, histEstNutricionId: histEstNutricionId, detalleEstadoId: detalleEstadoId, comentarios: comentarios,gravimetrico:gravimetrico,colo:colo,fugas:fugas,part:part },
+                     function (data) {
+
+                                                                                        if (data.success) {
+
+                                                                                            toastr.clear();
+                             $('.custom-alert').fadeOut();
+                                                                                            toastr.success('Nutrición Actualizada!');
+                                                                                            $("#NutricionesDetalle_" + id + "__DetalleEstadoId").val(detalleEstadoId);
+
+
+                                                                                            if (estadoItem()) {
+
+                                                                                                estadoPedido();
+                                                                                            }
+
+                                                                                        }
+                                                                                        else {
+                                                                                            // alert('Error al intentar actualizar');
+
+                                                                                            toastr.options = {
+                                                                                                "positionClass": "toast-top-right",
+                                 "timeOut": 8000
+                                                                                            }
+
+                                                                                            toastr.warning('Error al intentar actualizar la nutrición.', 'Nutriciones');
+                             $('.custom-alert').fadeIn();
+                             $('.custom-alert-active').fadeOut();
+                                                                                        }
+
+                                                                                        // $("#loading").hide();
+                                                                                    });
+
+                                                                                    //  alert(id);
+                                                                                });
+
+                                                                                //var config = {
+                                                                                //    '.chosen-select': { width: "100%" },
+                                                                                //    '.chosen-select-deselect': { allow_single_deselect: true },
+                                                                                //    '.chosen-select-no-single': { disable_search_threshold: 10 },
+                                                                                //    '.chosen-select-no-results': { no_results_text: 'Oops, nothing found!' },
+                                                                                //    '.chosen-select-width': { width: "95%" }
+                                                                                //}
+
+                                                                                //for (var selector in config) {
+                                                                                //    $(selector).chosen(config[selector]);
+                                                                                //}
+
+                                                                                var selec = "false";
+
+
+            @*if ('@ViewBag.fecha' != "") {
+
+               // alert('Entro');
+                $('#Desde').val('@ViewBag.fecha');
+                $('#Hasta').val('@ViewBag.fecha');
+            }*@
+
+           @*GetNutriciones();
+
+            function GetNutriciones() {
+
+                $("#myloading").show();
+
+                var desde = $("#Desde").val();
+                var hasta = $("#Hasta").val();
+                var prestadorId = $("#PrestadorId").val();
+                var tipoNutricionId = $("#TipoNutricionId").val();
+                var nutricionPedidoId = '@Model.NutricionPedidoId';
+
+
+
+                var url = '@Url.Action("GetNutriciones", "NutricionesPedidos")';
+
+                $.post(url, { tipoNutricionId: tipoNutricionId, desde: desde, hasta: hasta, prestadorId: prestadorId, nutricionPedidoId: nutricionPedidoId },
+                     function (data) {
+
+                         if (data.success) {
+                             var row = "";
+                      //       var count = 0;
+
+                             $.each(data.rows, function (index, item) {
+
+                                 //if (item.Seleccionada == true) {
+
+                                 //    row += '<tr><td style="text-align:left">' + item.NutricionId + "</td><td>" + calFecha(item.Fecha) + '</td><td style="text-align:left">' + item.Nombre + '</td><td style="text-align:left">' + item.Edad +
+                                 //   '</td><td style="text-align:left">' + item.PesoKg + '</td><td style="text-align:center"><a href="/Produccion/Detalle?NutricionId=' + item.NutricionId +
+                                 //   '" target="_blank" " class="btn-primary btn btn-xs">Detalle</a> <td style="text-align:center"><label>' +
+                                 //    "</td></tr>";
+
+                                 //} else {
+                                     row += '<tr><td style="text-align:left">' + item.NutricionId + "</td><td>" + calFecha(item.Fecha) + '</td><td style="text-align:left">' + item.Nombre + '</td><td style="text-align:left">' + item.Edad +
+                                         '</td><td style="text-align:left">' + item.PesoKg + '</td><td style="text-align:center"><a href="/Produccion/Detalle?NutricionId=' + item.NutricionId +
+                                         '" target="_blank" " class="btn-primary btn btn-xs">Detalle</a></td><td style="text-align:left"><select class="form-control chosen-select" id="DetalleEstadod" name="DetalleEstadoId"></select>' +
+                                         '</td><td style="text-align:left"> <input type="text" placeholder="Comentarios" class="input-sm form-control comentario">'+
+                                         "</td></tr>";
+                                 //  }
+
+
+
+
+                             });
+
+                             $("#indicadores").html(row);
+
+                             $("#total").text(data.rows.length);
+                             $("#myloading").hide();
+
+
+                         }
+                         else {
+                             $("#myloading").hide();
+                              alert("Error");
+                         }
+
+
+                     });
+
+            }*@
+
+
+            $("#seleccionar").on("click", function (event) {
+                event.preventDefault();
+
+                $("#myloading").show();
+
+                $('#indicadores tr').each(function () {
+
+                    if (selec == "false") {
+
+                        var row = $(this);
+                        var ck = row.find('input[type="checkbox"]');
+                        ck.prop('checked', true);
+
+                    } else {
+
+                        var row = $(this);
+                        var ck = row.find('input[type="checkbox"]');
+                        ck.prop('checked', false);
+                    }
+                });
+
+                if (selec == "false")
+                    selec = "true";
+                else
+                    selec = "false";
+                $("#myloading").hide();
+            });
+
+
+            //$("#Desde,#Hasta, #TipoNutricionId, #PrestadorId").change(function () {
+            //    var desde = $("#Desde").val();
+            //    var hasta = $("#Hasta").val();
+
+            //    if(desde!="" && hasta!="")
+            //       GetNutriciones();
+            //});
+
+
+       //     GetNutriciones();
+
+            $("#EstadoNutricionId").change(function () {
+                obtenerPersonalGrupo();
+            });
+
+            function obtenerPersonalGrupo() {
+
+                var url = '@Url.Action("PersonalPorGrupo", "Administracion")';
+                var selectId = $("#EstadoNutricionId").val();
+                var fill = $("#UsuarioId");
+
+                fill.empty();
+                $.post(url, { estadoNutricionId: selectId },
+                     function (data) {
+
+                         if (data.success) {
+
+                             //fill.append("<option> Seleccione " + data.tipo + "</option>");
+
+                           //  var plateholder = "Seleccione " + data.tipo;
+                             fill.append($('<option/>', { value: "", text: "" }));
+
+                             $.each(data.rows, function (index, item) {
+                                 fill.append($('<option/>', {
+                                     value: item.Value, text: item.Text
+                                 }))
+                             })
+
+                             fill.trigger("chosen:updated");
+                         }
+                         else {
+                            // alert('invalid ID' + data.success);
+                         }
+
+                         // $("#loading").hide();
+                     });
+            }
+
+
+
+            function estadoPedido() {
+
+                var url = '@Url.Action("EstadoPedido", "Produccion")';
+                var selectId = $("#NutricionPedidoId").val();
+                var estatus = $("#EstatusActual").val();
+                var pro = $("#UsuarioProduccion").val();
+                var cal = $("#UsuarioCalidad").val();
+                var size = $("#Size").val();
+                var tipoNutricion = $("#TipoNutricionId").val();
+
+
+                if (!estadoItem()) { swal("Línea sin actualizar estado!", "", "warning"); }
+
+                if ((pro == null || pro == "") && estatus == "5") {
+                    swal("Debe especificar el usuario de adecuación!", "", "warning");
+                }else if ((cal == null || cal == "") && estatus == "5") {
+                    swal("Debe especificar el usuario de calidad!", "", "warning");
+                } else if (tipoNutricion == 4 &&  (size == null || size == "") && estatus == "5") {
+                    swal("Debe especificar el tamaño de la etiqueta!", "", "warning");
+                }
+                else if (guardar == "False") {
+
+
+                    if ('@Model.EstatusActual' == 0) {
+
+                                swal({
+                                    title: "¿Está seguro de que desea mover el pedido a " + $("#EstadoNutricionId :selected").text() + "?",
+                                    type: "warning",
+                                    showCancelButton: true,
+                                    confirmButtonColor: "#DD6B55",
+                                    confirmButtonText: "SI",
+                                    cancelButtonText: "No",
+                                    closeOnConfirm: false,
+                                    closeOnCancel: true
+                                }, function (isConfirm) {
+                                    if (isConfirm) {
+                                        guardar = "True";
+
+                                    $("#signupProudccion").submit();
+                                    $('#guardar').prop('disabled', false);
+                                    guardar = "False";
+                                  }});
+
+                    } else if ('@Model.EstatusActual' == 5 || '@Model.EstatusActual' == 6) {
+
+                        swal({
+                            title: "¿Está seguro de que desea mover el pedido a la siguiente etapa?",
+                            type: "warning",
+                            showCancelButton: true,
+                            confirmButtonColor: "#DD6B55",
+                            confirmButtonText: "SI",
+                            cancelButtonText: "No",
+                            closeOnConfirm: false,
+                            closeOnCancel: true
+                        }, function (isConfirm) {
+                            if (isConfirm) {
+                                guardar = "True";
+
+                                $("#signupProudccion").submit();
+                                $('#guardar').prop('disabled', false);
+                                guardar = "False";
+                            }
+                        });
+                    } else {
+
+                        guardar = "True";
+
+                        $("#signupProudccion").submit();
+                        $('#guardar').prop('disabled', false);
+                        guardar = "False";
+                    }
+                                 // alert('invalid ID' + data.success);
+
+                }
+            }
+
+
+
+            @*$("#btnExcel").on("click", function (event) {
+                event.preventDefault();
+
+                var pd = $("#Ruta").val();
+                var pdDespcrion = $("#Ruta option:selected").text();
+
+                var desde = $("#Desde").val();
+                var hasta = $("#Hasta").val();
+                var empresaId = $("#Empresa").val();
+
+
+
+                var url = '@Url.Action("RutasEntregasToExcel", "Reportes")?desde=' + desde + '&hasta=' + hasta + '&rutaId=' + pd + '&empresaId=' + empresaId;
+                window.open(url, '_blank');
+
+
+            });
+
+            $("#btnPrint").on("click", function (event) {
+                event.preventDefault();
+                window.print();
+            });*@
+
+
+
+            //$("#crearPedidos").on("click", function (event) {
+            //    event.preventDefault();
+
+            //    //     $("#myloading").show();
+
+            //    var allNutricion = "";
+
+            //    var index = 0;
+            //    $('#indicadores tr').each(function () {
+
+            //        var result = "";
+            //        var row = $(this);
+            //        var nutricionId = document.getElementById("indicadores").rows[index].cells.item(0).innerHTML;
+
+
+            //            if (row.find('input[type="checkbox"]').is(':checked')) {
+            //                allNutricion += nutricionId + ',';
+            //              //  result=  addPedido(exp, pres);
+            //            }
+            //            else { }
+
+
+            //        index++;
+
+            //    });
+
+            //  //  allNutricion;
+            //    $("#Nutriciones").val(allNutricion);
+
+            //    $("#editarPedido").submit();
+
+            //});
+
+            @*function actualizar(empId, citaId, rutaPeriodoId, tipo) {
+
+
+                var url = '@Url.Action("PostParaRuta", "Reportes")';
+
+                $.post(url, { citaId: citaId, pacienteId: empId, rutaPerioId:rutaPeriodoId, tipo:tipo },
+                     function (data) {
+
+                         if (data.success) {
+
+                         }
+                         else {
+
+                             $("#myloading").hide();
+                             alert(data.error);
+                         }
+
+
+                     });
+
+            }*@
+
+            @*function addPedido(empId, pres) {
+
+
+                var url = '@Url.Action("crearPedido", "Reportes")';
+                var resultado = "";
+                $.post(url, { pacienteId: empId, terapiaDpcaId: pres },
+                     function (data) {
+
+                         if (data.success) {
+                             resultado =data.success;
+                         }
+                         else {
+
+                             $("#myloading").hide();
+                             resultado = data.error;
+                             alert(data.error);
+                         }
+
+
+                     });
+
+            }*@
+
+            function calFecha(value) {
+                if (value === null) return "";
+
+                var pattern = /Date\(([^)]+)\)/;
+                var results = pattern.exec(value);
+                var dt = new Date(parseFloat(results[1]));
+
+                return dt.getDate() + "/" + (dt.getMonth() + 1) + "/" + dt.getFullYear();
+            }
+
+
+            $("#Lector").delayPasteKeyUp(function () {
+
+
+                var lote = $("#Lector").val();
+                $("#Lector").val("");
+                var listo = true;
+
+                var index = 0;
+                $('#indicadores tr').each(function () {
+
+                    var row = $(this);
+                    var rowLote = $("#NutricionesDetalle_" + index + "__Lote").val();
+
+                    if (lote == rowLote) {
+                        $("#NutricionesDetalle_" + index + "__DetalleEstadoId").val(1);
+                        toastr.success('Estado Actualizado!');
+                    }
+
+                    if ($("#NutricionesDetalle_" + index + "__DetalleEstadoId").val() == "0") {
+                        listo = false;
+                    }
+                    index++;
+
+                });
+
+                if (listo && guardar == "False") {
+                    guardar = "True";
+
+                  //  $('#guardar').prop('disabled', true);
+
+                    $("#signupProudccion").submit();
+
+                }
+
+            }, 200);
+
+
+            function estadoItem() {
+
+                var listo = true;
+                var index = 0;
+                $('#indicadores tr').each(function () {
+
+                    if ($("#NutricionesDetalle_" + index + "__DetalleEstadoId").val() == "0") {
+                        listo = false; }
+                    index++;
+                });
+
+
+
+                return listo;
+
+            }
+
+            $("#guardar").click(function (event) {
+                event.preventDefault();
+
+
+                var estatus = $("#EstatusActual").val();
+                var pro = $("#UsuarioProduccion").val();
+                var cal = $("#UsuarioCalidad").val();
+                var size = $("#Size").val();
+                var tipoNutricion = $("#TipoNutricionId").val();
+                var pedidoManual = $("#PedidoManual").val();
+                var conduce = $("#Conduce").val();
+
+                if (!estadoItem()) { swal("Línea sin actualizar estado!", "", "warning"); }
+                else if ((pro == null || pro == "") && estatus == "5" && pedidoManual!="True") {
+                    swal("Debe especificar el usuario de adecuación!", "", "warning");
+                } else if ((cal == null || cal == "") && estatus == "5" && pedidoManual != "True") {
+                    swal("Debe especificar el usuario de calidad!", "", "warning");
+                } else if (tipoNutricion == 4 && (size == null || size == "") && estatus == "5" && pedidoManual != "True") {
+                    swal("Debe especificar el tamaño de la etiqueta!", "", "warning");
+                }
+
+                else if ((conduce == null || conduce == "") && estatus == "5" && pedidoManual == "True") {
+                    swal("Debe especificar el número de conduce!", "", "warning");
+                }
+                else if (guardar == "False") {
+
+                    if ('@Model.EstatusActual' == 0) {
+
+                        swal({
+                            title: "¿Está seguro de que desea mover el pedido a " + $("#EstadoNutricionId :selected").text() + "?",
+                            type: "warning",
+                            showCancelButton: true,
+                            confirmButtonColor: "#DD6B55",
+                            confirmButtonText: "SI",
+                            cancelButtonText: "No",
+                            closeOnConfirm: false,
+                            closeOnCancel: true
+                        }, function (isConfirm) {
+                            if (isConfirm) {
+                                guardar = "True";
+                                $("#signupProudccion").submit();
+                                $('#guardar').prop('disabled', false);
+
+                            }
+                        });
+                    } else if ('@Model.EstatusActual' == 5 || '@Model.EstatusActual' == 6) {
+
+                        swal({
+                            title: "¿Está seguro de que desea mover el pedido a la siguiente etapa?",
+                            type: "warning",
+                            showCancelButton: true,
+                            confirmButtonColor: "#DD6B55",
+                            confirmButtonText: "SI",
+                            cancelButtonText: "No",
+                            closeOnConfirm: false,
+                            closeOnCancel: true
+                        }, function (isConfirm) {
+                            if (isConfirm) {
+                                guardar = "True";
+
+                                $("#signupProudccion").submit();
+                                $('#guardar').prop('disabled', false);
+                                guardar = "False";
+                            }
+                        });
+                    } else {
+
+                        guardar = "True";
+
+                        $("#signupProudccion").submit();
+                        $('#guardar').prop('disabled', false);
+
+                    }
+
+
+                }
+
+
+            });
+
+            //$("#Lector").change(function () {
+
+
+
+
+
+            //    //$("#editarPedido").submit();
+
+            //});
+
+            //$('.i-checks').iCheck({
+            //    checkboxClass: 'icheckbox_square-green',
+            //    radioClass: 'iradio_square-green',
+            //});
+        });
+
+    </script>
+}
+
+
+
+
+
+
+
+
+
+

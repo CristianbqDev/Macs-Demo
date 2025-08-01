@@ -1,0 +1,407 @@
+﻿@model Nutriciones.Web.ViewModels.PrestadorViewModel
+
+@{
+    ViewBag.Title = "Editar Centro";
+}
+
+@Scripts.Render("~/bundles/jquery")
+
+
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-8">
+        <h2>Centros de Servicio</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">Inicio</a>
+            </li>
+            <li>
+                <a>Centros</a>
+            </li>
+            <li class="active">
+                <strong>Editar</strong>
+            </li>
+
+        </ol>
+
+    </div>
+    <div class="col-sm-4">
+        <div class="title-action">
+            @Html.ActionLink("Volver a la Lista", "Index","Prestadores",null, new { @class = "btn btn-primary" })
+          
+        </div>
+    </div>
+</div>
+
+
+
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+            
+
+
+                <div class="form-horizontal">
+
+       
+
+                        @using (Html.BeginForm("Editar", "Prestadores", FormMethod.Post, new { enctype = "multipart/form-data" }))
+                        {
+
+                        <div class="ibox">
+                            <div class="ibox-title">
+                                <h5>Datos Centros</h5>
+                                <div class="ibox-tools">
+                                    <a class="collapse-link">
+                                        <i class="fa fa-chevron-up"></i>
+                                    </a>
+                                    <a class="fullscreen-link">
+                                        <i class="fa fa-expand"></i>
+                                    </a>
+
+                                </div>
+                            </div>
+                            <div class="ibox-content">
+
+                                @Html.AntiForgeryToken()
+                                @Html.ValidationSummary(true)
+                                @Html.HiddenFor(model => model.PrestadorId)
+                                @Html.HiddenFor(model => model.ImagenDerecha)
+                                @Html.HiddenFor(model => model.ImagenIzquierda)
+                                @Html.HiddenFor(model => model.RowVersion)
+
+                       
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Nombre, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.Nombre)
+                                        @Html.ValidationMessageFor(model => model.Nombre)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Rnc, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.Rnc)
+                                        @Html.ValidationMessageFor(model => model.Rnc)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.SAPCodigo, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.SAPCodigo)
+                                        @Html.ValidationMessageFor(model => model.SAPCodigo)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.TipoPrestadorId, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.DropDownListFor(model => model.TipoPrestadorId, (IEnumerable<SelectListItem>)ViewBag.tiposPrestadores, "Seleccione una opción", new { @class = "form-control" })
+                                        @Html.ValidationMessageFor(model => model.TipoPrestadorId)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Telefono, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.Telefono, new { htmlAttributes = new { data_mask = "(999)-999-9999" }, })
+                                        @Html.ValidationMessageFor(model => model.Telefono)
+                                    </div>
+                                </div>
+
+
+     
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.RegionSnsId, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.DropDownListFor(model => model.RegionSnsId, (IEnumerable<SelectListItem>)ViewBag.regiones, "Seleccione una opción", new { @class = "form-control chosen-select" })
+                                        @Html.ValidationMessageFor(model => model.RegionSnsId)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.ProvinciaId, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.DropDownListFor(model => model.ProvinciaId, (IEnumerable<SelectListItem>)ViewBag.provincias, "Seleccione una opción", new { @class = "form-control chosen-select" })
+                                        @Html.ValidationMessageFor(model => model.ProvinciaId)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.MunicipioId, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.DropDownListFor(model => model.MunicipioId, (IEnumerable<SelectListItem>)ViewBag.municipios, "Seleccione una opción", new { @class = "form-control chosen-select" })
+                                        @Html.ValidationMessageFor(model => model.MunicipioId)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Direccion, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.Direccion)
+                                        @Html.ValidationMessageFor(model => model.Direccion)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Abacus, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.Abacus)
+                                        @Html.ValidationMessageFor(model => model.Abacus)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.SAC, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.SAC)
+                                        @Html.ValidationMessageFor(model => model.SAC)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.SinLiberacion, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.SinLiberacion)
+                                        @Html.ValidationMessageFor(model => model.SinLiberacion)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Aprobacion, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.Aprobacion)
+                                        @Html.ValidationMessageFor(model => model.Aprobacion)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.OrgVtas, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.OrgVtas)
+                                        @Html.ValidationMessageFor(model => model.OrgVtas)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Canal, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.Canal)
+                                        @Html.ValidationMessageFor(model => model.Canal)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Sector, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.Sector)
+                                        @Html.ValidationMessageFor(model => model.Sector)
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.OficinaVtas, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.OficinaVtas)
+                                        @Html.ValidationMessageFor(model => model.OficinaVtas)
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Correo, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.Correo)
+                                        @Html.ValidationMessageFor(model => model.Correo)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Impresion, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.Impresion)
+                                        @Html.ValidationMessageFor(model => model.Impresion)
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.ImagenDerecha, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            <input type="file" name="ImagenDerechaFile">
+                                            @if (Model.ImagenDerecha != null)
+                                            {
+                                                <img src="@Url.Content(Model.ImagenDerecha)"  height="100" multiple />
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.ImagenIzquierda, new { @class = "control-label col-md-4" })
+                                        <div class="col-md-8">
+                                            <input type="file" name="ImagenIzquierdaFile">
+                                            @if (Model.ImagenIzquierda != null)
+                                            {
+                                                <img src="@Url.Content(Model.ImagenIzquierda)" height="100" multiple />
+                                            }
+                                        </div>
+                                    </div>
+                                </div>
+
+                                    <div class="form-group ">
+                                        <div class="col-md-12">
+                                            <div class="pull-right">
+                                                @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-white" })
+                                                <input type="submit" value="Guardar" class="btn btn-primary" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+
+                        </div>
+
+
+
+
+
+                    }
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+<div class="modal inmodal" id="myModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div id='myModalContent'></div>
+    </div>
+</div>
+
+
+    @section Styles {
+
+        @Styles.Render("~/plugins/jasnyBootstrapStyles")
+        @Styles.Render("~/plugins/dataPickerStyles")
+        @Styles.Render("~/Content/plugins/chosen/chosenStyles")
+        @Styles.Render("~/plugins/datetimepicker")
+        @Styles.Render("~/Content/plugins/sweetalert/sweetalertStyles")
+
+        <link href="~/Content/plugins/datetime/bootstrap-datetimepicker.min.css" rel="stylesheet" />
+
+
+
+    }
+
+    @section Scripts {
+
+        @Scripts.Render("~/plugins/dataPicker")
+        @Scripts.Render("~/plugins/jasnyBootstrap")
+        @Scripts.Render("~/plugins/chosen")
+        @Scripts.Render("~/plugins/datetimepicker")
+        @Scripts.Render("~/plugins/sweetalert")
+
+    <script type="text/javascript">
+
+    $(document).ready(function () {
+
+
+    var config = {
+    '.chosen-select': {},
+    '.chosen-select-deselect': { allow_single_deselect: true },
+    '.chosen-select-no-single': { disable_search_threshold: 10 },
+    '.chosen-select-no-results': { no_results_text: 'Oops, nothing found!' },
+    '.chosen-select-width': { width: "95%" }
+    }
+
+    for (var selector in config) {
+    $(selector).chosen(config[selector]);
+    }
+
+    function obtenerProvincias() {
+
+        var url = '@Url.Action("GetSelectedProvincias", "Administracion")';
+        var selectId = $("#ProvinciaId").val();
+        var fill = $("#ProvinciaId");
+        var id = $("#RegionSnsId").val();
+
+
+        fill.empty();
+        $.post(url, { id: id },
+             function (data) {
+
+                 if (data.success) {
+                     fill.append("<option>------Seleccione una opción------</option>");
+                     $.each(data.rows, function (index, item) {
+                         fill.append($('<option/>', {
+                             value: item.Value, text: item.Text
+                         }))
+                     })
+                     fill.trigger("chosen:updated");
+
+                     //if (selectId != null && selectId != "") {
+                     //    fill.val(selectId);
+                     //    fill.trigger("chosen:updated");
+                     //}
+
+                 }
+                 else {
+                     alert('invalid ID' + data.error);
+                 }
+             });
+    }
+
+    function obtenerMunicipios() {
+
+        var url = '@Url.Action("GetSelectedMunicipios", "Administracion")';
+        var selectId = $("#MunicipioId").val();
+        var fill = $("#MunicipioId");
+        var id = $("#ProvinciaId").val();
+
+
+        fill.empty();
+        $.post(url, { id: id },
+             function (data) {
+
+                 if (data.success) {
+
+                     fill.append("<option>------Seleccione una opción------</option>");
+                     $.each(data.rows, function (index, item) {
+                         fill.append($('<option/>', {
+                             value: item.Value, text: item.Text
+                         }))
+                     })
+                     fill.trigger("chosen:updated");
+
+                     //if (selectId != null && selectId != "") {
+                     //    fill.val(selectId);
+                     //    fill.trigger("chosen:updated");
+                     //}
+
+                 }
+                 else {
+                     alert('invalid ID' + data.error);
+                 }
+             });
+    }
+
+    $("#RegionSnsId").change(function () {
+
+        obtenerProvincias();
+    });
+
+    $("#ProvinciaId").change(function () {
+
+        obtenerMunicipios();
+    });
+
+    });
+    </script>
+}
+

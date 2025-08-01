@@ -1,0 +1,148 @@
+﻿@using Nutriciones.Modelo
+@using Nutriciones.Web.Helpers
+@using Nutriciones.Web.ViewModels
+
+@using PagedList.Mvc; //import this so we get our HTML Helper
+@using PagedList; //import this so we can cast our list to IPagedList (only necessary because ViewBag is dynamic)
+
+<!-- import the included stylesheet for some (very basic) default styling -->
+<link href="/Content/PagedList.css" rel="stylesheet" type="text/css" />
+
+
+@model PagedList<Medicamento>
+
+
+
+
+<div class="modal-content animated fadeInDown">
+    <div class="modal-header" style="margin-top:0px;">
+        <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+        <h2 class="white-bg">Lista de Medicamentos</h2>
+        @using (Html.BeginForm("_PartialListaMedicamentos", "Citas", new { recetaId = ViewBag.recetaId }, FormMethod.Get, htmlAttributes: new { id = "signupform" }))
+         {
+
+
+            <div class="input-group col-md-12">
+
+                <input type="text" name="Buscar" placeholder="Buscar" class="input-sm form-control" id="buscar"> <span class="input-group-btn">
+                    <button type="submit" class="btn btn-sm btn-primary" id="btnSearch"><i class="fa fa-search"></i></button>
+                </span>
+            </div>
+
+        }
+    </div>
+
+    <div class="modal-body">
+
+
+
+
+        <table class="table">
+            <tr>
+                <th>
+                    @Html.DisplayName("Código")
+                </th>
+                <th>
+                    @Html.DisplayName("Descripción")
+                </th>
+                
+                <th>
+                </th>
+
+            </tr>
+
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Codigo)
+                    </td>
+                    <td>
+                        @Html.DisplayFor(modelItem => item.Descripcicon)
+                    </td>
+
+                    <td>
+
+                        <a class="btn-bitbucket fa fa-check pull-right Agregar" title="Agregar" data-original-title="Default tooltip" data-toggle="tooltip" data-id="@item.MedicamentoId"></a>
+
+
+                    </td>
+                </tr>
+
+
+            }
+
+        </table>
+
+
+    </div>
+
+    <div class="modal-footer">
+
+        @Html.PagedListPager((IPagedList)Model, page => Url.Action("PartialListaMedicamentos", "Citas", new { page }), new PagedListRenderOptions() { LiElementClasses = new List<string> { "data-modal" } })
+    </div>
+
+
+
+</div>
+
+
+<script type='text/javascript'>
+
+
+
+    $(function () {
+        $.ajaxSetup({ cache: false });
+
+        $(".data-modal").on("click", function (e) {
+
+            $('#myModalContent').load($("a", this).attr('href'), function () {
+                $('#myModal').modal({
+                    /*backdrop: 'static',*/
+                    keyboard: true
+                }, 'show');
+                bindForm(this);
+            });
+            return false;
+        });
+    });
+
+   
+        $('.modal-footer > .pagination-container').append('<button type="button" class="btn btn-white pull-right cerrar-popup"  data-dismiss="modal">Cerrar</button>')
+
+
+
+
+
+    $('.Agregar').click(function (e) {
+        e.preventDefault();
+    
+
+        var id = $(this).data('id');
+        var recetaId = '@ViewBag.recetaId';
+        //alert( id);
+
+         var url = '@Url.Action("AgregarMedicamento", "Citas")';
+        $.post(url, { medicamentoId: id,recetaId:recetaId},
+             function (result) {
+
+                 if (result.success) {
+                     //   $('#myModal').modal('hide');
+                     $('#target').load(result.url); //  Load data from the server and place the returned HTML into the matched element
+                     $("#signupform").submit();
+                 } else {
+                     $('#myModalContent').html(result);
+                     bindForm(dialog);
+                 }
+
+             });
+
+    });
+
+
+
+
+
+</script>
+
+

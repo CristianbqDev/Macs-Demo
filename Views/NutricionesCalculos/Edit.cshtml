@@ -1,0 +1,377 @@
+﻿@model Nutriciones.Web.ViewModels.NutricionCalculoViewModel
+
+@{
+
+}
+
+
+
+
+@using (Html.BeginForm())
+{
+
+
+    <div class="row wrapper border-bottom white-bg page-heading">
+        <div class="col-lg-8">
+            <h2>Nutriciones Calculos</h2>
+            <ol class="breadcrumb">
+                <li>
+                    <a href="@Url.Action("Index", "Home")">Inicio</a>
+                </li>
+                <li>
+                    <a href="@Url.Action("Index", "NutricionesCalculos")">Nutriciones Calculos</a>
+                </li>
+                <li class="active">
+                    <strong>Editar</strong>
+                </li>
+
+            </ol>
+
+        </div>
+
+        <div class="col-sm-4">
+            <div class="title-action">
+                @Html.ActionLink("Volver a la Lista", "Index", "NutricionesCalculos", null, new { @class = "btn btn-primary" })
+                <input type="submit" value="Guardar" class="btn btn-primary" />
+
+            </div>
+        </div>
+    </div>
+
+    <div class="wrapper wrapper-content animated fadeInRight">
+        <div class="row">
+            <div class="tabs-container">
+                <div class="tabs">
+                    <ul class="nav nav-tabs">
+                        <li class="active"><a data-toggle="tab" href="#tab-1"><i class="fa fa-user"></i>Datos Nutriente</a></li>
+                        <li id="tab2" class=""><a data-toggle="tab" href="#tab-2"><i class="fa fa-briefcase"></i> <span> Concentraciones</span></a></li>
+                    </ul>
+
+
+
+
+
+                    <div class="form-horizontal">
+                        <div class="tab-content ">
+                            @Html.AntiForgeryToken()
+                            @Html.ValidationSummary(true)
+                            @Html.HiddenFor(model=>model.NutricionCalculoId)
+                            @Html.HiddenFor(model => model.RowVersion)
+
+                            <div id="tab-1" class="tab-pane active">
+                                <div class="panel-body">
+                                    <div class="col-md-12">
+                             
+
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.Descripcion, new { @class = "control-label col-md-2" })
+                                                <div class="col-md-10">
+                                                    @Html.EditorFor(model => model.Descripcion)
+                                                    @Html.ValidationMessageFor(model => model.Descripcion)
+                                                </div>
+                                            </div>
+
+
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.Tipo, new { @class = "control-label col-md-2" })
+                                                <div class="col-md-10">
+                                                    @Html.DropDownList("Tipo", null, new { @class = "form-control chosen-select" })
+                                                    @Html.ValidationMessageFor(model => model.Tipo)
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group">
+
+                                                @Html.LabelFor(model => model.UnidadId, new { @class = "control-label col-md-2" })
+                                                <div class="col-md-10">
+                                                    @Html.DropDownList("UnidadId", null, new { @class = "form-control chosen-select" })
+                                                    @Html.ValidationMessageFor(model => model.UnidadId)
+                                                </div>
+                                            </div>
+
+
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.PermiteAporte, new { @class = "control-label col-md-2" })
+                                                <div class="col-md-10">
+                                                    @Html.EditorFor(model => model.PermiteAporte)
+                                                    @Html.ValidationMessageFor(model => model.PermiteAporte)
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.NoReq, new { @class = "control-label col-md-2" })
+                                                <div class="col-md-10">
+                                                    @Html.EditorFor(model => model.NoReq)
+                                                    @Html.ValidationMessageFor(model => model.NoReq)
+                                                </div>
+                                            </div>
+
+
+
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.VolumenCriterio, new { @class = "control-label col-md-2" })
+                                                <div class="col-md-10">
+                                                    @Html.EditorFor(model => model.VolumenCriterio)
+                                                    @Html.ValidationMessageFor(model => model.VolumenCriterio)
+                                                </div>
+                                            </div>
+
+
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.OmsCriterio, new { @class = "control-label col-md-2" })
+                                                <div class="col-md-10">
+                                                    @Html.EditorFor(model => model.OmsCriterio)
+                                                    @Html.ValidationMessageFor(model => model.OmsCriterio)
+                                                </div>
+                                            </div>
+
+
+
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.MedicamentoId, new { @class = "control-label col-md-2" })
+                                                <div class="col-md-10">
+                                                    @Html.DropDownList("MedicamentoId", new SelectList(ViewBag.medicamentos, "Value", "Text", Model.MedicamentoId), "Seleccione medicamento", new { @class = "form-control chosen-select" })
+                                                    @Html.ValidationMessageFor(model => model.MedicamentoId)
+                                                </div>
+                                            </div>
+
+
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.MedicamentoNinoId, new { @class = "control-label col-md-2" })
+                                                <div class="col-md-10">
+                                                    @Html.DropDownList("MedicamentoNinoId", new SelectList(ViewBag.medicamentos, "Value", "Text", Model.MedicamentoNinoId), "Seleccione medicamento", new { @class = "form-control chosen-select" })
+                                                    @Html.ValidationMessageFor(model => model.MedicamentoNinoId)
+                                                </div>
+                                            </div>
+
+
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.Orden, new { @class = "control-label col-md-2" })
+                                                <div class="col-md-10">
+                                                    @Html.EditorFor(model => model.Orden)
+                                                    @Html.ValidationMessageFor(model => model.Orden)
+                                                </div>
+                                            </div>
+
+
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.MedicamentoGrupoId, new { @class = "control-label col-md-2" })
+                                                <div class="col-md-10">
+                                                    @Html.EditorFor(model => model.MedicamentoGrupoId)
+                                                    @Html.ValidationMessageFor(model => model.MedicamentoGrupoId)
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.Observacion, new { @class = "control-label col-md-2" })
+                                                <div class="col-md-10">
+                                                    @Html.EditorFor(model => model.Observacion)
+                                                    @Html.ValidationMessageFor(model => model.Observacion)
+                                                </div>
+                                            </div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+                            <div id="tab-2" class="tab-pane">
+                                <div class="panel-body">
+                                    <div class="col-md-12">
+                                  
+                                            <div class="panel panel-default tabla-lista">
+                                                <div class="panel-heading">
+                                                    <strong>Concentraciones del nutriente</strong>
+                                                </div>
+                                                <table class="table table-responsive" id="nutrientesConcentraciones">
+                                                    <tr>
+                                                        <th style="width:20%">
+                                                            @Html.DisplayName("Concentración")
+                                                        </th>
+                                                        <th style="width:20%">
+                                                            @Html.DisplayName("Medicamento")
+                                                        </th>
+                                                        <th style="width:20%">
+                                                            @Html.DisplayName("Medicamento Niño")
+                                                        </th>
+                                                        <th style="width:20%">
+                                                            @Html.DisplayName("Criterio Volumen")
+                                                        </th>
+                                                        <th style="width:20%">
+                                                            @Html.DisplayName("Criterio OMS")
+                                                        </th>
+
+                                                        <th>
+                                                            <a id="addNewConc" class="btn-bitbucket pull-right fa fa-plus" title="Agregar" data-original-title="Default tooltip" data-toggle="tooltip"></a>
+
+                                                        </th>
+                                                        <th></th>
+                                                    </tr>
+
+                                                    @if (Model != null && Model.Concentraciones != null)
+                                                    {
+                                                        for (int i = 0; i < Model.Concentraciones.Count(); i++)
+                                                        {
+
+                                                            <tr id="@i">
+                                                                <td>
+
+                                                                    @Html.Hidden("Concentraciones.index", @i)
+                                                                    @Html.Hidden("Concentraciones[" + @i + "].NutricionCalculoConcId", Model.Concentraciones[i].NutricionCalculoConcId)
+                                                                    @Html.Hidden("Concentraciones[" + @i + "].NutricionCalculoId", Model.Concentraciones[i].NutricionCalculoId)
+
+
+                                                                    @Html.TextBox("Concentraciones[" + @i + "].Descripcion", Model.Concentraciones[i].Descripcion, new { @class = "form-control", @style = "width:100%;" })
+                                                                    @Html.ValidationMessageFor(model => model.Concentraciones[i].Descripcion)
+
+                                                                </td>
+                                                                <td>
+                                                                    @Html.DropDownList("Concentraciones[" + @i + "].MedicamentoId", new SelectList(ViewBag.medicamentos, "Value", "Text", Model.Concentraciones[i].MedicamentoId), "Seleccione medicamento", new { @class = "tabla-margen2 chosen-select", @style = "width:100%;" })
+                                                                    @Html.ValidationMessageFor(model => model.Concentraciones[i].MedicamentoId)
+
+                                                                </td>
+
+                                                                <td>
+                                                                    @Html.DropDownList("Concentraciones[" + @i + "].MedicamentoNinoId", new SelectList(ViewBag.medicamentos, "Value", "Text", Model.Concentraciones[i].MedicamentoNinoId), "Seleccione medicamento", new { @class = "tabla-margen2 chosen-select", @style = "width:100%;" })
+                                                                    @Html.ValidationMessageFor(model => model.Concentraciones[i].MedicamentoNinoId)
+
+                                                                </td>
+                                                                <td>
+                                                                    @Html.TextBox("Concentraciones[" + @i + "].VolumenCriterio", Model.Concentraciones[i].VolumenCriterio, new { @class = "form-control", @style = "width:100%;" })
+                                                                    @Html.ValidationMessageFor(model => model.Concentraciones[i].VolumenCriterio)
+
+                                                                </td>
+                                                                <td>
+                                                                    @Html.TextBox("Concentraciones[" + @i + "].OmsCriterio", Model.Concentraciones[i].OmsCriterio, new { @class = "form-control", @style = "width:100%;" })
+                                                                    @Html.ValidationMessageFor(model => model.Concentraciones[i].OmsCriterio)
+
+                                                                </td>
+                                                                <td>
+                                                                    <div class="pull-right">
+                                                                        <a class="btn-bitbucket pull-right fa fa-trash EliminarConc" title="Eliminar" data-original-title="Default tooltip" data-toggle="tooltip" data-id="@i"></a>
+                                                                    </div>
+
+                                                                </td>
+
+                                                            </tr>
+
+                                                        }
+                                                    }
+
+                                                </table>
+                                            </div>
+
+
+
+                                    
+                                    </div>
+                                </div>
+                            </div>
+
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+
+
+
+<div class="modal inmodal" id="myModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div id='myModalContent'></div>
+    </div>
+</div>
+
+@section Styles {
+
+    @Styles.Render("~/plugins/jasnyBootstrapStyles")
+    @Styles.Render("~/plugins/dataPickerStyles")
+    @Styles.Render("~/Content/plugins/chosen/chosenStyles")
+    @Styles.Render("~/plugins/datetimepicker")
+
+    <link href="~/Content/plugins/datetime/bootstrap-datetimepicker.min.css" rel="stylesheet" />
+
+
+
+}
+
+@section Scripts {
+
+    @Scripts.Render("~/plugins/dataPicker")
+    @Scripts.Render("~/plugins/jasnyBootstrap")
+    @Scripts.Render("~/plugins/chosen")
+    @Scripts.Render("~/plugins/datetimepicker")
+
+
+
+
+
+
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+
+
+            var config = {
+                '.chosen-select': { width: "100%" },
+                '.chosen-select-deselect': { allow_single_deselect: true },
+                '.chosen-select-no-single': { disable_search_threshold: 10 },
+                '.chosen-select-no-results': { no_results_text: 'Oops, nothing found!' },
+                '.chosen-select-width': { width: "95%" }
+            }
+
+
+
+
+            for (var selector in config) {
+                $(selector).chosen(config[selector]);
+            }
+
+
+
+
+
+
+            $("#addNewConc").on('click', function () {
+                $("#myloading").show();
+                $.ajax({
+                    async: false,
+                    url: '/NutricionesCalculos/NewConc'
+                }).success(function (partialView) {
+
+                    $("#nutrientesConcentraciones").find("tbody").append(partialView);
+
+                });
+
+                $("#myloading").hide();
+            });
+
+            $('.EliminarConc').click(function (e) {
+                e.preventDefault();
+
+                var id = $(this).data('id');
+                removeRow(id);
+
+            });
+
+            function removeRow(id) {
+                $('#' + id).remove();
+            }
+
+        });
+
+
+    </script>
+}
+
+
+
+
+

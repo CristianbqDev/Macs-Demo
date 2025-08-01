@@ -1,0 +1,179 @@
+﻿
+@{
+    ViewBag.Title = "Doctores";
+}
+
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-10">
+        <h2>Doctores</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">Inicio</a>
+            </li>
+            <li class="active">
+                <strong>Doctores</strong>
+            </li>
+           
+            
+        </ol>
+       
+    </div>
+    <div class="col-lg-2">
+      
+    </div>
+</div>
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <div class="ibox-tools">
+                        <div class="">
+                            <a onclick="fnClickAddRow();" href="@Url.Action("Nuevo","Doctores")" class="btn btn-primary ">Nuevo Doctor(a)</a>
+
+                            
+                        </div>
+                    </div>
+                </div>
+                <div class="ibox-content">
+                   
+                   
+                        <div class="input-group pull-left col-lg-4">
+                            <input type="text" placeholder="Buscar" class="input-sm form-control" id="txtEmployeeName" > <span class="input-group-btn">
+                                <button type="button" class="btn btn-sm btn-primary" id="btnSearch"><i class="fa fa-search"></i></button>
+                            </span>
+                        </div>
+                   
+                    <table class="table table-striped table-bordered table-hover" id="tUsuarios" cellspacing="0" width="100%">
+                        <thead>
+                            <tr>
+                               
+                                <th>Cedula</th>
+                                <th>Nombre</th>
+                                
+                                <th>Telefono</th>
+                                <th>
+                                    Correo
+                                </th>
+                                <th>Opciones</th>
+                            </tr>
+                        </thead>
+                 
+                  
+</table>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Styles {
+    @Styles.Render("~/Content/plugins/dataTables/dataTablesStyles")
+  
+}
+
+@section Scripts {
+
+    @Scripts.Render("~/plugins/dataTables")
+
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+
+            //jQuery DataTables initialization
+            $('#tUsuarios').DataTable({
+                "processing": true, // for show processing bar
+                "serverSide": true, // for process on server side
+                "orderMulti": false, // for disable multi column order
+                "dom": '<"html5buttons"B>Trtglp', // for hide default global search box // little confusion? don't worry I explained in the tutorial website
+                "ajax": {
+                    "url": "/Doctores/JIndex",
+                    "type": "POST",
+                    "datatype": "json"
+                },
+                buttons: [
+                    {
+                        extend: 'copy', exportOptions: {
+                columns: [0, 1,2,3]
+                        }
+                    },
+                    {
+                        extend: 'csv', exportOptions: {
+                            columns: [0, 1, 2, 3]
+                        }
+                    },
+                    {
+                        extend: 'excel', title: 'Doctores', exportOptions: {
+                            columns: [0, 1,2,3]
+                        } },
+                    {
+                        extend: 'pdf', title: 'Doctores', exportOptions: {
+                            columns: [0, 1,2,3]
+                        }
+                    },
+
+                    {
+                        extend: 'print',
+                        exportOptions: {
+                            columns: [0, 1,2,3]
+                        },
+                        customize: function (win) {
+                            $(win.document.body).addClass('white-bg');
+                            $(win.document.body).css('font-size', '10px');
+
+                            $(win.document.body).find('table')
+                                    .addClass('compact')
+                                    .css('font-size', 'inherit');
+                        }
+                    },
+
+                ],
+                "columns" : [
+                        { "data": "Cedula", "name": "Cedula", "sWidth": "10%" }, //index 0
+                        { "data": "Nombre", "name": "Nombre", "sWidth": "30%" },
+                        { "data": "Telefono", "name": "Telefono", "sWidth": "10%" },
+                        { "data": "Correo", "name": "Correo", "sWidth": "25%" }, //index 1
+                        {
+                            "sWidth": "18%",
+                            "render": function (data, type, item) {
+                                return '<div class="btn-group pull-right">'
+                                       + '<a href="/Doctores/Detalle?DoctorId=' + item.DoctorId + '" class="btn-primary btn btn-xs">Detalle</a>'
+                                       + '<a  href="/Doctores/Editar?DoctorId=' + item.DoctorId + '" class="btn-white btn btn-xs">Editar</a>'
+                                       + '<a href="/Doctores/Eliminar?DoctorId=' + item.DoctorId + '" class="btn-white btn btn-xs">Eliminar</a>'
+                                       + '</div>';
+                           
+
+                            }
+                        }
+                         ]
+            });
+
+           
+                                           // /return ' <button>' + item.Nombre + '</button>';
+
+            //Apply Custom search on jQuery DataTables here
+            oTable = $('#tUsuarios').DataTable();
+            $(".dataTables_filter :input").on('input', function (e) {
+                oTable.columns(0).search($(this).val().trim());
+                oTable.draw();
+                
+            });
+
+            $('#btnSearch').click(function () {
+                //Apply search for Employee Name // DataTable column index 0
+                oTable.columns(0).search($('#txtEmployeeName').val().trim());
+                //Apply search for Country // DataTable column index 3
+              //  oTable.columns(3).search($('#ddCountry').val().trim());
+                //hit search on server
+                oTable.draw();
+            });
+
+        });
+
+
+    </script>
+}

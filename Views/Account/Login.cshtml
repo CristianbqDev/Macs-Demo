@@ -1,0 +1,97 @@
+﻿@model Nutriciones.Web.ViewModels.LoginViewModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>App MACS | Login</title>
+
+    <link href="~/Content/bootstrap.min.css" rel="stylesheet">
+    <link href="~/Fonts/font-awesome/css/font-awesome.css" rel="stylesheet">
+
+    <link href="~/Content/animate.css" rel="stylesheet">
+    <link href="~/Content/plugins/toastr/toastr.min.css" rel="stylesheet" />
+    <link href="~/Content/style.css" rel="stylesheet">   
+
+</head>
+
+<body class="gray-bg">
+
+
+    <div class="middle-box text-center loginscreen  animated fadeInDown" style="margin-top:6%">
+        <div>
+            
+            @using (Html.BeginForm("Login", "Account", new { ReturnUrl = ViewBag.ReturnUrl }, FormMethod.Post, new { @class = "form-horizontal", role = "form" }))
+            {
+                @Html.AntiForgeryToken();
+
+                <div>
+
+                    <h6 class="logo-name">MACS</h6>
+
+                </div>
+
+                <h3>Bienvenido</h3>
+                <p>
+                   Aplicación para manejo de nutriciones (DEMO)
+                </p>
+                <form class="m-t" role="form" action="#">
+                    <div class="form-group">
+                        @Html.TextBoxFor(m => m.UserName, new { @class = "form-control", @placeholder = "Usuario" })
+                        @Html.ValidationMessageFor(m => m.UserName)
+                    </div>
+                    <div class="form-group">
+                        @Html.PasswordFor(m => m.Password, new { @class = "form-control", @placeholder = "Contraseña" })
+                        @Html.ValidationMessageFor(m => m.Password)
+                    </div>
+
+                    <div class="form-group">
+                        <button type="submit" id="test" class="btn btn-primary block full-width m-b">Login</button>
+                    </div>
+                </form>
+
+
+            }
+            <p class="m-t"> <small>MACS  &copy; @DateTime.Now.Year</small> </p>
+        </div>
+    </div>
+</body>
+
+</html>
+
+<script src="~/Scripts/jquery-2.1.1.js"></script>
+<script src="~/Scripts/plugins/toastr/toastr.min.js"></script>
+
+
+<script type="text/javascript">
+        $(document).ready(function () {
+
+            if('@ViewBag.error'=='True') {
+                // Display a success toast, with a title
+                toastr.options = {
+                    "closeButton": true,
+                    "debug": false,
+                    "progressBar": false,
+                    "positionClass": "toast-top-right",
+                    "showDuration": "400",
+                    "hideDuration": "1000",
+                    "timeOut": "7000",
+                    "extendedTimeOut": "1000",
+                    "showEasing": "swing",
+                    "hideEasing": "linear",
+                    "showMethod": "fadeIn",
+                    "hideMethod": "fadeOut"
+                }
+                toastr.error('@ViewBag.message', 'Error!')
+             
+            };
+
+        });
+</script>
+

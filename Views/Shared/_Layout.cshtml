@@ -1,0 +1,144 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>App Nutricciones DEMO | @ViewBag.Title</title>
+    <!-- Add local styles, mostly for plugins css file -->
+    @if (IsSectionDefined("Styles"))
+    {@RenderSection("Styles", required: false)}
+
+
+    @Styles.Render("~/Content/css")
+    @Styles.Render("~/font-awesome/css")
+    @Styles.Render("~/plugins/toastrStyles")
+</head>
+<body>
+
+    <!-- Wrapper-->
+    <div id="wrapper">
+
+        <!-- Navigation -->
+        @Html.Partial("_Navigation")
+
+        <!-- Page wraper -->
+        <div id="page-wrapper" class="gray-bg">
+
+            <!-- Top Navbar -->
+            @Html.Partial("_TopNavbar")
+
+            <!-- Main view  -->
+            @RenderBody()
+
+
+            <div class="modal inmodal" id="myModal" tabindex="-1" role="dialog" aria-hidden="true">
+                <div class="modal-dialog">
+                    <div id='myModalContent'></div>
+                </div>
+            </div>
+
+
+            <!-- Footer -->
+            @Html.Partial("_Footer")
+
+        </div>
+        <!-- End page wrapper-->
+
+    </div>
+    <!-- End wrapper-->
+
+    @Scripts.Render("~/bundles/jquery")
+    @Scripts.Render("~/bundles/bootstrap")
+    @Scripts.Render("~/plugins/metsiMenu")
+    @Scripts.Render("~/plugins/pace")
+    @Scripts.Render("~/plugins/slimScroll")
+    @Scripts.Render("~/bundles/inspinia")
+    @Scripts.Render("~/bundles/jqueryval")
+    @Scripts.Render("~/plugins/idletimer")
+    @Scripts.Render("~/plugins/toastr")
+    
+
+    @RenderSection("scripts", required: false)
+    <div class="modal inmodal" id="myloading" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="vertical-alignment-helper">
+            <div class="modal-dialog vertical-align-center">
+                <div class="loader " style="text-align:center"></div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+<script type="text/javascript">
+        $(document).ready(function () {
+
+            // Set idle time
+            $(document).idleTimer(100000);
+            //$(document).idleTimer(300000);
+
+
+        });
+
+        function bindForm(dialog) {
+            $('form', dialog).submit(function () {
+                $.ajax({
+                    url: this.action,
+                    type: this.method,
+                    data: $(this).serialize(),
+                    success: function (result) {
+                        if (result.success) {
+                            $('#myModal').modal('hide');
+
+                        } else {
+                            $('#myModalContent').html(result);
+                            bindForm(dialog);
+                        }
+                    }
+                });
+                return false;
+            });
+
+        }
+
+        $(document).on("idle.idleTimer", function (event, elem, obj) {
+            //toastr.options = {
+            //    "positionClass": "toast-top-right",
+            //    "timeOut": 8000
+            //}
+
+            //toastr.warning('You can call any function after idle timeout.', 'Idle time');
+            //$('.custom-alert').fadeIn();
+            //$('.custom-alert-active').fadeOut();
+
+            var url = '@Url.Action("Offline", "Administracion")';
+            actividad(url);
+
+        });
+
+        $(document).on("active.idleTimer", function (event, elem, obj, triggerevent) {
+         
+            //toastr.clear();
+            //$('.custom-alert').fadeOut();
+            //toastr.success('Great that you decided to move a mouse.', 'You are back. ');
+
+            var url = '@Url.Action("Online", "Administracion")';
+            actividad(url);
+        });
+
+        function actividad(url){
+
+            $.post(url, {  },
+                           function (data) {
+
+                               if (data.success) {
+                             //      alert('Exitoso!');
+                               }
+                               else {
+                               //    alert('Error' );
+                               }
+
+                               // $("#loading").hide();
+                 });
+        }
+</script>

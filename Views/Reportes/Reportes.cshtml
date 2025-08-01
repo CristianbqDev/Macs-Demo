@@ -1,0 +1,128 @@
+﻿
+
+@{
+    ViewBag.Title = "Reportes ";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-xs-12" id="centros" style="">
+            <div class="ibox float-e-margins">
+                <div class="ibox-content">
+                    <div class="input-group col-xs-12">
+                     
+
+
+                        <label class="col-md-12" style="margin-top:5px;">Reporte SLA</label>
+                        <div class="col-mm-12">
+
+
+                            <div class="col-md-3">
+                                <span class="input-group date desde">
+                                    <span class="input-group-addon">
+                                        <span class="fa fa-calendar"></span>
+                                    </span>
+                                    <input type="text" placeholder="Desde" class="input-sm form-control" id="desde">
+                                </span>
+                            </div>
+                            <div class="col-md-3">
+                                <span class="input-group date hasta">
+                                    <span class="input-group-addon">
+                                        <span class="fa fa-calendar"></span>
+                                    </span>
+                                    <input type="text" placeholder="Hasta" class="input-sm form-control" id="hasta">
+                                </span>
+                            </div>
+                            <div class="pull-right">
+                                <button id="repVisualizar" class="btn btn-primary">Visualizar</button>
+                            </div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+      
+    </div>
+</div>
+
+@section Styles {
+
+    @Styles.Render("~/plugins/jasnyBootstrapStyles")
+    @Styles.Render("~/Content/plugins/chosen/chosenStyles")
+    @Styles.Render("~/Content/plugins/dataTables/dataTablesStyles")
+    @Styles.Render("~/plugins/datetimepicker")
+    @Styles.Render("~/Content/plugins/sweetalert/sweetalertStyles")
+    <link href="~/Content/style.css" rel="stylesheet" />
+    <link href="~/Content/plugins/datetime/bootstrap-datetimepicker.min.css" rel="stylesheet" />
+}
+
+@section Scripts {
+
+
+
+    @Scripts.Render("~/plugins/jasnyBootstrap")
+    @Scripts.Render("~/plugins/chosen")
+    @Scripts.Render("~/plugins/dataTables")
+    @Scripts.Render("~/plugins/datetimepicker")
+    @Scripts.Render("~/plugins/sweetalert")
+
+
+    <script type="text/javascript">
+
+        $('.hasta').datetimepicker({
+            language: 'en',
+            format: 'd/mm/yyyy',
+            pickerPosition: "buttom-right",
+            weekStart: 1,
+            todayBtn: true,
+            autoclose: true,
+            todayHighlight: 1,
+            startView: 2,
+            minView: 2,
+            showMeridian: true,
+            forceParse: 0,
+        });
+
+        $('.desde').datetimepicker({
+            language: 'en',
+            format: 'd/mm/yyyy',
+            pickerPosition: "buttom-right",
+            weekStart: 1,
+            todayBtn: true,
+            autoclose: true,
+            todayHighlight: 1,
+            startView: 2,
+            minView: 2,
+            showMeridian: true,
+            forceParse: 0,
+        });
+
+        $(document).ready(function () {
+
+
+
+        
+
+            $("#repVisualizar").on("click", function (event) {
+                event.preventDefault();
+                var desde = $("#desde").val();
+                var hasta = $("#hasta").val();
+
+                if ( desde != "" && hasta!="") {
+
+                    var url = '@Url.Action("SLA", "Reportes")?desde=' + desde + "&hasta=" + hasta;
+                    window.open(url, '_blank');
+                }
+
+
+            });
+
+
+
+
+        });
+    </script>
+}

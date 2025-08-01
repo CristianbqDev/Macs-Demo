@@ -1,0 +1,1131 @@
+﻿@model Nutriciones.Web.ViewModels.NutricionViewModel
+
+@{
+    ViewBag.Title = "Crear Nutrición";
+}
+
+@Scripts.Render("~/bundles/jquery")
+
+@using (Html.BeginForm())
+{
+
+    <div class="row wrapper border-bottom white-bg page-heading">
+        <div class="col-lg-8">
+            <h2>Nutriciones</h2>
+            <ol class="breadcrumb">
+                <li>
+                    <a href="@Url.Action("Index", "Home")">Inicio</a>
+                </li>
+                <li>
+                    <a>Nutriciones</a>
+                </li>
+                <li class="active">
+                    <strong>Crear</strong>
+                </li>
+
+            </ol>
+
+        </div>
+
+        <div class="col-sm-4">
+            <div class="title-action">
+                @Html.ActionLink("Volver a la Lista", "Index", "RegistroNutriciones", null, new { @class = "btn btn-primary" })
+                <input type="submit" value="Crear" class="btn btn-primary" />
+
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <div class="wrapper wrapper-content animated fadeInRight">
+        <div class="row">
+            <div class="tabs-container">
+                <div class="tabs">
+                    <ul class="nav nav-tabs">
+                        <li class="active"><a data-toggle="tab" href="#tab-1"><i class="fa fa-user"></i>Datos Paciente</a></li>
+                        <li id="tab2" class=""><a data-toggle="tab" href="#tab-2"><i class="fa fa-briefcase"></i> <span> Orden</span></a></li>
+                        <li id="tab3" class=""><a data-toggle="tab" href="#tab-3"><i class="fa fa-briefcase"></i> <span> Evolución</span></a></li>
+                        <li id="tab7" class=""><a data-toggle="tab" href="#tab-4"><i class="fa fa-briefcase"></i> <span> Documentos</span></a></li>
+                        <li id="tab8" class=""><a data-toggle="tab" href="#tab-5"><i class="fa fa-briefcase"></i> <span>Historial de Nutriciones</span></a></li>
+                    </ul>
+
+
+                    <div class="form-horizontal">
+
+                        <div class="tab-content ">
+                            @Html.AntiForgeryToken()
+                            @Html.ValidationSummary(true)
+                            @Html.HiddenFor(model => model.Paciente.PacienteId)
+                            <div id="tab-1" class="tab-pane active">
+                                <div class="panel-body">
+                                    <div class="col-md-12">
+                                        <div class="animated fadeInDown">
+                                            <div class="col-md-6">
+
+
+                                                <div class="ibox-content">
+
+
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.Paciente.CedulaPasaporte, new { @class = "control-label col-md-4" })
+                                                        <div class="col-md-8">
+                                                            @Html.EditorFor(model => model.Paciente.CedulaPasaporte)
+                                                            @Html.ValidationMessageFor(model => model.Paciente.CedulaPasaporte)
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.Paciente.HistoriaClinica, new { @class = "control-label col-md-4" })
+                                                        <div class="col-md-8">
+                                                            @Html.EditorFor(model => model.Paciente.HistoriaClinica)
+                                                            @Html.ValidationMessageFor(model => model.Paciente.HistoriaClinica)
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.Paciente.Nombres, new { @class = "control-label col-md-4" })
+                                                        <div class="col-md-8">
+                                                            @Html.EditorFor(model => model.Paciente.Nombres)
+                                                            @Html.ValidationMessageFor(model => model.Paciente.Nombres)
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.Paciente.Apellidos, new { @class = "control-label col-md-4" })
+                                                        <div class="col-md-8">
+                                                            @Html.EditorFor(model => model.Paciente.Apellidos)
+                                                            @Html.ValidationMessageFor(model => model.Paciente.Apellidos)
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.Paciente.FechaNacimiento, new { @class = "control-label col-md-4" })
+                                                        <div class="input-group date fechaNac col-md-8">
+                                                            <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                                            @Html.EditorFor(model => model.Paciente.FechaNacimiento)
+
+
+                                                            @Html.ValidationMessageFor(model => model.Paciente.FechaNacimiento)
+
+                                                        </div>
+                                                        <span class="input-group-label col-md-8 pull-right text-left">
+                                                            <label id="edad"></label>
+                                                        </span>
+
+                                                    </div>
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.Paciente.Peso, new { @class = "control-label col-md-4" })
+                                                        <div class="col-md-8">
+                                                            @Html.EditorFor(model => model.Paciente.Peso)
+                                                            @Html.ValidationMessageFor(model => model.Paciente.Peso)
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.Paciente.Servicio, new { @class = "control-label col-md-4" })
+                                                        <div class="col-md-8">
+                                                            @Html.EditorFor(model => model.Paciente.Servicio)
+                                                            @Html.ValidationMessageFor(model => model.Paciente.Servicio)
+                                                        </div>
+                                                    </div>
+
+
+
+
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+
+
+                                                <div class="ibox-content">
+
+
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.Paciente.Sexo, new { @class = "control-label col-md-4" })
+                                                        <div class="col-md-8">
+                                                            @Html.DropDownListFor(model => model.Paciente.Sexo, (IEnumerable<SelectListItem>)ViewBag.sexos, new { @class = "form-control chosen-select" })
+                                                            @Html.ValidationMessageFor(model => model.Paciente.Sexo)
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.Paciente.DoctorId, new { @class = "control-label col-md-4" })
+                                                        <div class="col-md-8">
+                                                            @Html.DropDownListFor(model => model.Paciente.DoctorId, (IEnumerable<SelectListItem>)ViewBag.doctores, "Seleccione una opción", new { @class = "form-control chosen-select" })
+                                                            @Html.ValidationMessageFor(model => model.Paciente.DoctorId)
+                                                        </div>
+                                                    </div>
+
+
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.Hab, new { @class = "control-label col-md-4" })
+                                                        <div class="col-md-8">
+                                                            @Html.EditorFor(model => model.Hab)
+                                                            @Html.ValidationMessageFor(model => model.Hab)
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.Cama, new { @class = "control-label col-md-4" })
+                                                        <div class="col-md-8">
+                                                            @Html.EditorFor(model => model.Cama)
+                                                            @Html.ValidationMessageFor(model => model.Cama)
+                                                        </div>
+                                                    </div>
+
+                                                    <div class="form-group">
+                                                        @Html.LabelFor(model => model.DiagActualizado, new { @class = "control-label col-md-4" })
+                                                        <div class="col-md-8">
+                                                            @Html.TextAreaFor(model => model.DiagActualizado)
+                                                            @Html.ValidationMessageFor(model => model.DiagActualizado)
+                                                        </div>
+                                                    </div>
+
+
+
+                                                </div>
+                                            </div>
+
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div id="tab-2" class="tab-pane">
+                                <div class="panel-body">
+
+
+                                    <div class="col-md-6 animated fadeInDown" style="margin-bottom:0px;">
+                                        <div class="form-group" style="margin-bottom:5px;">
+                                            @Html.LabelFor(model => model.TipoNutricionId, new { @class = "control-label col-md-4" })
+                                            <div class="col-md-8">
+                                                @Html.DropDownListFor(model => model.TipoNutricionId, (IEnumerable<SelectListItem>)ViewBag.tiposNutriciones, new { @class = "form-control chosen-select" })
+                                                @Html.ValidationMessageFor(model => model.TipoNutricionId)
+                                            </div>
+                                        </div>
+
+                                        <div class="form-group" style="margin-bottom:5px;">
+                                            @Html.LabelFor(model => model.Medico, new { @class = "control-label col-md-4" })
+                                            <div class="col-md-8">
+                                                @Html.DropDownListFor(model => model.Medico, (IEnumerable<SelectListItem>)ViewBag.doctorNutricion, new { @class = "form-control chosen-select" })
+                                                @Html.ValidationMessageFor(model => model.Medico)
+                                            </div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="col-md-6 animated fadeInDown" style="margin-bottom:5px;">
+                                        <div class="form-group" style="margin-bottom:5px;">
+                                            @Html.LabelFor(model => model.Laboratiorio, new { @class = "control-label col-md-4" })
+                                            <div class="col-md-8">
+                                                @Html.EditorFor(model => model.Laboratiorio)
+                                                @Html.ValidationMessageFor(model => model.Laboratiorio)
+                                            </div>
+                                        </div>
+                                        <div class="form-group" style="margin-bottom:5px;">
+                                            @Html.LabelFor(model => model.Residente, new { @class = "control-label col-md-4" })
+                                            <div class="col-md-8">
+                                                @Html.EditorFor(model => model.Residente)
+                                                @Html.ValidationMessageFor(model => model.Residente)
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+
+                                    <div class="col-xs-12">
+                                        <div id="enteral" class="linea">
+
+
+                                            <div class="col-md-6 animated fadeInDown">
+
+
+                                                <div class="form-group col-md-12" style="padding: 0px 0px 0px 0px;">
+                                                    <span class="input-group">
+                                                        <label class="margen-radios">@Html.RadioButtonFor(model => model.DetEnteral.EntOpc1, "Oral", false) Oral</label>
+                                                        <label class="margen-radios">@Html.RadioButtonFor(model => model.DetEnteral.EntOpc1, "Entera", true) Enteral</label>
+                                                    </span>
+
+                                                </div>
+
+                                                <div class="form-group linea col-md-12">
+                                                    <span class="input-group">
+                                                        <label class="margen-radios">@Html.RadioButtonFor(model => model.DetEnteral.EntOpc2, "SNG", true) SNG </label>
+                                                        <label class="margen-radios">@Html.RadioButtonFor(model => model.DetEnteral.EntOpc2, "SNP", false) SNP</label>
+                                                        <label class="margen-radios">@Html.RadioButtonFor(model => model.DetEnteral.EntOpc2, "SNY", false) SNY</label>
+                                                        <label class="margen-radios">@Html.RadioButtonFor(model => model.DetEnteral.EntOpc2, "Yeyuno", false) Yeyuno</label>
+                                                        <label class="margen-radios">@Html.RadioButtonFor(model => model.DetEnteral.EntOpc2, "Gastronomia", false) Gastronomia</label>
+                                                    </span>
+                                                </div>
+
+                                                <div class="form-group linea col-md-12">
+                                                    <span class="input-group">
+                                                        <label class="margen-radios">@Html.RadioButtonFor(model => model.DetEnteral.EntOpc3, "Bolus", false) Bolus</label>
+                                                        <label class="margen-radios">@Html.RadioButtonFor(model => model.DetEnteral.EntOpc3, "Continua", true) Continua</label>
+                                                        <label class="margen-radios">@Html.RadioButtonFor(model => model.DetEnteral.EntOpc3, "Ciclica", false) Cíclica</label>
+                                                    </span>
+
+                                                </div>
+
+                                                <div class="form-group linea col-md-12">
+                                                    <span class="input-group">
+                                                        <label class="margenExtend-radios">I. Suplementos</label>
+                                                        <label class="margen-radios">@Html.RadioButtonFor(model => model.DetEnteral.EntOpc4, "Polvo", true) Polvo</label>
+                                                        <label class="margen-radios">@Html.RadioButtonFor(model => model.DetEnteral.EntOpc4, "Liquido", false) Liquiddo</label>
+                                                    </span>
+
+                                                </div>
+
+                                                <div class="form-group ">
+                                                    <label class="col-md-12">Otros </label>
+                                                    <div class="col-md-12">
+                                                        @Html.TextAreaFor(model => model.DetEnteral.EntOtros)
+                                                        @Html.ValidationMessageFor(model => model.DetEnteral.EntOtros)
+                                                    </div>
+                                                </div>
+
+                                            </div>
+
+                                            <div class="col-md-6">
+                                                <div class="animated fadeInDown">
+                                                    <label class="mr-sm-2">II. Medidas Generales</label>
+
+                                                    <div class="form-inline col-md-12">
+                                                        <label class="mr-sm-2">
+                                                            @Html.CheckBoxFor(model => model.DetEnteral.EntMedidasA)
+                                                            <span class="custom-control-description">a. Posición semisentada con cabeza levantada 30 grados.</span>
+                                                        </label>
+                                                        @Html.ValidationMessageFor(model => model.DetEnteral.EntMedidasA)
+                                                    </div>
+
+                                                    <div class="form-inline col-md-12">
+                                                        <label class="mr-sm-2">
+                                                            @Html.CheckBoxFor(model => model.DetEnteral.EntMedidasB)
+                                                            <span class="custom-control-description">b. Vigilar tolerancia: Rechazo a suplemento, presencia de vómito,diarrea, dolor y distensión abdominal, etc.</span>
+                                                        </label>
+                                                        @Html.ValidationMessageFor(model => model.DetEnteral.EntMedidasB)
+                                                    </div>
+
+
+                                                    <div class="form-inline col-md-12">
+                                                        <label class="mr-sm-2">
+                                                            @Html.CheckBoxFor(model => model.DetEnteral.EntMedidasC)
+                                                            <span class="custom-control-description">c. Verificar la posición de sonda:</span>
+                                                        </label>
+                                                        @Html.TextBoxFor(model => model.DetEnteral.EntMedidasC2, new { @class = "input-sm form-Linea4", @style = "width:50px;" })
+                                                        <label class="mr-sm-2">
+                                                            <span class="custom-control-description">cm.</span>
+                                                        </label>
+                                                        @Html.ValidationMessageFor(model => model.DetEnteral.EntMedidasC2)
+                                                    </div>
+
+                                                    <div class="form-inline col-md-12">
+                                                        <label class="mr-sm-2">
+                                                            @Html.CheckBoxFor(model => model.DetEnteral.EntMedidasD)
+                                                            <span class="custom-control-description">d. No alimientar en:</span>
+                                                        </label>
+                                                        @Html.TextBoxFor(model => model.DetEnteral.EntMedidasD2, new { @class = "input-sm form-Linea4", @style = "width:50px;" })
+                                                        <label class="mr-sm-2">
+                                                            <span class="custom-control-description">horas si el residduo es mayor de</span>
+                                                        </label>
+                                                        @Html.TextBoxFor(model => model.DetEnteral.EntMedidasD3, new { @class = "input-sm form-Linea4", @style = "width:50px;" })
+                                                        <label class="mr-sm-2">
+                                                            <span class="custom-control-description">ml y luego volver, evaluar. </span>
+                                                        </label>
+                                                        @Html.ValidationMessageFor(model => model.DetEnteral.EntMedidasC2)
+                                                    </div>
+
+                                                    <div class="form-inline col-md-12">
+                                                        <label class="mr-sm-2">
+                                                            @Html.CheckBoxFor(model => model.DetEnteral.EntMedidasE)
+                                                            <span class="custom-control-description">e. Verificar residuo c:</span>
+                                                        </label>
+                                                        @Html.TextBoxFor(model => model.DetEnteral.EntMedidasE2, new { @class = "input-sm form-Linea4", @style = "width:50px;" })
+                                                        <label class="mr-sm-2">
+                                                            <span class="custom-control-description">h.</span>
+                                                        </label>
+                                                        @Html.ValidationMessageFor(model => model.DetEnteral.EntMedidasC2)
+                                                    </div>
+
+                                                    <div class="form-inline col-md-12">
+                                                        <label class="mr-sm-2">
+                                                            @Html.CheckBoxFor(model => model.DetEnteral.EntMedidasF)
+                                                            <span class="custom-control-description">f. Irrigar la sonda c/</span>
+                                                        </label>
+                                                        @Html.TextBoxFor(model => model.DetEnteral.EntMedidasF2, new { @class = "input-sm form-Linea4", @style = "width:50px;" })
+                                                        <label class="mr-sm-2">
+                                                            <span class="custom-control-description">h con</span>
+                                                        </label>
+                                                        @Html.TextBoxFor(model => model.DetEnteral.EntMedidasF3, new { @class = "input-sm form-Linea4", @style = "width:50px;" })
+                                                        <label class="mr-sm-2">
+                                                            <span class="custom-control-description">ml de agua.</span>
+                                                        </label>
+                                                        @Html.ValidationMessageFor(model => model.DetEnteral.EntMedidasF)
+                                                    </div>
+                                                    <div class="form-inline col-md-12">
+                                                        <label class="mr-sm-2">
+                                                            @Html.CheckBoxFor(model => model.DetEnteral.EntMedidasG)
+                                                            <span class="custom-control-description">g. Cambio de bolsa enteral diario.</span>
+                                                        </label>
+                                                        @Html.ValidationMessageFor(model => model.DetEnteral.EntMedidasG)
+                                                    </div>
+
+                                                    <div class="form-inline col-md-12">
+                                                        <label class="mr-sm-2">
+                                                            @Html.CheckBoxFor(model => model.DetEnteral.EntMedidasH)
+                                                            <span class="custom-control-description">h. Restar</span>
+                                                        </label>
+                                                        @Html.TextBoxFor(model => model.DetEnteral.EntMedidasH2, new { @class = "input-sm form-Linea4", @style = "width:50px;" })
+                                                        <label class="mr-sm-2">
+                                                            <span class="custom-control-description">ml desde el requerimiento hidrico diario.</span>
+                                                        </label>
+                                                        @Html.ValidationMessageFor(model => model.DetEnteral.EntMedidasC2)
+                                                    </div>
+                                                    <div class="form-inline col-md-12">
+                                                        <label class="mr-sm-2">
+                                                            @Html.CheckBoxFor(model => model.DetEnteral.EntMedidasI)
+                                                            <span class="custom-control-description">i. Avisar eventualidades.</span>
+                                                        </label>
+                                                        @Html.ValidationMessageFor(model => model.DetEnteral.EntMedidasG)
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div id="parenteral" class="linea">
+
+
+                                            <div class="col-md-6 animated fadeInDown">
+
+
+                                                <div class="form-group col-md-12" style="padding: 0px 0px 0px 0px;">
+                                                    <span class="input-group">
+                                                        <label class="margen-radios">@Html.RadioButtonFor(model => model.DetParenteral.ParOpc1, "Parcial", false) Parcial </label>
+                                                        <label class="margen-radios">@Html.RadioButtonFor(model => model.DetParenteral.ParOpc1, "Total", true) Total  </label>
+                                                        <label class="margen-radios">@Html.RadioButtonFor(model => model.DetParenteral.ParOpc2, "2 en 1", false) 2 en 1 </label>
+                                                        <label class="margen-radios">@Html.RadioButtonFor(model => model.DetParenteral.ParOpc2, "3 en 1", true) 3 en 1 </label>
+                                                        <label class="margen-radios">@Html.RadioButtonFor(model => model.DetParenteral.ParOpc3, "Central", false) Central </label>
+                                                        <label class="margen-radios">@Html.RadioButtonFor(model => model.DetParenteral.ParOpc3, "Periferica", true) Periférica </label>
+                                                    </span>
+
+                                                </div>
+
+                                                <label class="mr-sm-2">I. Mezcla parenteral en 24 h.</label>
+
+                                                <table class="table table-striped">
+                                                    <thead>
+                                                        <tr>
+                                                            <th style="width:30%">Nutriente</th>
+                                                            <th style="width:25%">Conc</th>
+                                                            <th style="width:15%">Aporte/d</th>
+                                                            <th style="width:15%">Vol(ml)/d</th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr>
+                                                            <td>Amino Acido</td>
+                                                            <td><span class="line">@Html.TextBoxFor(model => model.DetParenteral.ParAminoAcidoConc, new { @class = "input-sm form-Linea2", @style = "width:70%"})%</span></td>
+                                                            <td>@Html.TextBoxFor(model => model.DetParenteral.ParAminoAcidoAport, new { @class = "input-sm form-Linea2", @style = "width:80%" })g</td>
+                                                            <td class="text-navy"> @Html.TextBoxFor(model => model.DetParenteral.ParAminoAcidoVol, new { @class = "input-sm form-Linea2", @style = "width:100%" }) </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Fosfato de Potacio</td>
+                                                            <td><span class="line">@Html.TextBoxFor(model => model.DetParenteral.ParFosfatoPotacioMolConc, new { @class = "input-sm form-Linea2", @style = "width:30%" })mmol de P/ml</span></td>
+                                                            <td>@Html.TextBoxFor(model => model.DetParenteral.ParFosfatoPotacioMolAport, new { @class = "input-sm form-Linea2", @style = "width:50%" })mmol</td>
+                                                            <td class="text-warning"> @Html.TextBoxFor(model => model.DetParenteral.ParFosfatoPotacioMolVol, new { @class = "input-sm form-Linea2", @style = "width:100%" }) </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Fosfato de Potacio</td>
+                                                            <td><span class="line">@Html.TextBoxFor(model => model.DetParenteral.ParFosfatoPotacioMeqConc, new { @class = "input-sm form-Linea2", @style = "width:30%" })mEq de K/ml</span></td>
+                                                            <td>@Html.TextBoxFor(model => model.DetParenteral.ParFosfatoPotacioMeqAport, new { @class = "input-sm form-Linea2", @style = "width:60%" })mEq</td>
+                                                            <td class="text-warning"> @Html.TextBoxFor(model => model.DetParenteral.ParFosfatoPotacioMeqVol, new { @class = "input-sm form-Linea2", @style = "width:100%" }) </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Dextrosa</td>
+                                                            <td><span class="line">@Html.TextBoxFor(model => model.DetParenteral.ParDextrosaConc, new { @class = "input-sm form-Linea2", @style = "width:70%" })%</span></td>
+                                                            <td>@Html.TextBoxFor(model => model.DetParenteral.ParDextrosaAport, new { @class = "input-sm form-Linea2", @style = "width:80%" })g</td>
+                                                            <td class="text-navy"> @Html.TextBoxFor(model => model.DetParenteral.ParDextrosaVol, new { @class = "input-sm form-Linea2", @style = "width:100%" }) </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Dextrosa</td>
+                                                            <td><span class="line">@Html.TextBoxFor(model => model.DetParenteral.ParDextrosaConc2, new { @class = "input-sm form-Linea2", @style = "width:70%" })%</span></td>
+                                                            <td>@Html.TextBoxFor(model => model.DetParenteral.ParDextrosaAport2, new { @class = "input-sm form-Linea2", @style = "width:80%" })g</td>
+                                                            <td class="text-warning"> @Html.TextBoxFor(model => model.DetParenteral.ParDextrosaVol2, new { @class = "input-sm form-Linea2", @style = "width:100%" }) </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Solución</td>
+                                                            <td><span class="line">@Html.TextBoxFor(model => model.DetParenteral.ParSolucionCon, new { @class = "input-sm form-Linea2", @style = "width:70%" })%</span></td>
+                                                            <td>@Html.TextBoxFor(model => model.DetParenteral.ParSolucionAport, new { @class = "input-sm form-Linea2", @style = "width:50%" })mEq de Na</td>
+                                                            <td class="text-warning"> @Html.TextBoxFor(model => model.DetParenteral.ParSolucionVol, new { @class = "input-sm form-Linea2", @style = "width:100%" }) </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Na</td>
+                                                            <td><span class="line">@Html.TextBoxFor(model => model.DetParenteral.ParNaCon, new { @class = "input-sm form-Linea2", @style = "width:40%" })mEq/ml</span></td>
+                                                            <td>@Html.TextBoxFor(model => model.DetParenteral.ParNaAport, new { @class = "input-sm form-Linea2", @style = "width:60%" })mEq</td>
+                                                            <td class="text-warning"> @Html.TextBoxFor(model => model.DetParenteral.ParNaVol, new { @class = "input-sm form-Linea2", @style = "width:100%" }) </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>ClK</td>
+                                                            <td><span class="line">@Html.TextBoxFor(model => model.DetParenteral.ParClkCon, new { @class = "input-sm form-Linea2", @style = "width:70%" })%</span></td>
+                                                            <td>@Html.TextBoxFor(model => model.DetParenteral.ParClkAport, new { @class = "input-sm form-Linea2", @style = "width:60%" })mEq</td>
+                                                            <td class="text-warning"> @Html.TextBoxFor(model => model.DetParenteral.ParClkVol, new { @class = "input-sm form-Linea2", @style = "width:100%" }) </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Sulf de MG</td>
+                                                            <td><span class="line">@Html.TextBoxFor(model => model.DetParenteral.ParSulfMgCon, new { @class = "input-sm form-Linea2", @style = "width:70%" })%</span></td>
+                                                            <td>@Html.TextBoxFor(model => model.DetParenteral.ParSulfMgAport, new { @class = "input-sm form-Linea2", @style = "width:60%" })mEq</td>
+                                                            <td class="text-warning"> @Html.TextBoxFor(model => model.DetParenteral.ParSulfMgVol, new { @class = "input-sm form-Linea2", @style = "width:100%" }) </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Elem Traza</td>
+                                                            <td><span class="line">@Html.TextBoxFor(model => model.DetParenteral.ParElemTrazaCon, new { @class = "input-sm form-Linea2", @style = "width:100%" })</span></td>
+                                                            <td>@Html.TextBoxFor(model => model.DetParenteral.ParElemTrazaAport, new { @class = "input-sm form-Linea2", @style = "width:100%" })</td>
+                                                            <td class="text-warning"> @Html.TextBoxFor(model => model.DetParenteral.ParElemTrazaVol, new { @class = "input-sm form-Linea2", @style = "width:100%" }) </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Gluc de Calcio</td>
+                                                            <td><span class="line">@Html.TextBoxFor(model => model.DetParenteral.ParGlucCalcioCon, new { @class = "input-sm form-Linea2", @style = "width:70%" })%</span></td>
+                                                            <td>@Html.TextBoxFor(model => model.DetParenteral.ParGlucCalcioAport, new { @class = "input-sm form-Linea2", @style = "width:60%" })mEq</td>
+                                                            <td class="text-warning"> @Html.TextBoxFor(model => model.DetParenteral.PartGlucCalcioVol, new { @class = "input-sm form-Linea2", @style = "width:100%" }) </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Gluc de Calcio</td>
+                                                            <td><span class="line">@Html.TextBoxFor(model => model.DetParenteral.ParGlucCalcioCon, new { @class = "input-sm form-Linea2", @style = "width:70%" })%</span></td>
+                                                            <td>@Html.TextBoxFor(model => model.DetParenteral.ParGlucCalcioAport, new { @class = "input-sm form-Linea2", @style = "width:60%" })mEq</td>
+                                                            <td class="text-warning"> @Html.TextBoxFor(model => model.DetParenteral.PartGlucCalcioVol, new { @class = "input-sm form-Linea2", @style = "width:100%" }) </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>MVI</td>
+                                                            <td>
+                                                                <span class="line">
+                                                                    <label class="margen-radios">@Html.RadioButtonFor(model => model.DetParenteral.ParGlucCalcioCon, "Pediátrico", true) Pediátrico </label>
+                                                                    <label class="margen-radios">@Html.RadioButtonFor(model => model.DetParenteral.ParGlucCalcioCon, "Adulto", false) Adulto</label>
+                                                                </span>
+                                                            </td>
+                                                            <td>@Html.TextBoxFor(model => model.DetParenteral.ParMvcAport, new { @class = "input-sm form-Linea2", @style = "width:100%" })</td>
+                                                            <td class="text-warning"> @Html.TextBoxFor(model => model.DetParenteral.ParMvcVol, new { @class = "input-sm form-Linea2", @style = "width:100%" }) </td>
+                                                        </tr>
+                                                        <tr>
+                                                            <td>Vitamina C</td>
+                                                            <td><span class="line">@Html.TextBoxFor(model => model.DetParenteral.ParVitaminaCCon, new { @class = "input-sm form-Linea2", @style = "width:100%" })</span></td>
+                                                            <td>@Html.TextBoxFor(model => model.DetParenteral.ParVitaminaCAport, new { @class = "input-sm form-Linea2", @style = "width:100%" })</td>
+                                                            <td class="text-navy"> @Html.TextBoxFor(model => model.DetParenteral.PartVitaminaCVol, new { @class = "input-sm form-Linea2", @style = "width:100%" }) </td>
+                                                        </tr>
+
+                                                        <tr>
+                                                            <td>Lípido</td>
+                                                            <td><span class="line">@Html.TextBoxFor(model => model.DetParenteral.ParLipidoCon, new { @class = "input-sm form-Linea2", @style = "width:70%" })%</span></td>
+                                                            <td>@Html.TextBoxFor(model => model.DetParenteral.ParLipidoAport, new { @class = "input-sm form-Linea2", @style = "width:80%" })g</td>
+                                                            <td class="text-warning"> @Html.TextBoxFor(model => model.DetParenteral.PartLipidoVol, new { @class = "input-sm form-Linea2", @style = "width:100%" }) </td>
+                                                        </tr>
+
+                                                    </tbody>
+                                                </table>
+
+
+                                                <div class="form-inline col-md-12">
+                                                    <label class="mr-sm-2">
+                                                        <span class="custom-control-description">Uso:</span>
+                                                    </label>
+                                                    @Html.TextBoxFor(model => model.DetParenteral.ParUso, new { @class = "input-sm form-Linea2", @style = "width:50px;" })
+                                                    <label class="mr-sm-2">
+                                                        <span class="custom-control-description">ml/24h a</span>
+                                                    </label>
+                                                    @Html.TextBoxFor(model => model.DetParenteral.ParUso2, new { @class = "input-sm form-Linea2", @style = "width:50px;" })
+                                                    <label class="mr-sm-2">
+                                                        <span class="custom-control-description">ml/h hora por Bomba de infusión. </span>
+                                                    </label>
+
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-6">
+                                                <div class="animated fadeInDown">
+                                                    <label class="mr-sm-2">VIII. Medidas Generales</label>
+
+                                                    <div class="form-inline col-md-12">
+                                                        <label class="mr-sm-2">
+                                                            @Html.CheckBoxFor(model => model.DetParenteral.ParMedida1)
+                                                            <span class="custom-control-description">1. Cambio de Venoset c/24h.</span>
+                                                        </label>
+                                                    </div>
+
+                                                    <div class="form-inline col-md-12">
+                                                        <label class="mr-sm-2">
+                                                            @Html.CheckBoxFor(model => model.DetParenteral.ParMedida2)
+                                                            <span class="custom-control-description">2. Vigilar la administración de NP.</span>
+                                                        </label>
+                                                    </div>
+
+                                                    <div class="form-inline col-md-12">
+                                                        <label class="mr-sm-2">
+                                                            @Html.CheckBoxFor(model => model.DetParenteral.ParMedida3)
+                                                            <span class="custom-control-description">3. Vigilar diuresis y estado de hidratación.</span>
+                                                        </label>
+                                                    </div>
+
+                                                    <div class="form-inline col-md-12">
+                                                        <label class="mr-sm-2">
+                                                            @Html.CheckBoxFor(model => model.DetParenteral.ParMedida4)
+                                                            <span class="custom-control-description">4. Colocar SoLD-5% si finaliza NP para evitar hipoglicemia.</span>
+                                                        </label>
+                                                    </div>
+
+                                                    <div class="form-inline col-md-12">
+                                                        <label class="mr-sm-2">
+                                                            @Html.CheckBoxFor(model => model.DetParenteral.ParMedida5)
+                                                            <span class="custom-control-description">5. Restar</span>
+                                                        </label>
+                                                        @Html.TextBoxFor(model => model.DetParenteral.ParMedida51, new { @class = "input-sm form-Linea2", @style = "width:50px;" })
+                                                        <label class="mr-sm-2">
+                                                            <span class="custom-control-description">ml desde el requerimiento hídrico diario.</span>
+                                                        </label>
+                                                    </div>
+
+                                                    <div class="form-inline col-md-12">
+                                                        <label class="mr-sm-2">
+                                                            @Html.CheckBoxFor(model => model.DetParenteral.ParMedida7)
+                                                            <span class="custom-control-description">7. Suspender Lípido si presenta plaquetopenia  &lt;50000/mm3.</span>
+                                                        </label>
+                                                    </div>
+                                                    <div class="form-inline col-md-12">
+                                                        <label class="mr-sm-2">
+                                                            @Html.CheckBoxFor(model => model.DetParenteral.ParMedida8)
+                                                            <span class="custom-control-description">8. Avisar eventualidades.</span>
+                                                        </label>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="tab-3" class="tab-pane">
+                                <div class="panel-body">
+                                    <div class="col-xs-12">
+
+                                        <div class="col-md-6 animated fadeInDown">
+
+
+                                            <div class="form-inline col-md-12">
+                                                <label class="mr-sm-2">
+                                                    <span class="custom-control-description">Días de Soporte Nutricional</span>
+                                                </label>
+                                                @Html.TextBoxFor(model => model.DiasSoporteNutricional, new { @class = "input-sm form-control", @style = "width:100%;" })
+                                                @Html.ValidationMessageFor(model => model.DiasSoporteNutricional)
+                                            </div>
+
+
+                                            <div class="form-inline col-md-12">
+                                                <label class="mr-sm-2">
+                                                    <span class="custom-control-description">I. Estado Genera</span>
+                                                </label>
+                                                @Html.TextBoxFor(model => model.EstadoGeneral, new { @class = "input-sm form-control", @style = "width:100%;" })
+                                                @Html.ValidationMessageFor(model => model.EstadoGeneral)
+                                            </div>
+
+                                            <div class="form-inline col-md-12">
+                                                <label class="mr-sm-2">
+                                                    <span class="custom-control-description">II. Neurológico</span>
+                                                </label>
+                                                @Html.TextBoxFor(model => model.Neurologico, new { @class = "input-sm form-control", @style = "width:100%;" })
+                                                @Html.ValidationMessageFor(model => model.Neurologico)
+                                            </div>
+                                            <div class="form-inline col-md-12">
+                                                <label class="mr-sm-2">
+                                                    <span class="custom-control-description">III. Hemodinamia</span>
+                                                </label>
+                                                @Html.TextBoxFor(model => model.Hemodinamia, new { @class = "input-sm form-control", @style = "width:100%;" })
+                                                @Html.ValidationMessageFor(model => model.Hemodinamia)
+                                            </div>
+                                            <div class="form-inline col-md-12">
+                                                <label class="mr-sm-2">
+                                                    <span class="custom-control-description">Vasopresores y Dosis:</span>
+                                                </label>
+                                                @Html.TextBoxFor(model => model.VasoPresoresYDosis, new { @class = "input-sm form-control", @style = "width:100%;" })
+                                                @Html.ValidationMessageFor(model => model.VasoPresoresYDosis)
+                                            </div>
+
+                                            <div class="form-inline col-md-12">
+                                                <label class="mr-sm-2">
+                                                    <span class="custom-control-description">IV. Infeccioso</span>
+                                                </label>
+                                                @Html.TextBoxFor(model => model.Infeccioso, new { @class = "input-sm form-control", @style = "width:100%;" })
+                                                @Html.ValidationMessageFor(model => model.Infeccioso)
+                                            </div>
+
+                                            <div class="form-inline col-md-12">
+                                                <label class="mr-sm-2">
+                                                    <span class="custom-control-description">V. Metabólico</span>
+                                                </label>
+                                                @Html.TextBoxFor(model => model.Metabolico, new { @class = "input-sm form-control", @style = "width:100%;" })
+                                                @Html.ValidationMessageFor(model => model.Metabolico)
+                                            </div>
+
+
+
+
+
+
+                                        </div>
+
+                                        <div class="col-md-6">
+
+
+                                            <div class="animated fadeInDown">
+
+                                                <div class="form-inline col-md-12">
+                                                    <label class="mr-sm-2">
+                                                        <span class="custom-control-description">VI. Respiratorio: Modo VM</span>
+                                                    </label>
+                                                    @Html.TextBoxFor(model => model.Respiratorio, new { @class = "input-sm form-Linea2", @style = "width:100px;" })
+                                                    <label class="mr-sm-2">
+                                                        <span class="custom-control-description">.</span>
+                                                    </label>
+                                                </div>
+
+                                                <div class="form-inline col-md-12">
+                                                    <label class="mr-sm-2">
+                                                        <span class="custom-control-description">VII. Hematológico</span>
+                                                    </label>
+                                                    @Html.TextBoxFor(model => model.Hematologico, new { @class = "input-sm form-control", @style = "width:100%;" })
+                                                    @Html.ValidationMessageFor(model => model.Hematologico)
+                                                </div>
+
+                                                <div class="form-inline col-md-12">
+                                                    <label class="mr-sm-2">
+                                                        <span class="custom-control-description">VIII. Gastroinstestinal</span>
+                                                    </label>
+                                                    @Html.TextBoxFor(model => model.Gastrointestinal, new { @class = "input-sm form-control", @style = "width:100%;" })
+                                                    @Html.ValidationMessageFor(model => model.Gastrointestinal)
+                                                </div>
+
+                                                <div class="form-inline col-md-12">
+                                                    <label class="mr-sm-2">
+                                                        <span class="custom-control-description">IX. Renal: Diuresis</span>
+                                                    </label>
+                                                    @Html.TextBoxFor(model => model.RenalDiuresis, new { @class = "input-sm form-Linea2", @style = "width:50px;" })
+                                                    <label class="mr-sm-2">
+                                                        <span class="custom-control-description">ml/kg/h, Balance Hídrica</span>
+                                                    </label>
+                                                    @Html.TextBoxFor(model => model.BalanceHidrica, new { @class = "input-sm form-Linea2", @style = "width:50px;" })
+                                                    <label class="mr-sm-2">
+                                                        <span class="custom-control-description">.</span>
+                                                    </label>
+                                                </div>
+
+                                                <div class="form-inline col-md-12">
+                                                    <label class="mr-sm-2">
+                                                        <span class="custom-control-description">X. Músculo Esqueletico</span>
+                                                    </label>
+                                                    @Html.TextBoxFor(model => model.MusculoEsqueletico, new { @class = "input-sm form-control", @style = "width:100%;" })
+                                                    @Html.ValidationMessageFor(model => model.MusculoEsqueletico)
+                                                </div>
+
+                                                <div class="form-inline col-md-12">
+                                                    <label class="mr-sm-2">
+                                                        <span class="custom-control-description">XI. % mezcla administrada en las últimas 24 horas:</span>
+                                                    </label>
+                                                    @Html.TextBoxFor(model => model.MezclaUltima24Horas, new { @class = "input-sm form-Linea2", @style = "width:50px;" })
+                                                    <label class="mr-sm-2">
+                                                        <span class="custom-control-description">.</span>
+                                                    </label>
+                                                </div>
+
+                                                <div class="form-inline col-md-12">
+                                                    <label class="mr-sm-2">
+                                                        <span class="custom-control-description">Motivo de no cumplimiento</span>
+                                                    </label>
+                                                    @Html.TextBoxFor(model => model.MotivoNoCumplimiento, new { @class = "input-sm form-control", @style = "width:100%;" })
+                                                    @Html.ValidationMessageFor(model => model.MotivoNoCumplimiento)
+                                                </div>
+
+                                                <div class="form-inline col-md-12">
+                                                    <label class="mr-sm-2">
+                                                        <span class="custom-control-description">Aporte en las próximas 24 horas</span>
+                                                    </label>
+                                                </div>
+
+
+                                                <div class="form-inline col-md-12">
+                                                    <label class="mr-sm-2">
+                                                        @Html.TextBoxFor(model => model.Kcald, new { @class = "input-sm form-Linea2", @style = "width:50px;" })
+                                                        <span class="custom-control-description"> Kcal/d</span>
+                                                    </label>
+                                                    @Html.TextBoxFor(model => model.KcalKg, new { @class = "input-sm form-Linea2", @style = "width:50px;" })
+                                                    <label class="mr-sm-2">
+                                                        <span class="custom-control-description">Kcal/kg/d</span>
+                                                    </label>
+                                                </div>
+
+                                                <div class="form-inline col-md-12">
+                                                    <label class="mr-sm-2">
+                                                        @Html.TextBoxFor(model => model.Protd, new { @class = "input-sm form-Linea2", @style = "width:50px;" })
+                                                        <span class="custom-control-description"> Prot/d</span>
+                                                    </label>
+                                                    @Html.TextBoxFor(model => model.ProtKg, new { @class = "input-sm form-Linea2", @style = "width:50px;" })
+                                                    <label class="mr-sm-2">
+                                                        <span class="custom-control-description">Prot/kg/d</span>
+                                                    </label>
+                                                </div>
+
+
+
+                                            </div>
+                                        </div>
+
+                                    </div>
+                                </div>
+                            </div>
+
+
+                            <div id="tab-4" class="tab-pane">
+                             
+
+
+                                        <form id="my-awesome-dropzone" class="dropzone" action="@Url.Action("FileUploadHandler", "Forms")" method="post" enctype="multipart/form-data">
+                                            <div class="dropzone-previews"></div>
+                                          
+                                        </form>
+
+
+                             
+
+                              
+                                    <div class="row">
+                                        <div class="col-lg-12">
+                                            <div class="ibox float-e-margins">
+                                                
+                                                <div class="ibox-content">
+                                                    <form id="my-awesome-dropzone" class="dropzone" action="@Url.Action("FileUploadHandler", "RegistroNutriciones")" method="post" enctype="multipart/form-data">
+                                                        <div class="dropzone-previews"></div>
+                                                        <button type="submit" class="btn btn-primary pull-right">Cargar archivos</button>
+                                                    </form>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+                            </div>
+                                    </div>
+                                </div>
+
+
+                            </div>
+                        </div>
+        </div>
+    </div>
+}
+
+
+
+
+
+<div class="modal inmodal" id="myModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div id='myModalContent'></div>
+    </div>
+</div>
+
+@section Styles {
+
+@Styles.Render("~/Content/plugins/dropzone/dropZoneStyles")
+    @Styles.Render("~/plugins/jasnyBootstrapStyles")
+    @Styles.Render("~/plugins/dataPickerStyles")
+    @Styles.Render("~/Content/plugins/chosen/chosenStyles")
+    @Styles.Render("~/plugins/datetimepicker")
+
+    <link href="~/Content/plugins/datetime/bootstrap-datetimepicker.min.css" rel="stylesheet" />
+
+
+
+}
+
+@section Scripts {
+
+     @Scripts.Render("~/plugins/dropZone")
+    @Scripts.Render("~/plugins/dataPicker")
+    @Scripts.Render("~/plugins/jasnyBootstrap")
+    @Scripts.Render("~/plugins/chosen")
+    @Scripts.Render("~/plugins/datetimepicker")
+
+
+
+
+
+
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+
+            var path = '@(string.Format("{0}://{1}{2}",
+            Request.Url.Scheme,
+            Request.Url.Host,
+            (Request.Url.IsDefaultPort) ? "" : string.Format(":{0}",
+            Request.Url.Port)))';
+            path = path + "/Content/uploads/";
+
+            Dropzone.options.myAwesomeDropzone = {
+
+                autoProcessQueue: false,
+                clickable: true,
+                parallelUploads: 100,
+                maxFiles: 100,
+                paramName: "files",
+
+
+
+
+                // Dropzone settings
+                init: function () {
+
+
+                    var myDropzone = this;
+
+
+                    this.element.querySelector("button[type=submit]").addEventListener("click", function (e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        myDropzone.processQueue();
+                    });
+
+                    this.on("sendingmultiple", function () {
+                    });
+                    this.on("successmultiple", function (files, response) {
+                    });
+                    this.on("errormultiple", function (files, response) {
+                    });
+
+                    this.on("complete", function(file) {
+                     //   alert("Prueba");
+                    });
+
+                    this.on("removedfile", function(file) {
+
+                        if(file.serverId!=null){
+
+                            var url = '@Url.Action("EliminarArchivo", "RegistroNutriciones")';
+                            $.post(url, { nombre: file.serverId },
+                                 function (data) {
+
+                                     //alert(data.Message); 
+                                 });
+                        }
+                       
+                    });
+
+
+
+                    
+                    this.on("addedfile", function(file) {
+                          
+                             
+                        var image = file.name;
+                        var ext = file.name.split('.').pop();
+                   
+                        if (ext == "pdf") {
+                            image = "iconos/pdf.png";
+                        } else if (ext.indexOf("doc") != -1) {
+                            image = "iconos/doc.png";
+                        } else if (ext.indexOf("xls") != -1) {
+                            image = "iconos/excel.png";
+                        } else if (ext.indexOf("xlsx") != -1) {
+                            image = "iconos/excel.png";
+                        } else if (ext.indexOf("docx") != -1) {
+                            image = "iconos/doc.png";
+                        }
+
+                        this.options.thumbnail.call(this,file,path + image);
+
+                    });
+
+                    this.on("success", function(file, response) {
+                        file.serverId = response.name;
+                        // alert(response.name);
+                        $(".dz-preview:last-child").attr('id', "document-" + file.serverId);
+
+                        file.previewElement.onclick = function () {
+
+                            window.open(path + file.serverId, '_blank');
+
+                        }
+
+                    });
+
+
+
+                    this.options.addRemoveLinks = true;
+                    this.options.dictRemoveFile = "Eliminar";
+
+
+
+
+
+                }
+
+            }
+
+        });
+
+        $('.fechaNac').datetimepicker({
+            language: 'en',
+            format: 'd/mm/yyyy',
+            pickerPosition: "top-right",
+            weekStart: 1,
+            todayBtn: true,
+            autoclose: true,
+            todayHighlight: 1,
+            startView: 2,
+            minView: 2,
+            showMeridian: true,
+            forceParse: 0,
+        });
+
+
+        $("#Paciente_FechaNacimiento").change(function () {
+
+
+            var fecha = $("#Paciente_FechaNacimiento").val();
+
+            var f = toDate(fecha);
+            var edad =  "Edad: " +calcAge(f) + " años";
+
+            $("#edad").text("");
+            $("#edad").text(edad);
+
+        });
+
+        $("#parenteral").hide();
+        $("#TipoNutricionId").change(function () {
+
+
+            var tipo = $("#TipoNutricionId").val();
+            if (tipo == "1") {
+                $("#enteral").hide();
+                $("#parenteral").show();
+            } else {
+                $("#enteral").show();
+                $("#parenteral").hide();
+            }
+
+
+        });
+
+        /*
+        var prestadorId = $("#PrestadorId").val();
+        alert(prestadorId);
+
+        if (prestadorId != "") {
+
+            var url = '@Url.Action("GetSelectedDoctor", "Administracion")';
+            var fill = $("#DoctorId");
+            fill.empty();
+            $.post(url, { id: prestadorId },
+                 function (data) {
+
+                     if (data.success) {
+                         fill.append("<option>------Seleccione una opción------</option>");
+                         $.each(data.rows, function (index, item) {
+                             fill.append($('<option/>', {
+                                 value: item, text: item.Text
+                             }))
+                         })
+
+                     }
+                     else {
+                         alert('invalid ID' + data.success);
+                     }
+
+                     // $("#loading").hide();
+                 });
+        }*/
+
+        function calcAge(dateString) {
+            var birthday = +new Date(dateString);
+            return ~~((Date.now() - birthday) / (31557600000));
+        }
+
+
+        function toDate(dateStr) {
+            var parts = dateStr.split("/");
+            return new Date(parts[2], parts[1] - 1, parts[0]);
+        }
+
+
+        $("#Paciente_CedulaPasaporte").change(function () {
+
+            //Update the item to delete id so our model knows which one to delete
+
+            var id = $("#Paciente_CedulaPasaporte").val();
+            if (id == "") {
+                $("#Paciente_CedulaPasaporte").val("");
+                $("#Paciente_Nombres").val("");
+                $("#Paciente_Apellidos").val("");
+                $("#Paciente_FechaNacimiento").val("");
+                $("#Paciente_HistoriaClinica").val("");
+                $("#Paciente_Peso").val("");
+                $("#Paciente_Servicio").val("");
+                $("#Paciente_Sexo").val("");
+                $("#Paciente_DoctorId").val("");
+                $("#Paciente_PacienteId").val("");
+
+
+
+            }
+
+            if (id.length >= "8") {
+
+                //  $("#loading").show();
+                var url = '@Url.Action("ConsultarPaciente", "Administracion")';
+                $.post(url, { id: id },
+                     function (result) {
+
+                         if (result.success) {
+
+                             $("#Paciente_PacienteId").val(result.PacienteId);
+                             $("#Paciente_Nombres").val(result.Nombres);
+                             $("#Paciente_Apellidos").val(result.Apellidos);
+                             $("#Paciente_FechaNacimiento").val(result.FechaNacimiento);
+                             $("#Paciente_HistoriaClinica").val(result.HistoriaClinica);
+                             $("#Paciente_Peso").val(result.Peso);
+                             $("#Paciente_Servicio").val(result.Servicio);
+                             $("#Paciente_Sexo").val(result.Sexo);
+                             $("#Paciente_DoctorId").val(result.DoctorId);
+                             $("#Hab").val(result.Hab);
+                             $("#Cama").val(result.Cama);
+                             $("#DiagActualizado").val(result.DiagActualizado);
+
+
+                             var fecha = $("#Paciente_FechaNacimiento").val();
+
+                             var f = toDate(fecha);
+                             var edad = "Edad: " + calcAge(f) + " años";
+
+                             $("#edad").text("");
+                             $("#edad").text(edad);
+
+                         } else {
+
+                             //alert("Sin resultados...");
+                         }
+                         //  $("#loading").hide();
+                     });
+            }
+
+        });
+
+
+    </script>
+    }
+
+
+

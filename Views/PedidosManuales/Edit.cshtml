@@ -1,0 +1,453 @@
+﻿@model  Nutriciones.Web.ViewModels.NutricionesPedidoViewModel
+
+@{
+
+}
+
+
+
+@using (Html.BeginForm("Edit", "PedidosManuales", new { }, FormMethod.Post, htmlAttributes: new { id = "editarPedido" }))
+{
+
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.Fecha)
+    @Html.HiddenFor(model => model.NutricionPedidoId)
+    @Html.HiddenFor(model => model.EstadoNutricionId)
+    @Html.HiddenFor(model => model.RowVersion)
+    <div class="row wrapper border-bottom white-bg page-heading no-print">
+        <div class="col-lg-5">
+            <h2>Pedidos de Nutrición</h2>
+            <ol class="breadcrumb">
+                <li>
+                    <a href="@Url.Action("Index", "Home")">Home</a>
+
+                </li>
+                <li>
+                    <a href="@Url.Action("Index", "NutricionesPedidos")">Lista</a>
+                </li>
+                <li class="active">
+                    <strong>Edición Pedidos de Nutrición</strong>
+                </li>
+
+            </ol>
+        </div>
+        <div class="col-lg-7 input-group">
+
+            <div class="title-action input-group">
+
+
+                <span class="input-group-btn">
+                    <a class="btn btn-default" href="@Url.Action("Index", "NutricionesPedidos")">Cancelar</a>
+                    <button id="seleccionar" class="btn btn-primary">Seleccionar</button>
+                    <button id="crearPedidos" class="btn btn-danger">Guardar Pedido</button>
+                </span>
+
+            </div>
+        </div>
+        <div class="ibox-content m-b-sm border-bottom" id="filtros">
+            <div class="row">
+                <div class="col-md-12">
+
+                    <div class="col-md-3 padding-0">
+                        <div class="input-group date fecha">
+                            <span class="input-group-addon"><i class="fa fa-calendar"></i></span>@Html.EditorFor(model => model.Desde, new { htmlAttributes = new { @class = "input-sm form-control", placeholder = "Fecha/Hora" } })
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 padding-0">
+                        <div class="input-group">
+                            <span class="input-group-addon"><i class="fa fa-sun-o"></i></span>@Html.DropDownList("PrestadorId", null, new { @class = "form-control chosen-select" })
+                        </div>
+                    </div>
+
+                    <div class="col-md-3 padding-0">
+                        <div class="input-group">
+                            <span class="input-group-addon"><i class="fa fa-sun-o"></i></span>@Html.DropDownList("TipoNutricionId", null, new { @class = "form-control chosen-select" })
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 padding-0">
+                        <div class="input-group">
+                            <span class="input-group-addon"><i class="fa fa-info"></i></span>@Html.EditorFor(model => model.TotalNutriciones, new { htmlAttributes = new { @class = "input-sm form-control", placeholder = "Total Nutriciones" } })
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 padding-0">
+                        <div class="input-group">
+                            <span class="input-group-addon"><i class="fa fa-info"></i></span><input type="text" placeholder="Comentarios" class="input-sm form-control" id="txtComentarios">
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+
+
+    <div class="row">
+
+
+        <div class="form-group" style="display:none">
+            @Html.LabelFor(model => model.Nutriciones, new { @class = "control-label col-md-4" })
+            <div class="col-md-8">
+                @Html.EditorFor(model => model.Nutriciones)
+                @Html.ValidationMessageFor(model => model.Nutriciones)
+            </div>
+        </div>
+        <div class="col-lg-12">
+            <div class="wrapper wrapper-content animated fadeInRight">
+                <div class="ibox-content p-xl">
+                    @Html.ValidationSummary(true)
+
+                    <div class="table-responsive m-t">
+                        <table class="table cita-table">
+                            <thead>
+                                <tr>
+                                    <th style="text-align:left; width:5%">No.</th>
+                                    <th style="text-align:left; width:8%">Fecha</th>
+                                    <th style="text-align:left; width:40%">Nombre</th>
+                                    <th style="text-align:left">Edad</th>
+                                    <th style="text-align:left; width:8%">Peso(Kg)</th>
+                                    <th style="text-align:left; width:8%">Detalle</th>
+                                    <th style="text-align:left; width:5%">Selección</th>
+
+                                </tr>
+                            </thead>
+                            <tbody id="indicadores"></tbody>
+                        </table>
+                    </div>
+
+                    <table class="table invoice-total">
+                        <tbody>
+                            <tr>
+                                <td><strong>Total Nutriciones :</strong></td>
+                                <td></td>
+                                <td></td>
+                                <td id="total">0</td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+
+@section Styles {
+
+    @Styles.Render("~/plugins/jasnyBootstrapStyles")
+    @Styles.Render("~/Content/plugins/chosen/chosenStyles")
+    @Styles.Render("~/Content/plugins/dataTables/dataTablesStyles")
+    @Styles.Render("~/plugins/datetimepicker")
+    <link href="~/Content/style.css" rel="stylesheet" />
+    <link href="~/Content/plugins/datetime/bootstrap-datetimepicker.min.css" rel="stylesheet" />
+     @Styles.Render("~/Content/plugins/sweetalert/sweetalertStyles")
+}
+
+@section Scripts {
+
+    @Scripts.Render("~/plugins/jasnyBootstrap")
+    @Scripts.Render("~/plugins/chosen")
+    @Scripts.Render("~/plugins/dataTables")
+    @Scripts.Render("~/plugins/datetimepicker")
+@Scripts.Render("~/plugins/sweetalert")
+
+
+    <script type="text/javascript">
+
+
+        $('.fecha').datetimepicker({
+            language: 'en',
+            format: 'd/mm/yyyy HH:ii p',
+            pickerPosition: "button-right",
+            weekStart: 1,
+            todayBtn: true,
+            autoclose: true,
+            todayHighlight: 1,
+            startView: 2,
+            minView: 0,
+            showMeridian: true,
+            forceParse: 0,
+        });
+
+
+        $(document).ready(function () {
+
+            var selec = "false";
+
+            var config = {
+                '.chosen-select': { width: "100%" },
+                '.chosen-select-deselect': { allow_single_deselect: true },
+                '.chosen-select-no-single': { disable_search_threshold: 10 },
+                '.chosen-select-no-results': { no_results_text: 'Oops, nothing found!' },
+                '.chosen-select-width': { width: "95%" }
+            }
+
+            for (var selector in config) {
+                $(selector).chosen(config[selector]);
+            }
+
+
+            if ('@ViewBag.creada') {
+
+
+                swal({
+                    title: "Pedido Actualizado!",
+                    text: " ",
+                    type: "success",
+                    timer: 3000
+                }, function () {
+                    var url = '@Url.Action("Index", "PedidosManuales")';
+                    window.location.href = url;
+                }
+                );
+
+            }
+
+            @*if ('@ViewBag.fecha' != "") {
+
+               // alert('Entro');
+                $('#Desde').val('@ViewBag.fecha');
+                $('#Hasta').val('@ViewBag.fecha');
+            }*@
+
+           GetNutriciones();
+
+            function GetNutriciones() {
+
+                $("#myloading").show();
+
+                var desde = $("#Desde").val();
+                var hasta = $("#Hasta").val();
+                var prestadorId = $("#PrestadorId").val();
+                var tipoNutricionId = $("#TipoNutricionId").val();
+                var nutricionPedidoId = '@Model.NutricionPedidoId';
+
+
+
+                var url = '@Url.Action("GetNutriciones", "NutricionesPedidos")';
+
+                $.post(url, { tipoNutricionId: tipoNutricionId, desde: desde, hasta: hasta, prestadorId: prestadorId, nutricionPedidoId: nutricionPedidoId },
+                     function (data) {
+
+                         if (data.success) {
+                             var row = "";
+                      //       var count = 0;
+
+                             $.each(data.rows, function (index, item) {
+                                 //       alert(item.Seleccionada);
+                                 if (item.Seleccionada == true) {
+
+                                     row += '<tr><td style="text-align:left">' + item.NutricionId + "</td><td>" + calFecha(item.Fecha) + '</td><td style="text-align:left">' + item.Nombre + '</td><td style="text-align:left">' + item.Edad +
+                                    '</td><td style="text-align:left">' + item.PesoKg + '</td><td style="text-align:center"><a href="/RegistroNutriciones/Duplicar?NutricionId=' + item.NutricionId +
+                                    '" target="_blank" " class="btn-primary btn btn-xs">Detalle</a> <td style="text-align:center"><label> <input type="checkbox" class="i-checks"  checked> </label>' +
+                                     "</td></tr>";
+
+                                 } else {
+                                     row += '<tr><td style="text-align:left">' + item.NutricionId + "</td><td>" + calFecha(item.Fecha) + '</td><td style="text-align:left">' + item.Nombre + '</td><td style="text-align:left">' + item.Edad +
+                                         '</td><td style="text-align:left">' + item.PesoKg + '</td><td style="text-align:center"><a href="/RegistroNutriciones/Duplicar?NutricionId=' + item.NutricionId +
+                                         '" target="_blank" " class="btn-primary btn btn-xs">Detalle</a> <td style="text-align:center"><label> <input type="checkbox" class="i-checks"> </label>' +
+                                          "</td></tr>";
+                                 }
+
+
+                             });
+
+                             $("#indicadores").html(row);
+
+                             $("#total").text(data.rows.length);
+                             $("#myloading").hide();
+
+
+                         }
+                         else {
+                             $("#myloading").hide();
+                              alert("Error");
+                         }
+
+
+                     });
+
+            }
+
+
+            $("#seleccionar").on("click", function (event) {
+                event.preventDefault();
+
+                $("#myloading").show();
+
+                $('#indicadores tr').each(function () {
+
+                    if (selec == "false") {
+
+                        var row = $(this);
+                        var ck = row.find('input[type="checkbox"]');
+                        ck.prop('checked', true);
+
+                    } else {
+
+                        var row = $(this);
+                        var ck = row.find('input[type="checkbox"]');
+                        ck.prop('checked', false);
+                    }
+                });
+
+                if (selec == "false")
+                    selec = "true";
+                else
+                    selec = "false";
+                $("#myloading").hide();
+            });
+
+
+            $("#Desde,#Hasta, #TipoNutricionId, #PrestadorId").change(function () {
+                var desde = $("#Desde").val();
+                var hasta = $("#Hasta").val();
+
+                if(desde!="" && hasta!="")
+                   GetNutriciones();
+            });
+
+
+            GetNutriciones();
+
+
+            @*$("#btnExcel").on("click", function (event) {
+                event.preventDefault();
+
+                var pd = $("#Ruta").val();
+                var pdDespcrion = $("#Ruta option:selected").text();
+
+                var desde = $("#Desde").val();
+                var hasta = $("#Hasta").val();
+                var empresaId = $("#Empresa").val();
+
+
+
+                var url = '@Url.Action("RutasEntregasToExcel", "Reportes")?desde=' + desde + '&hasta=' + hasta + '&rutaId=' + pd + '&empresaId=' + empresaId;
+                window.open(url, '_blank');
+
+
+            });
+
+            $("#btnPrint").on("click", function (event) {
+                event.preventDefault();
+                window.print();
+            });*@
+
+
+
+            $("#crearPedidos").on("click", function (event) {
+                event.preventDefault();
+
+                //     $("#myloading").show();
+
+                var allNutricion = "";
+
+                var index = 0;
+                $('#indicadores tr').each(function () {
+
+                    var result = "";
+                    var row = $(this);
+                    var nutricionId = document.getElementById("indicadores").rows[index].cells.item(0).innerHTML;
+
+
+                        if (row.find('input[type="checkbox"]').is(':checked')) {
+                            allNutricion += nutricionId + ',';
+                          //  result=  addPedido(exp, pres);
+                        }
+                        else { }
+
+
+                    index++;
+
+                });
+
+              //  allNutricion;
+                $("#Nutriciones").val(allNutricion);
+
+                $("#editarPedido").submit();
+
+            });
+
+            @*function actualizar(empId, citaId, rutaPeriodoId, tipo) {
+
+
+                var url = '@Url.Action("PostParaRuta", "Reportes")';
+
+                $.post(url, { citaId: citaId, pacienteId: empId, rutaPerioId:rutaPeriodoId, tipo:tipo },
+                     function (data) {
+
+                         if (data.success) {
+
+                         }
+                         else {
+
+                             $("#myloading").hide();
+                             alert(data.error);
+                         }
+
+
+                     });
+
+            }*@
+
+            @*function addPedido(empId, pres) {
+
+
+                var url = '@Url.Action("crearPedido", "Reportes")';
+                var resultado = "";
+                $.post(url, { pacienteId: empId, terapiaDpcaId: pres },
+                     function (data) {
+
+                         if (data.success) {
+                             resultado =data.success;
+                         }
+                         else {
+
+                             $("#myloading").hide();
+                             resultado = data.error;
+                             alert(data.error);
+                         }
+
+
+                     });
+
+            }*@
+
+            function calFecha(value) {
+                if (value === null) return "";
+
+                var pattern = /Date\(([^)]+)\)/;
+                var results = pattern.exec(value);
+                var dt = new Date(parseFloat(results[1]));
+
+                return dt.getDate() + "/" + (dt.getMonth() + 1) + "/" + dt.getFullYear();
+            }
+
+
+            //$('.i-checks').iCheck({
+            //    checkboxClass: 'icheckbox_square-green',
+            //    radioClass: 'iradio_square-green',
+            //});
+        });
+
+    </script>
+}
+
+
+
+
+
+
+
+
+
+

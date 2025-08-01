@@ -1,0 +1,218 @@
+﻿
+@using Nutriciones.Web.Helpers
+@using Nutriciones.Modelo
+
+@model Nutriciones.Web.ViewModels.RegisterViewModel
+
+
+
+
+<div class="animated fadeInDown">
+    <div class="form-horizontal">
+        @Html.ValidationSummary(true)
+
+
+        @Html.HiddenFor(model => model.Doctor.DoctorId)
+
+        <div class="ibox">
+            <div class="ibox-title">
+                <h5>Datos Doctor(a) o Residente</h5>
+                <div class="ibox-tools">
+                    <a class="collapse-link">
+                        <i class="fa fa-chevron-up"></i>
+                    </a>
+                    <a class="fullscreen-link">
+                        <i class="fa fa-expand"></i>
+                    </a>
+                  
+                </div>
+            </div>
+            <div class="ibox-content">
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Doctor.Cedula, new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.Doctor.Cedula, new { htmlAttributes = new { data_mask = "999-9999999-9" }, })
+                        @Html.ValidationMessageFor(model => model.Doctor.Cedula)
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Doctor.Nombres, new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.Doctor.Nombres)
+                        @Html.ValidationMessageFor(model => model.Doctor.Nombres)
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Doctor.Apellidos, new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.Doctor.Apellidos)
+                        @Html.ValidationMessageFor(model => model.Doctor.Apellidos)
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Doctor.Correo, new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.Doctor.Correo)
+                        @Html.ValidationMessageFor(model => model.Doctor.Correo)
+                    </div>
+                </div>
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Doctor.Celular, new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.Doctor.Celular)
+                        @Html.ValidationMessageFor(model => model.Doctor.Celular)
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Doctor.Telefono, new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.Doctor.Telefono)
+                        @Html.ValidationMessageFor(model => model.Doctor.Telefono)
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.Doctor.Direccion, new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.Doctor.Direccion)
+                        @Html.ValidationMessageFor(model => model.Doctor.Direccion)
+                    </div>
+                </div>
+
+               
+            </div>
+        </div>
+
+        <div class="ibox collapsed">
+            <div class="ibox-title">
+                <h5>Especialidades</h5>
+                <div class="ibox-tools">
+                    <a class="collapse-link">
+                        <i class="fa fa-chevron-up"></i>
+                    </a>
+                    <a class="fullscreen-link">
+                        <i class="fa fa-expand"></i>
+                    </a>
+                  
+                </div>
+            </div>
+
+            <div class="ibox-content">
+                <div class="form-group">
+                    <div class="col-md-12" id="replaceEspecialidades">
+                        @{ Html.RenderAction("_PartialEspecialidades", "Administracion", new { }); }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="ibox collapsed">
+            <div class="ibox-title">
+                <h5>Centros</h5>
+                <div class="ibox-tools">
+                    <a class="collapse-link">
+                        <i class="fa fa-chevron-up"></i>
+                    </a>
+                    <a class="fullscreen-link">
+                        <i class="fa fa-expand"></i>
+                    </a>
+
+                </div>
+            </div>
+
+            <div class="ibox-content">
+                <div class="form-group">
+                    <div class="col-md-12" id="replacePrestadores">
+                        @{ Html.RenderAction("_PartialPrestadores", "Administracion", new { }); }
+                    </div>
+                </div>
+            </div>
+        </div>
+
+            </div>
+
+</div>
+
+
+@Scripts.Render("~/bundles/jquery")
+
+
+
+<script type="text/javascript">
+
+
+    $("#Doctor_Cedula").keyup(function () {
+        //Update the item to delete id so our model knows which one to delete
+       
+        var id = $("#Doctor_Cedula").val();
+        if (id == "___-_______-_") {
+            $("#Doctor_Cedula").val("");
+            $("#Doctor_Nombres").val("");
+            $("#Doctor_Apellidos").val("");
+            $("#Doctor_Correo").val("");
+            $("#Doctor_Celular").val("");
+            $("#Doctor_Telefono").val("");
+            $("#Doctor_Direccion").val("");
+        }
+
+        if (id.indexOf("_") < 0 && id.length == "13") {
+ 
+            //  $("#loading").show();
+            var url = '@Url.Action("ConsultarDoctor", "Administracion")';
+            $.post(url, { id: id },
+                 function (result) {
+                     if (result.success) {
+                         $("#Doctor_DoctorId").val(result.DoctorId);
+                         $("#Doctor_Nombres").val(result.Nombres);
+                         $("#Doctor_Apellidos").val(result.Apellidos);
+                         $("#Doctor_Correo").val(result.Correo);
+                         $("#Doctor_Celular").val(result.Celular);
+                         $("#Doctor_Telefono").val(result.Telefono);
+                         $("#Doctor_Direccion").val(result.Direccion);
+
+                         $.ajax({
+                             url: "/Administracion/_PartialPrestadores",
+                             type: "get",
+                             data: {},
+                             success: function (result) {
+
+                                 $('#replacePrestadores').html(result);
+                             }
+                         });
+
+                         $.ajax({
+                             url: "/Administracion/_PartialEspecialidades",
+                             type: "get",
+                             data: {},
+                             success: function (result) {
+                                 $('#replaceEspecialidades').html(result);
+                             }
+                         });
+
+                     } else {
+                         /*
+                         $("#Doctor_Nombres").val("");
+                         $("#Doctor_Apellidos").val("");
+                         $("#Doctor_Correo").val("");
+                         $("#Doctor_Celular").val("");
+                         $("#Doctor_Telefono").val("");
+                         $("#Doctor_Direccion").val("");
+                         alert("Sin resultados...");*/
+                     }
+                     //  $("#loading").hide();
+                 });
+
+
+         
+
+        }
+
+    });
+
+
+</script>

@@ -1,0 +1,204 @@
+﻿@model Nutriciones.Web.ViewModels.ArsViewModel
+
+@{
+    ViewBag.Title = "Crear usuario";
+}
+
+@Scripts.Render("~/bundles/jquery")
+
+
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-8">
+        <h2>Administradoras de Riesgos de Salud</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">Inicio</a>
+            </li>
+            <li>
+                <a>ARS</a>
+            </li>
+            <li class="active">
+                <strong>Detalle</strong>
+            </li>
+
+        </ol>
+
+    </div>
+    <div class="col-sm-4">
+        <div class="title-action">
+            @Html.ActionLink("Volver a la Lista", "Index","Prestadores",null, new { @class = "btn btn-primary" })
+          
+        </div>
+    </div>
+</div>
+
+
+
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+            
+
+
+                <div class="form-horizontal">
+
+                    @using (Html.BeginForm())
+                    {
+
+
+                        <div class="ibox">
+                            <div class="ibox-title">
+                                <h5>Datos Personales</h5>
+                                <div class="ibox-tools">
+                                    <a class="collapse-link">
+                                        <i class="fa fa-chevron-up"></i>
+                                    </a>
+                                    <a class="fullscreen-link">
+                                        <i class="fa fa-expand"></i>
+                                    </a>
+
+                                </div>
+                            </div>
+                            <div class="ibox-content">
+
+                                @Html.AntiForgeryToken()
+                                @Html.ValidationSummary(true)
+                                @Html.HiddenFor(model => model.ArsId)
+
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Nombre, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.Nombre)
+                                        @Html.ValidationMessageFor(model => model.Nombre)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Rnc, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.Rnc)
+                                        @Html.ValidationMessageFor(model => model.Rnc)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Telefono, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.Telefono, new { htmlAttributes = new { data_mask = "(999)-999-9999" }, })
+                                        @Html.ValidationMessageFor(model => model.Telefono)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.PaisId, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.DropDownListFor(model => model.PaisId, (IEnumerable<SelectListItem>)ViewBag.paises, "Seleccione una opción", new { @class = "form-control chosen-select" })
+                                        @Html.ValidationMessageFor(model => model.PaisId)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Direccion, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.Direccion)
+                                        @Html.ValidationMessageFor(model => model.Direccion)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.ListaPrecioId, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.DropDownListFor(model => model.ListaPrecioId, (IEnumerable<SelectListItem>)ViewBag.listaPrecios, "Seleccione una opción", new { @class = "form-control chosen-select" })
+                                        @Html.ValidationMessageFor(model => model.ListaPrecioId)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.CondicionPagoId, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.DropDownListFor(model => model.CondicionPagoId, (IEnumerable<SelectListItem>)ViewBag.condicionesPagos, "Seleccione una opción", new { @class = "form-control chosen-select" })
+                                        @Html.ValidationMessageFor(model => model.CondicionPagoId)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.TipoNifId, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.DropDownListFor(model => model.TipoNifId, (IEnumerable<SelectListItem>)ViewBag.tiposNif, "Seleccione una opción", new { @class = "form-control chosen-select" })
+                                        @Html.ValidationMessageFor(model => model.TipoNifId)
+                                    </div>
+                                </div>
+
+
+
+                                <div class="form-group ">
+                                    <div class="col-md-12">
+                                        <div class="pull-right">
+                                            @Html.ActionLink("Volver a la lista", "Index", null, new { @class = "btn btn-white" })
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+
+
+
+
+                    }
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+<div class="modal inmodal" id="myModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div id='myModalContent'></div>
+    </div>
+</div>
+
+@section Styles {
+
+    @Styles.Render("~/plugins/jasnyBootstrapStyles")
+    @Styles.Render("~/plugins/dataPickerStyles")
+    @Styles.Render("~/Content/plugins/chosen/chosenStyles")
+
+}
+
+@section Scripts {
+    @Scripts.Render("~/plugins/dataPicker")
+    @Scripts.Render("~/plugins/jasnyBootstrap")
+    @Scripts.Render("~/plugins/chosen")
+
+    <script type="text/javascript">
+
+    $(document).ready(function () {
+
+
+    var config = {
+    '.chosen-select': {},
+    '.chosen-select-deselect': { allow_single_deselect: true },
+    '.chosen-select-no-single': { disable_search_threshold: 10 },
+    '.chosen-select-no-results': { no_results_text: 'Oops, nothing found!' },
+    '.chosen-select-width': { width: "95%" }
+    }
+
+    for (var selector in config) {
+    $(selector).chosen(config[selector]);
+    }
+
+    });
+    </script>
+}
+
+

@@ -1,0 +1,45 @@
+﻿
+
+@using Nutriciones.Web.Helpers
+@model Nutriciones.Web.ViewModels.NutricionDetalleViewModel
+
+
+
+<tr id='grupo4_@Model.Id'>
+
+    <td>
+
+        @Html.Hidden("MedicamentosGrupo4.index", Model.Id)
+        @Html.Hidden("MedicamentosGrupo4[" + @Model.Id + "].NutricionDetalleId")
+        @Html.Hidden("MedicamentosGrupo4[" + @Model.Id + "].TipoMedicamentoId",Model.TipoMedicamentoId)
+        @Html.Hidden("MedicamentosGrupo4[" + @Model.Id + "].Equivalente", Model.Equivalente)
+        @Html.Hidden("MedicamentosGrupo4[" + @Model.Id + "].UnidadId2", Model.UnidadId2)
+        @Html.Hidden("MedicamentosGrupo4[" + @Model.Id + "].MedicamentoGrupoId", Model.MedicamentoGrupoId)
+        @Html.Hidden("MedicamentosGrupo4[" + @Model.Id + "].ValorBase")
+        @Html.Hidden("MedicamentosGrupo4[" + @Model.Id + "].Id")
+
+
+
+        @Html.DropDownList("MedicamentosGrupo4[" + @Model.Id + "].MedicamentoId", new SelectList(ViewBag.medicamentos, "Value", "Text", Model.MedicamentoId), "Seleccione " + Model.TipoMedicamentoDes, new { @class = "form-control chosen-select" })
+        @Html.ValidationMessageFor(model => model.MedicamentoId)
+
+
+    </td>
+    <td>
+        @Html.TextBox("MedicamentosGrupo4[" + @Model.Id + "].Valor", Model.Valor, new { @class = "form-control", @style = "width:100%;" })
+        @Html.ValidationMessageFor(model => model.Valor)
+    </td>
+    <td>
+        @Html.DropDownList("MedicamentosGrupo4[" + @Model.Id + "].UnidadId", new SelectList(ViewBag.unidades, "Value", "Text", Model.UnidadId), new { @class = "form-control chosen-select" })
+        @Html.ValidationMessageFor(model => model.UnidadId)
+    </td>
+    <td>
+        <div class="pull-right">
+            <a class="btn-bitbucket pull-right fa fa-trash EliminarGrupo4" title="Eliminar" data-original-title="Default tooltip" data-toggle="tooltip" data-id='grupo4_@Model.Id'></a>
+        </div>
+
+    </td>
+</tr>
+
+
+

@@ -1,0 +1,48 @@
+﻿@using Comunicaciones.Helpers
+@model Comunicaciones.Departamentos_Comunicacion
+
+
+<div class="modal-header">
+    <button type="button" class="close" data-dismiss="modal" aria-hidden="true">&times;</button>
+    <h4 class="modal-title" id="myModalLabel">Seguro que desea quitar el siguente departamento?</h4>
+</div>
+@using (Html.BeginForm("_Delete", "Comunicacion", FormMethod.Post))
+{
+
+<div class="modal-body">
+
+ @Html.HiddenFor(n => n.IdDepartamento)
+@Html.HiddenFor(n => n.IdComunicacion)
+@Html.HiddenFor(n => n.Id)
+
+
+    <div id="per">
+        <dl class="dl-horizontal">
+
+
+            <dt>
+                @Html.DisplayName("Departamento")
+            </dt>
+
+            <dd>
+                @Html.DisplayFor(model => model.Departamento)
+            </dd>
+        </dl>
+    </div>
+
+</div>
+
+
+   <div class="modal-footer">
+        <button class="btn" type="button" data-dismiss="modal">No</button>
+        <input class="btn btn-danger" type="submit" value="Si" />
+    </div>
+}
+
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+
+}
+

@@ -1,0 +1,607 @@
+﻿@model Nutriciones.Web.ViewModels.CitasViewModel
+
+@{
+    ViewBag.Title = "Crear Cita";
+}
+
+@Scripts.Render("~/bundles/jquery")
+
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-8">
+        <h2>Nueva cita</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">Inicio</a>
+            </li>
+            <li>
+                <a>Citas</a>
+            </li>
+            <li class="active">
+                <strong>Crear</strong>
+            </li>
+
+        </ol>
+
+    </div>
+    <div class="col-sm-4">
+        <div class="title-action">
+            @Html.ActionLink("Volver a la Lista", "Index","Citas",null, new { @class = "btn btn-primary" })
+          
+        </div>
+    </div>
+</div>
+
+
+
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+            
+
+                <div class="ibox-content">
+                    <ul class="nav nav-tabs">
+
+                        <li  id="tab1" class="active"><a data-toggle="tab" href="#tab-1"><i class="fa fa-user"></i>Datos Cita</a></li>
+                        <li  id="tab2"><a  data-toggle="tab" href="#tab-2"><i class="fa fa-briefcase"></i> <span id="datos"> Paciente</span></a></li>
+
+                    </ul>
+                    <br />
+                    
+    @using (Html.BeginForm())
+    {
+        
+        <div class="tab-content">
+
+            
+
+            <div id="tab-1" class="tab-pane active">
+ 
+                <div class="form-horizontal">
+ 
+                    <div class="form-group" >
+                        @Html.LabelFor(model => model.FechaPropuesta, new { @class = "control-label col-md-2" })
+                        <div class="input-group date estimada col-md-10">
+                            <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                            @Html.EditorFor(model => model.FechaPropuesta)
+                            @Html.ValidationMessageFor(model => model.FechaPropuesta)
+                        </div>
+                    </div>
+
+
+
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.DescripcionEvento, new { @class = "control-label col-md-2" })
+                        <div class="col-md-10">
+                            @Html.EditorFor(model => model.DescripcionEvento)
+                            @Html.ValidationMessageFor(model => model.DescripcionEvento)
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.NoReferencia, new { @class = "control-label col-md-2" })
+                        <div class="col-md-10">
+                            @Html.EditorFor(model => model.NoReferencia)
+                            @Html.ValidationMessageFor(model => model.NoReferencia)
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.NoAprobacion, new { @class = "control-label col-md-2" })
+                        <div class="col-md-10">
+                            @Html.EditorFor(model => model.NoAprobacion)
+                            @Html.ValidationMessageFor(model => model.NoAprobacion)
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.PrestadorId, new { @class = "control-label col-md-2" })
+                        <div class="col-md-10">
+                            @Html.DropDownListFor(model => model.PrestadorId, (IEnumerable<SelectListItem>)ViewBag.prestadores, "Seleccione una opción", new { @class = "form-control chosen-select" })
+                            @Html.ValidationMessageFor(model => model.PrestadorId)
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        @Html.LabelFor(model => model.DoctorId, new { @class = "control-label col-md-2" })
+                        <div class="col-md-10">
+                            @Html.DropDownListFor(model => model.DoctorId, (IEnumerable<SelectListItem>)ViewBag.doctores, "Seleccione una opción", new { @class = "form-control chosen-select" })
+                            @Html.ValidationMessageFor(model => model.DoctorId)
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+            <div id="tab-2" class="tab-pane">
+
+                <div class="form-horizontal">
+                    @Html.AntiForgeryToken()
+                    @Html.ValidationSummary(true)
+
+                    <div class="animated fadeInDown">
+
+                        @Html.HiddenFor(model => model.Paciente.PacienteId)
+
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Paciente.CedulaPasaporte, new { @class = "control-label col-md-2" })
+                            <div class="col-md-10">
+                                @Html.EditorFor(model => model.Paciente.CedulaPasaporte)
+                                @Html.ValidationMessageFor(model => model.Paciente.CedulaPasaporte)
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Paciente.Nombres, new { @class = "control-label col-md-2" })
+                            <div class="col-md-10">
+                                @Html.EditorFor(model => model.Paciente.Nombres)
+                                @Html.ValidationMessageFor(model => model.Paciente.Nombres)
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Paciente.Apellidos, new { @class = "control-label col-md-2" })
+                            <div class="col-md-10">
+                                @Html.EditorFor(model => model.Paciente.Apellidos)
+                                @Html.ValidationMessageFor(model => model.Paciente.Apellidos)
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Paciente.Correo, new { @class = "control-label col-md-2" })
+                            <div class="col-md-10">
+                                @Html.EditorFor(model => model.Paciente.Correo)
+                                @Html.ValidationMessageFor(model => model.Paciente.Correo)
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Paciente.Celular, new { @class = "control-label col-md-2" })
+                            <div class="col-md-10">
+                                @Html.EditorFor(model => model.Paciente.Celular)
+                                @Html.ValidationMessageFor(model => model.Paciente.Celular)
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Paciente.Telefono, new { @class = "control-label col-md-2" })
+                            <div class="col-md-10">
+                                @Html.EditorFor(model => model.Paciente.Telefono)
+                                @Html.ValidationMessageFor(model => model.Paciente.Telefono)
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Paciente.FechaNacimiento, new { @class = "control-label col-md-2" })
+                            <div class="col-md-10">
+                                @Html.EditorFor(model => model.Paciente.FechaNacimiento, new { htmlAttributes = new { data_mask = "99/99/9999" }, })
+                                <span class="help-block">dd/mm/yyyy</span>
+                                @Html.ValidationMessageFor(model => model.Paciente.FechaNacimiento)
+                            </div>
+                        </div>
+
+
+
+
+
+
+                        <div class="form-group">
+                            @Html.LabelFor(model => model.Paciente.Direccion, new { @class = "control-label col-md-2" })
+                            <div class="col-md-10">
+                                @Html.EditorFor(model => model.Paciente.Direccion)
+                                @Html.ValidationMessageFor(model => model.Paciente.Direccion)
+                            </div>
+                        </div>
+
+                        <div class="ibox collapsed">
+                            <div class="ibox-title">
+                                <h5>Responsable (si es menor)</h5>
+                                <div class="ibox-tools">
+                                    <a class="collapse-link">
+                                        <i class="fa fa-chevron-up"></i>
+                                    </a>
+                                    <a class="fullscreen-link">
+                                        <i class="fa fa-expand"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="ibox-content">
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Paciente.ResponsableCedula, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.Paciente.ResponsableCedula)
+                                        @Html.ValidationMessageFor(model => model.Paciente.ResponsableCedula)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Paciente.ResponsableNombre, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.Paciente.ResponsableNombre)
+                                        @Html.ValidationMessageFor(model => model.Paciente.ResponsableNombre)
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="ibox collapsed">
+                            <div class="ibox-title">
+                                <h5>Datos Medicos</h5>
+                                <div class="ibox-tools">
+                                    <a class="collapse-link">
+                                        <i class="fa fa-chevron-up"></i>
+                                    </a>
+                                    <a class="fullscreen-link">
+                                        <i class="fa fa-expand"></i>
+                                    </a>
+
+                                </div>
+                            </div>
+
+
+                            <div class="ibox-content">
+
+                                <div class="form-group">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.Paciente.ArsId, new { @class = "control-label col-md-2" })
+                                        <div class="col-md-10">
+                                            @Html.DropDownListFor(model => model.Paciente.ArsId, (IEnumerable<SelectListItem>)ViewBag.ars, "Seleccione una opción", new { @class = "form-control chosen-select" })
+                                            @Html.ValidationMessageFor(model => model.Paciente.ArsId)
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.Paciente.PlanAfiliado, new { @class = "control-label col-md-2" })
+                                        <div class="col-md-10">
+                                            @Html.EditorFor(model => model.Paciente.PlanAfiliado)
+                                            @Html.ValidationMessageFor(model => model.Paciente.PlanAfiliado)
+                                        </div>
+                                    </div>
+
+
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="ibox collapsed">
+                            <div class="ibox-title">
+                                <h5>Contacto Emergencia</h5>
+                                <div class="ibox-tools">
+                                    <a class="collapse-link">
+                                        <i class="fa fa-chevron-up"></i>
+                                    </a>
+                                    <a class="fullscreen-link">
+                                        <i class="fa fa-expand"></i>
+                                    </a>
+
+                                </div>
+                            </div>
+
+
+                            <div class="ibox-content">
+
+                                <div class="form-group">
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.Paciente.CtoNombre, new { @class = "control-label col-md-2" })
+                                        <div class="col-md-10">
+                                            @Html.EditorFor(model => model.Paciente.CtoNombre)
+                                            @Html.ValidationMessageFor(model => model.Paciente.CtoNombre)
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.Paciente.CtoApodo, new { @class = "control-label col-md-2" })
+                                        <div class="col-md-10">
+                                            @Html.EditorFor(model => model.Paciente.CtoApodo)
+                                            @Html.ValidationMessageFor(model => model.Paciente.CtoApodo)
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.Paciente.CtoCelular, new { @class = "control-label col-md-2" })
+                                        <div class="col-md-10">
+                                            @Html.EditorFor(model => model.Paciente.CtoCelular)
+                                            @Html.ValidationMessageFor(model => model.Paciente.CtoCelular)
+                                        </div>
+                                    </div>
+                                    <div class="form-group">
+                                        @Html.LabelFor(model => model.Paciente.CtoTelefono, new { @class = "control-label col-md-2" })
+                                        <div class="col-md-10">
+                                            @Html.EditorFor(model => model.Paciente.CtoTelefono)
+                                            @Html.ValidationMessageFor(model => model.Paciente.CtoTelefono)
+                                        </div>
+                                    </div>
+
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="ibox collapsed">
+                            <div class="ibox-title">
+                                <h5>Datos Empleador</h5>
+                                <div class="ibox-tools">
+                                    <a class="collapse-link">
+                                        <i class="fa fa-chevron-up"></i>
+                                    </a>
+                                    <a class="fullscreen-link">
+                                        <i class="fa fa-expand"></i>
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="ibox-content">
+
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Paciente.EmpleadorNombre, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.Paciente.EmpleadorNombre)
+                                        @Html.ValidationMessageFor(model => model.Paciente.EmpleadorNombre)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Paciente.EmpleadorRnc, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.Paciente.EmpleadorRnc)
+                                        @Html.ValidationMessageFor(model => model.Paciente.EmpleadorRnc)
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    @Html.LabelFor(model => model.Paciente.EmpleadorDireccion, new { @class = "control-label col-md-2" })
+                                    <div class="col-md-10">
+                                        @Html.EditorFor(model => model.Paciente.EmpleadorDireccion)
+                                        @Html.ValidationMessageFor(model => model.Paciente.EmpleadorDireccion)
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+
+
+
+
+                    </div>
+
+                </div>
+
+            </div>
+           
+    
+                <div class="form-group ">
+                        <div class="pull-right">
+                            @Html.ActionLink("Cancelar", "Citas", null, new { @class = "btn btn-white" })
+                            <input type="submit" value="Crear" class="btn btn-primary" />
+                        </div>
+                </div>
+                <br /><br />
+            </div>
+    }
+
+                 
+                    </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal inmodal" id="myModal" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog">
+        <div id='myModalContent'></div>
+    </div>
+</div>
+
+<script src="~/Scripts/plugins/jquery-2.1.4.min.js"></script>
+
+
+@section Styles {
+  
+    @Styles.Render("~/plugins/jasnyBootstrapStyles")
+    @Styles.Render("~/Content/plugins/chosen/chosenStyles")
+    @Styles.Render("~/plugins/clockpickerStyles")
+   
+<link href="~/Content/plugins/datetime/bootstrap-datetimepicker.min.css" rel="stylesheet" />
+
+    
+
+}
+
+@section Scripts {
+
+    
+
+    @Scripts.Render("~/plugins/jasnyBootstrap")
+    @Scripts.Render("~/plugins/chosen")
+    @Scripts.Render("~/plugins/clockpicker")
+    @Scripts.Render("~/moment")
+    @Scripts.Render("~/plugins/datetimepicker")
+    
+<script src="~/Scripts/plugins/datetime/locales/bootstrap-datetimepicker.en.js" charset="utf-8"></script>
+
+ 
+<script type='text/javascript'>
+
+
+
+    if ('@ViewBag.tipoUsuario' == 3) {
+        $('#tab2').hide();
+    }
+
+    $('.estimada').datetimepicker({
+        language: 'en',
+        defaultDate: '@ViewBag.fecha',
+        format: 'd/mm/yyyy HH:ii:ss P',
+        pickerPosition: "top-right",
+        weekStart: 1,
+        todayBtn: true,
+        autoclose: true,
+        todayHighlight: 1,
+        startView: 2,
+        showMeridian: true,
+        forceParse: 0,
+    });
+
+
+
+
+
+    $('.clockpicker').clockpicker();
+
+    $("#Paciente_CedulaPasaporte").change(function () {
+
+        //Update the item to delete id so our model knows which one to delete
+
+        var id = $("#Paciente_CedulaPasaporte").val();
+        if (id == "") {
+            $("#Paciente_CedulaPasaporte").val("");
+            $("#Paciente_Nombres").val("");
+            $("#Paciente_Apellidos").val("");
+            $("#Paciente_Correo").val("");
+            $("#Paciente_Celular").val("");
+            $("#Paciente_Telefono").val("");
+            $("#Paciente_Direccion").val("");
+            $("#Paciente_FechaNacimiento").val("");
+            $("#Paciente_Direccion").val("");
+            $("#Paciente_ArsId").val("");
+            $("#Paciente_PlanAfiliado").val("");
+            $("#Paciente_TipoSangreId").val("");
+            $("#Paciente_Diabetes").val("");
+            $("#Paciente_Asma").val("");
+            $("#Paciente_EmpleadorNombre").val("");
+            $("#Paciente_EmpleadorRnc").val("");
+            $("#Paciente_EmpleadorDireccion").val("");
+            $("#Paciente_ResponsableCedula").val("");
+            $("#Paciente_ResponsableNombre").val("");
+            $("#Paciente_CtoNombre").val("");
+            $("#Paciente_CtoApodo").val("");
+            $("#Paciente_CtoCelular").val("");
+            $("#Paciente_CtoTelefono").val("");
+            $("#Paciente_CtoApodo").val("");
+        }
+
+        if (id.length >= "8") {
+
+            //  $("#loading").show();
+            var url = '@Url.Action("ConsultarPaciente", "Administracion")';
+            $.post(url, { id: id },
+                 function (result) {
+
+                     if (result.success) {
+
+                         $("#Paciente_PacienteId").val(result.PacienteId);
+                         $("#Paciente_Nombres").val(result.Nombres);
+                         $("#Paciente_Apellidos").val(result.Apellidos);
+                         $("#Paciente_Correo").val(result.Correo);
+                         $("#Paciente_Celular").val(result.Celular);
+                         $("#Paciente_Telefono").val(result.Telefono);
+                         $("#Paciente_Direccion").val(result.Direccion);
+                         $("#Paciente_FechaNacimiento").val(result.FechaNacimiento);
+                         $("#Paciente_ArsId").val(result.ArsId);
+                         $("#Paciente_PlanAfiliado").val(result.PlanAfiliado);
+                         $("#Paciente_TipoSangreId").val(result.TipoSangreId);
+                         $("#Paciente_EmpleadorNombre").val(result.EmpleadorNombre);
+                         $("#Paciente_EmpleadorRnc").val(result.EmpleadorRnc);
+                         $("#Paciente_EmpleadorDireccion").val(result.EmpleadorDireccion);
+                         $("#Paciente_ResponsableCedula").val(result.ResponsableCedula);
+                         $("#Paciente_ResponsableNombre").val(result.ResponsableNombre);
+                         $("#Paciente_CtoNombre").val(result.CtoNombre);
+                         $("#Paciente_CtoApodo").val(result.CtoApodo);
+                         $("#Paciente_CtoCelular").val(result.CtoCelular);
+                         $("#Paciente_CtoTelefono").val(result.CtoTelefono);
+
+
+
+                     } else {
+
+                         //alert("Sin resultados...");
+                     }
+                     //  $("#loading").hide();
+                 });
+        }
+
+    });
+
+    $("#PrestadorId").change(function () {
+
+      var prestadorId=  $("#PrestadorId").val();
+
+
+        var url = '@Url.Action("GetSelectedDoctor", "Administracion")';
+        var fill = $("#DoctorId");
+        fill.empty();
+        $.post(url, { id: prestadorId },
+             function (data) {
+
+                 if (data.success) {
+                     fill.append("<option>------Seleccione una opción------</option>");
+                     $.each(data.rows, function (index, item) {
+                         fill.append($('<option/>', {
+                             value: item.Value, text: item.Text
+                         }))
+                     })
+
+                     fill.trigger("chosen:updated");
+                 }
+                 else {
+                     alert('invalid ID' + data.success);
+                 }
+
+                // $("#loading").hide();
+             });
+
+    });
+
+    var prestadorId = $("#PrestadorId").val();
+
+    if (prestadorId != "") {
+
+        var url = '@Url.Action("GetSelectedDoctor", "Administracion")';
+        var fill = $("#DoctorId");
+        fill.empty();
+        $.post(url, { id: prestadorId },
+             function (data) {
+
+                 if (data.success) {
+                     fill.append("<option>------Seleccione una opción------</option>");
+                     $.each(data.rows, function (index, item) {
+                         fill.append($('<option/>', {
+                             value: item.Value, text: item.Text
+                         }))
+                     })
+
+                 }
+                 else {
+                     alert('invalid ID' + data.success);
+                 }
+
+                 // $("#loading").hide();
+             });
+    }
+
+
+
+    $(document).ready(function () {
+
+    var config = {
+        '.chosen-select': { width: "100%" },
+
+    }
+
+    for (var selector in config) {
+    $(selector).chosen(config[selector]);
+    }
+
+    });
+
+</script>
+
+
+    }
+
+

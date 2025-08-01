@@ -1,0 +1,61 @@
+﻿
+@using Nutriciones.Web.Helpers
+@model Nutriciones.Web.ViewModels.MedicamentoUnidadViewModel
+
+
+
+<tr id="@Model.Id">
+
+    <td>
+
+        @Html.Hidden("MedicamentosUnidades.index", Model.Id)
+        @Html.Hidden("MedicamentosUnidades[" + @Model.Id + "].MedicamentoUnidadId")
+        @Html.Hidden("MedicamentosUnidades[" + @Model.Id + "].MedicamentoId")
+        @Html.Hidden("MedicamentosUnidades[" + @Model.Id + "].Id")
+
+
+        
+        @Html.DropDownList("MedicamentosUnidades[" + @Model.Id + "].UnidadId", new SelectList(ViewBag.unidades, "Value", "Text", Model.UnidadId), "------", new { @class = "form-control chosen-select" })
+        @Html.ValidationMessageFor(model => model.UnidadId)
+
+
+    </td>
+    <td>
+        @Html.TextBox("MedicamentosUnidades[" + @Model.Id + "].Equivalente", Model.Equivalente, new { @class = "form-control", @style = "width:100%;" })
+        @Html.ValidationMessageFor(model => model.Equivalente)
+    </td>
+    <td>
+        <div class="pull-right">
+            <a class="btn-bitbucket pull-right fa fa-trash EliminarUnidad" title="Eliminar" data-original-title="Default tooltip" data-toggle="tooltip" data-id="@Model.Id"></a>
+        </div>
+
+    </td>
+</tr>
+
+
+
+<script type="text/javascript">
+
+            $(".addOption").chosen(
+        {
+            no_results_text: "Sin resultados ", width: "100%",
+            create_option: true,
+            persistent_create_option: true,
+            skip_no_results: true,
+            create_option_text: 'Agregar elemento '
+        });
+
+
+            $('.EliminarUnidad').click(function (e) {
+                e.preventDefault();
+
+                var id = $(this).data('id');
+                removeRow(id);
+
+            });
+
+
+            function removeRow(id) {
+                $('#' + id).remove();
+            }
+</script>

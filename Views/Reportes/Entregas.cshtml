@@ -1,0 +1,315 @@
+﻿
+@{
+    ViewBag.Title = "Reporte de Nutriciones";
+}
+
+<div class="modal inmodal" id="myloading" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="vertical-alignment-helper">
+        <div class="modal-dialog vertical-align-center">
+            <div class="loader " style="text-align:center"></div>
+        </div>
+    </div>
+</div>
+
+<div class="row wrapper border-bottom white-bg page-heading no-print">
+    <div class="col-lg-5">
+        <h2>Reporte de Nutriciones</h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">Home</a>
+
+            </li>
+            <li class="active">
+                <strong>Reporte de Nutriciones</strong>
+            </li>
+
+        </ol>
+    </div>
+    <div class="col-lg-7 input-group">
+
+        <div class="title-action input-group">
+
+                <span class="input-group-btn">
+                    <button type="button" class="btn btn-sm btn-default" id="btnFiltro"><i class="fa fa-filter"></i></button>
+                    <button type="button" class="btn btn-sm btn-default" id="btnExcel"><i class="fa fa-file-excel-o"></i> &nbsp; Excel</button>
+                    <button type="button" class="btn btn-sm btn-primary" id="btnPrint"><i class="fa fa-print"></i> &nbsp; Imprimir</button>
+                </span>
+            
+        </div>
+    </div>
+    <div class="ibox-content m-b-sm border-bottom" id="filtros">
+        <div class="row">
+            <div ></div>
+            <div class="col-md-2 padding-0">
+                <div class="input-group date fecha">
+                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span><input type="text" placeholder="Desde" class="input-sm form-control" id="txtDesde">
+                </div>
+            </div>
+            <div class="col-md-2 padding-0">
+                <div class="input-group date fecha">
+                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span> <input type="text" placeholder="Hasta" class="input-sm form-control" id="txtHasta">
+                </div>
+            </div>
+
+            <div class="col-md-2 padding-0">
+                <div class="input-group">
+                    <span class="input-group-addon"><i class="fa fa-sun-o"></i></span> @Html.DropDownList("region", (IEnumerable<SelectListItem>)ViewBag.regiones, "Regiones", new { @class = "form-control chosen-select" })
+                </div>
+            </div>
+
+            <div class="col-md-2 padding-0">
+                <div class="input-group">
+                    <span class="input-group-addon"><i class="fa fa-sun-o"></i></span> @Html.DropDownList("centro", (IEnumerable<SelectListItem>)ViewBag.centros, "Centros", new { @class = "form-control chosen-select" })
+                </div>
+            </div>
+
+            <div class="col-md-3 padding-0">
+                <div class="input-group">
+                    <span class="input-group-addon"><i class="fa fa-sun-o"></i></span> @Html.DropDownList("tipo", (IEnumerable<SelectListItem>)ViewBag.tiposNutriciones, "Tipo de Nutrición", new { @class = "form-control chosen-select" })
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+<div class="row">
+    <div class="col-lg-12">
+        <div class="wrapper wrapper-content animated fadeInRight">
+            <div class="ibox-content p-xl">
+
+                <div class="row">
+
+                    <div class="pull-right"><strong>Fecha:</strong> @DateTime.Now.ToShortDateString()</div>
+                    <div class="col-xs-12">
+                        <div class="text-center">
+                            <br>
+                            <strong>Reporte de Nutriciones</strong>
+                            <br />
+                            <strong>Periodo: </strong> <span id="pd"></span>
+                        </div>
+                        <br /><br />
+
+                        @*<div>
+                            <strong>Centro: </strong> <span id="pdDes"></span>
+                        </div>*@
+
+
+                    </div>
+                </div>
+
+                <div class="table-responsive m-t">
+                    <table class="table cita-table">
+                        <thead>
+                            <tr>
+                                <th style="text-align:left">Conduce</th>
+                                <th style="text-align:left">Cédula/Pasaporte</th>
+                                <th style="text-align:left; width:20%">Nombre</th>
+                                <th style="text-align:left">Fecha</th>
+                                <th style="text-align:left; width:5%">Edad</th>
+                                <th style="text-align:left">Tipo</th>
+                                <th style="text-align:left; width:5%">Volumen (ml)</th>
+                                <th style="text-align:left">Doctor</th>
+                                <th style="text-align:left">Centro</th>
+                                <th style="text-align:left; width:5%">Región</th>
+                                <th style="text-align:left; width:5%">Ver</th>
+
+                            </tr>
+                        </thead>
+                        <tbody id="indicadores"></tbody>
+                    </table>
+                </div>
+
+                <table class="table invoice-total">
+                    <tbody>
+                        <tr>
+                            <td><strong>Total Reporte de Nutriciones :</strong></td>
+                            <td></td>
+                            <td></td>
+                            <td id="total">0</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+@section Styles {
+
+    @Styles.Render("~/plugins/jasnyBootstrapStyles")
+    @Styles.Render("~/Content/plugins/chosen/chosenStyles")
+    @Styles.Render("~/plugins/laddaStyles")
+    @Styles.Render("~/plugins/sweetAlertStyles")
+    @Styles.Render("~/Content/plugins/dataTables/dataTablesStyles")
+    @Styles.Render("~/plugins/datetimepicker")
+    <link href="~/Content/style.css" rel="stylesheet" />
+    <link href="~/Content/plugins/datetime/bootstrap-datetimepicker.min.css" rel="stylesheet" />
+}
+
+@section Scripts {
+
+    @Scripts.Render("~/plugins/jasnyBootstrap")
+    @Scripts.Render("~/plugins/chosen")
+    @Scripts.Render("~/plugins/ladda")
+    @Scripts.Render("~/plugins/sweetAlert")
+    @Scripts.Render("~/plugins/dataTables")
+    @Scripts.Render("~/plugins/datetimepicker")
+
+
+    <script type="text/javascript">
+
+
+        $('.fecha').datetimepicker({
+            language: 'en',
+            format: 'd/mm/yyyy',
+            pickerPosition: "button-right",
+            weekStart: 1,
+            todayBtn: true,
+            autoclose: true,
+            todayHighlight: 1,
+            startView: 2,
+            minView: 2,
+            showMeridian: true,
+            forceParse: 0,
+        });
+
+        $(document).ready(function () {
+
+
+            $("#btnFiltro").click(function () {
+
+                var x = document.getElementById("filtros");
+
+                if (x.style.display === "none") {
+                    x.style.display = "block";
+                } else {
+                    x.style.display = "none";
+                }
+            });
+
+//            GetIndicadores();
+
+            function GetIndicadores() {
+
+              
+
+                var centro= $("#centro").val();
+                var pdDespcrion = $("#centro option:selected").text();
+
+                var desde = $("#txtDesde").val();
+                var hasta = $("#txtHasta").val();
+                var region = $("#region").val();
+                var tipo = $("#tipo").val();
+
+
+                if (desde != "" && hasta != "") {
+                    $("#myloading").show();
+                    var texto = "Reporte de Nutriciones desde " + desde + " hasta  " + hasta;
+
+                    $("#pd").text(texto);
+
+                    //$("#pdDes").text(pdDespcrion);
+
+                    var url = '@Url.Action("GetEntregas", "Reportes")'; +
+
+                    $.post(url, { desde: desde, hasta: hasta, regionId: region, centroId: centro, tipoNutricionId: tipo },
+                         function (data) {
+
+                             if (data.success) {
+                                 var row = "";
+                                    var count = 0;
+
+                                    $.each(data.rows, function (index, item) {
+                                        count += 1;
+                                        row += "<tr><td><strong>" + item.Entrega + '</strong></td><td>' + item.Codigo + '</td><td style="text-align:left">' + item.Nombre + '</strong></td><td style="text-align:left">' + calFecha(item.Fecha) + '</td><td style="text-align:left">' + item.Edad + '</td><td style="text-align:left">' + item.Tipo +
+                                           '</td><td style="text-align:left">' + item.Volumen +'</td><td style="text-align:left">' + item.Doctor + '</td><td style="text-align:left">' + item.Centro + '</td><td style="text-align:left">' + item.Region + '</td><td style="text-align:center"><a href="@Url.Action("printNutricion", "RegistroNutriciones")?NutricionId=' + item.NutricionId + 
+                                             '" target="_blank" "  class="btn-warning btn btn-xs" "><i class="fa fa-print"></i></a>'
+                                           + "</td></tr>";
+                                 });
+
+                                 $("#indicadores").html(row);
+
+                                 $("#total").text(count);
+                                 $("#myloading").hide();
+
+
+                             }
+                             else {
+                                 $("#myloading").hide();
+                                 alert("Error");
+                             }
+
+
+                         });
+                }
+
+            }
+
+            $("#txtDesde,#txtHasta, #region, #centro, #tipo").change(function () {
+                GetIndicadores();
+            });
+
+
+
+
+
+            $("#btnExcel").on("click", function (event) {
+                event.preventDefault();
+
+                var centro = $("#centro").val();
+                var desde = $("#txtDesde").val();
+                var hasta = $("#txtHasta").val();
+                var region = $("#region").val();
+                var tipo = $("#tipo").val();
+
+                if (desde != "" && hasta != "") {
+
+                    var url = '@Url.Action("EntregasExcel", "Reportes")?desde=' + desde + '&hasta=' + hasta + '&regionId=' + region + '&centroId=' + centro + '&tipo=' + tipo;
+                    window.open(url, '_blank');
+                }
+
+
+            });
+
+            $("#btnPrint").on("click", function (event) {
+                event.preventDefault();
+                window.print();
+            });
+
+            function calFecha(value) {
+                if (value === null) return "";
+
+                var pattern = /Date\(([^)]+)\)/;
+                var results = pattern.exec(value);
+                var dt = new Date(parseFloat(results[1]));
+
+                return dt.getDate() + "/" + (dt.getMonth() + 1) + "/" + dt.getFullYear();
+            }
+            function bindForm(dialog) {
+                $('form', dialog).submit(function () {
+                    $.ajax({
+                        url: this.action,
+                        type: this.method,
+                        data: $(this).serialize(),
+                        success: function (result) {
+                            if (result.success) {
+                                $('#myModal').modal('hide');
+
+                            } else {
+                                $('#myModalContent').html(result);
+                                bindForm(dialog);
+                            }
+                        }
+                    });
+                    return false;
+                });
+
+            }
+
+        });
+
+    </script>
+}

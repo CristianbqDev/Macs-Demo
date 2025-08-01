@@ -1,0 +1,235 @@
+﻿@model Nutriciones.Web.ViewModels.PersonalViewModel
+
+@{
+
+}
+
+@Scripts.Render("~/bundles/jquery")
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-sm-4">
+        <h2>Personal</h2>
+        <ol class="breadcrumb">
+            <li>
+                @Html.ActionLink("Lista", "Index")
+            </li>
+            <li class="active">
+                <strong> @ViewBag.Title</strong>
+            </li>
+        </ol>
+    </div>
+    <div class="col-sm-8">
+        <div class="title-action">
+            @Html.ActionLink("Volver a la lista", "Index", null, new { @class = "btn btn-primary" })
+        </div>
+    </div>
+</div>
+
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5> @ViewBag.Title Personal</h5>
+                </div>
+                <div class="ibox-content">
+
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <div class="form-horizontal">
+                            @Html.ValidationSummary(true)
+                            @Html.HiddenFor(model => model.PersonalId)
+                            @Html.HiddenFor(model => model.RowVersion)
+
+
+
+                            <div class="form-group">
+
+                                @Html.LabelFor(model => model.UsuarioId, "Usuario", new { @class = "control-label col-md-2" })
+                                <div class="col-md-10">
+                                    @Html.DropDownList("UsuarioId", null, new { @class = "form-control chosen-select" })
+                                    @Html.ValidationMessageFor(model => model.UsuarioId)
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+
+                                @Html.LabelFor(model => model.EstadoNutricionId, "Grupo Trabajo", new { @class = "control-label col-md-2" })
+                                <div class="col-md-10">
+                                    @Html.DropDownList("EstadoNutricionId", null, new { @class = "form-control chosen-select" })
+                                    @Html.ValidationMessageFor(model => model.EstadoNutricionId)
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.HoraEntrada, new { @class = "control-label col-md-2" })
+                                <div class="col-md-10">
+                                    @Html.EditorFor(model => model.HoraEntrada)
+                                    @Html.ValidationMessageFor(model => model.HoraEntrada)
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.MinutoEntrada, new { @class = "control-label col-md-2" })
+                                <div class="col-md-10">
+                                    @Html.EditorFor(model => model.MinutoEntrada)
+                                    @Html.ValidationMessageFor(model => model.MinutoEntrada)
+                                </div>
+                            </div>
+
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.HoraSalida, new { @class = "control-label col-md-2" })
+                                <div class="col-md-10">
+                                    @Html.EditorFor(model => model.HoraSalida)
+                                    @Html.ValidationMessageFor(model => model.HoraSalida)
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.MinutoSalida, new { @class = "control-label col-md-2" })
+                                <div class="col-md-10">
+                                    @Html.EditorFor(model => model.MinutoSalida)
+                                    @Html.ValidationMessageFor(model => model.MinutoSalida)
+                                </div>
+                            </div>
+
+
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.DiasLibre, new { @class = "control-label col-md-2" })
+                                <div class="col-md-10">
+                                    @Html.DropDownListFor(model => model.DiasLibre, (IEnumerable<SelectListItem>)ViewBag.dias, new { @class = "form-control chosen-select", multiple = "" })
+                                    @Html.ValidationMessageFor(model => model.DiasLibre, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.Disponible, new { @class = "control-label col-md-2" })
+                                <div class="col-md-10">
+                                    @Html.CheckBoxFor(model => model.Disponible, new { @class = "i-checks" })
+                                    @Html.ValidationMessageFor(model => model.Disponible)
+                                </div>
+                            </div>
+
+
+
+                            <div class="form-group">
+                                @Html.LabelFor(model => model.UltimaActividad, new { @class = "control-label col-md-2" })
+                                <div class="input-group date fecha col-md-10">
+                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>
+                                    @Html.EditorFor(model => model.UltimaActividad)
+                                    @Html.ValidationMessageFor(model => model.UltimaActividad)
+                                </div>
+                            </div>
+
+
+
+
+
+                            <div class="form-group">
+                                <div class="col-md-offset-2 col-md-10">
+                                    <input type="submit" value="Eliminar" class="btn btn-primary" />
+                                    @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-white" })
+                                </div>
+                            </div>
+                        </div>
+                    }
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section Styles {
+
+    @Styles.Render("~/Content/plugins/dropzone/dropZoneStyles")
+    @Styles.Render("~/plugins/jasnyBootstrapStyles")
+    @Styles.Render("~/plugins/dataPickerStyles")
+    @Styles.Render("~/Content/plugins/chosen/chosenStyles")
+    @Styles.Render("~/plugins/datetimepicker")
+    @Styles.Render("~/Content/plugins/iCheck/iCheckStyles")
+
+
+    <link href="~/Content/plugins/datetime/bootstrap-datetimepicker.min.css" rel="stylesheet" />
+
+
+
+}
+
+@section Scripts {
+
+
+
+    @Scripts.Render("~/plugins/dropZone")
+    @Scripts.Render("~/plugins/dataPicker")
+    @Scripts.Render("~/plugins/jasnyBootstrap")
+    @Scripts.Render("~/plugins/chosen")
+    @Scripts.Render("~/plugins/datetimepicker")
+    @Scripts.Render("~/plugins/iCheck")
+
+
+
+
+
+
+    <script type="text/javascript">
+
+        $('.fecha').datetimepicker({
+            language: 'en',
+            format: 'd/mm/yyyy HH:ii:ss P',
+            pickerPosition: "top-right",
+            weekStart: 1,
+            todayBtn: true,
+            autoclose: true,
+            todayHighlight: 1,
+            startView: 2,
+            minView: 0,
+            showMeridian: true,
+            forceParse: 0,
+        });
+
+
+
+
+        $(document).ready(function () {
+
+            if('@ViewBag.diasSelect'){
+
+                var array = @Html.Raw(Json.Encode(@ViewBag.diasSelect));
+
+                $("#DiasLibre").val(array);
+                $("#DiasLibre").trigger("liszt:updated");
+            }
+
+            $('.i-checks').iCheck({
+                checkboxClass: 'icheckbox_square-green',
+                radioClass: 'iradio_square-green',
+            });
+
+
+        var config = {
+            '.chosen-select': { width: "100%", height: "100%" },
+            '.chosen-select-deselect': { allow_single_deselect: true },
+            '.chosen-select-no-single': { disable_search_threshold: 10 },
+            '.chosen-select-no-results': { no_results_text: 'Oops, nothing found!' },
+            '.chosen-select-width': { width: "95%" }
+        }
+
+        for (var selector in config) {
+            $(selector).chosen(config[selector]);
+        }
+
+
+
+
+
+    });
+
+
+    </script>
+}

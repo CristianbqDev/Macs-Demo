@@ -1,0 +1,158 @@
+﻿@model  Nutriciones.Web.ViewModels.NutricionesPedidoViewModel
+
+@{
+    
+}
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-sm-4">
+        <h2>Nutriciones Pedidos</h2>
+        <ol class="breadcrumb">
+            <li>
+                @Html.ActionLink("Lista", "Index")
+            </li>
+            <li class="active">
+                <strong> @ViewBag.Title</strong>
+            </li>
+        </ol>
+    </div>
+    <div class="col-sm-8">
+        <div class="title-action">
+			@Html.ActionLink("Volver a la lista", "Index", null, new { @class = "btn btn-primary"})
+        </div>
+    </div>
+</div>
+
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="ibox float-e-margins">
+                <div class="ibox-title">
+                    <h5> @ViewBag.Title NutricionesPedido</h5>
+                </div>
+                <div class="ibox-content">
+
+				@using (Html.BeginForm()) 
+{
+    @Html.AntiForgeryToken()
+    
+    <div class="form-horizontal">
+        @Html.ValidationSummary(true)
+
+        <div class="ibox-content m-b-sm border-bottom" id="filtros">
+            <div class="row">
+
+                <div class="col-md-2 padding-0">
+                    <div class="input-group">
+                        <span class="input-group-addon"><i class="fa fa-info"></i></span><input type="text" placeholder="NutricionPedidoId" class="input-sm form-control" id="txtNutricionPedidoId">
+                    </div>
+                </div>
+                <div class="col-md-2 padding-0">
+                    <div class="input-group">
+                        <span class="input-group-addon"><i class="fa fa-info"></i></span><input type="text" placeholder="Fecha" class="input-sm form-control" id="txtFecha">
+                    </div>
+                </div>
+                <div class="col-md-2 padding-0">
+                    <div class="input-group">
+                        <span class="input-group-addon"><i class="fa fa-info"></i></span><input type="text" placeholder="Centro" class="input-sm form-control" id="txtPrestadorId">
+                    </div>
+                </div>
+
+                <div class="col-md-2 padding-0">
+                    <div class="input-group">
+                        <span class="input-group-addon"><i class="fa fa-info"></i></span><input type="text" placeholder="TipoNutricion" class="input-sm form-control" id="txtTipoNutricionId">
+                    </div>
+                </div>
+                <div class="col-md-2 padding-0">
+                    <div class="input-group">
+                        <span class="input-group-addon"><i class="fa fa-info"></i></span><input type="text" placeholder="Conduce" class="input-sm form-control" id="txtConduce">
+                    </div>
+                </div>
+                <div class="col-md-2 padding-0">
+                    <div class="input-group">
+                        <span class="input-group-addon"><i class="fa fa-info"></i></span><input type="text" placeholder="Comentarios" class="input-sm form-control" id="txtComentarios">
+                    </div>
+                </div>
+                <div class="col-md-2 padding-0">
+                    <div class="input-group">
+                        <span class="input-group-addon"><i class="fa fa-info"></i></span><input type="text" placeholder="Estado" class="input-sm form-control" id="txtEstadoNutricionId">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        
+		 <div class="form-group">
+            @Html.LabelFor(model => model.Fecha, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Fecha)
+                @Html.ValidationMessageFor(model => model.Fecha)
+            </div>
+        </div>
+
+        
+		 <div class="form-group">
+     
+            @Html.LabelFor(model => model.PrestadorId, "Prestador", new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("PrestadorId", null, new { @class = "form-control chosen-select" })
+                @Html.ValidationMessageFor(model => model.PrestadorId)
+            </div>
+        </div>
+
+
+        
+		 <div class="form-group">
+            @Html.LabelFor(model => model.TipoNutricionId, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("TipoNutricionId", null, new { @class = "form-control chosen-select" })
+                @Html.ValidationMessageFor(model => model.TipoNutricionId)
+            </div>
+        </div>
+
+        
+		 <div class="form-group">
+            @Html.LabelFor(model => model.Conduce, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Conduce)
+                @Html.ValidationMessageFor(model => model.Conduce)
+            </div>
+        </div>
+
+        
+		 <div class="form-group">
+            @Html.LabelFor(model => model.Comentarios, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.EditorFor(model => model.Comentarios)
+                @Html.ValidationMessageFor(model => model.Comentarios)
+            </div>
+        </div>
+
+        
+		 <div class="form-group">
+     
+            @Html.LabelFor(model => model.EstadoNutricionId, "EstadoNutricion", new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownList("EstadoNutricionId", null, new { @class = "form-control chosen-select" })
+                @Html.ValidationMessageFor(model => model.EstadoNutricionId)
+            </div>
+        </div>
+
+        
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <input type="submit" value="Crear" class="btn btn-primary" />
+				@Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-white"})
+            </div>
+        </div>
+    </div>
+}
+
+                </div>
+            </div>
+        </div>
+    </div>
+ </div>
+
+ 

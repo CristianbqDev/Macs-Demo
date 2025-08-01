@@ -1,0 +1,74 @@
+﻿
+
+@using Nutriciones.Web.Helpers
+@model Nutriciones.Web.ViewModels.NutricionCalculoConViewModel
+
+
+
+<tr id="@Model.Id">
+
+    <td>
+
+        @Html.Hidden("Concentraciones.index", Model.Id)
+        @Html.Hidden("Concentraciones[" + @Model.Id + "].NutricionCalculoConcId")
+        @Html.Hidden("Concentraciones[" + @Model.Id + "].NutricionCalculoId")
+        @Html.Hidden("Concentraciones[" + @Model.Id + "].Id")
+
+
+        @Html.TextBox("Concentraciones[" + @Model.Id + "].Descripcion", Model.Descripcion, new { @class = "form-control", @style = "width:100%;" })
+        @Html.ValidationMessageFor(model => model.Descripcion)
+
+
+    </td>
+    <td>
+        @Html.DropDownList("Concentraciones[" + @Model.Id + "].MedicamentoId", new SelectList(ViewBag.medicamentos, "Value", "Text", Model.MedicamentoId), "------", new { @class = "tabla-margen2 chosen-select", @style = "width:100%;" })
+        @Html.ValidationMessageFor(model => model.MedicamentoId)
+    </td>
+    <td>
+        @Html.DropDownList("Concentraciones[" + @Model.Id + "].MedicamentoNinoId", new SelectList(ViewBag.medicamentos, "Value", "Text", Model.MedicamentoNinoId), "------", new { @class = "tabla-margen2 chosen-select", @style = "width:100%;" })
+        @Html.ValidationMessageFor(model => model.MedicamentoNinoId)
+    </td>
+    <td>
+        @Html.TextBox("Concentraciones[" + @Model.Id + "].VolumenCriterio", Model.VolumenCriterio, new { @class = "form-control", @style = "width:100%;" })
+        @Html.ValidationMessageFor(model => model.VolumenCriterio)
+    </td>
+    <td>
+        @Html.TextBox("Concentraciones[" + @Model.Id + "].OmsCriterio", Model.OmsCriterio, new { @class = "form-control", @style = "width:100%;" })
+        @Html.ValidationMessageFor(model => model.OmsCriterio)
+    </td>
+
+<td>
+        <div class="pull-right">
+            <a class="btn-bitbucket pull-right fa fa-trash EliminarConc" title="Eliminar" data-original-title="Default tooltip" data-toggle="tooltip" data-id="@Model.Id"></a>
+        </div>
+
+    </td>
+</tr>
+
+
+
+<script type="text/javascript">
+
+    $(".chosen-select").chosen(
+        {
+            no_results_text: "Sin resultados ", width: "100%",
+            create_option: false,
+            persistent_create_option: false,
+            skip_no_results: true,
+            create_option_text: 'Agregar elemento '
+        });
+
+
+            $('.EliminarConc').click(function (e) {
+                e.preventDefault();
+
+                var id = $(this).data('id');
+                removeRow(id);
+
+            });
+
+
+            function removeRow(id) {
+                $('#' + id).remove();
+            }
+</script>

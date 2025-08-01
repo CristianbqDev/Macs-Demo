@@ -1,0 +1,89 @@
+﻿@{
+    ViewBag.Title = "Acuerdo de Privacidad";
+}
+
+@using (Html.BeginForm("AceptacionAcuerdo", "Home", new { }, FormMethod.Post, htmlAttributes: new { id = "guardar" }))
+{
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="modal inmodal fade" id="myModal5" tabindex="-1" role="dialog" aria-hidden="true">
+                <div class="modal-dialog modal-lg">
+                    <div class="modal-content">
+                        <div class="modal-header">
+                            <h4 class="modal-title">DESCARGO DE RESPONSABILIDAD PARA MEZCLAS MAGISTRALES</h4>
+                        </div>
+                        <div class="modal-body" style="font-size:18px;display:flex;justify-content: center;">
+                            <p>
+                                <strong> Consiento y Acepto,</strong> que al realizar la solicitud de creación o preparación de cualquier tipo de producto generado a través de la Aplicación propiedad de la empresa MACROMIX, denominada Macromix Advanced Compounding System, mediante a cuál se realiza el cálculo de mezclas magistrales y nutriciones clínicas, <strong>asumo libre y voluntariamente,
+                               </strong> toda y cualquier responsabilidad relacionada a la información por mi insertada al sistema, tanto para la creación inicial de la mezcla magistral o nutrición, como para posteriores cálculos de correcciones a la solicitud inicial.
+                            </p>
+                            
+                        </div>
+
+                        <div class="modal-footer">
+                            <button type="button" class="btn btn-white" data-dismiss="modal" id="cancelar">No estoy de acuerdo</button>
+                            <button type="button" class="btn btn-primary" id="acepto">Acepto</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+}
+
+@section Styles {
+
+    @Styles.Render("~/Content/plugins/dropzone/dropZoneStyles")
+    @Styles.Render("~/plugins/jasnyBootstrapStyles")
+    @Styles.Render("~/plugins/dataPickerStyles")
+    @Styles.Render("~/Content/plugins/chosen/chosenStyles")
+    @Styles.Render("~/plugins/datetimepicker")
+    @Styles.Render("~/Content/plugins/iCheck/iCheckStyles")
+
+
+    <link href="~/Content/plugins/datetime/bootstrap-datetimepicker.min.css" rel="stylesheet" />
+
+
+
+}
+
+@section Scripts {
+
+
+
+    @Scripts.Render("~/plugins/dropZone")
+    @Scripts.Render("~/plugins/dataPicker")
+    @Scripts.Render("~/plugins/jasnyBootstrap")
+    @Scripts.Render("~/plugins/chosen")
+    @Scripts.Render("~/plugins/datetimepicker")
+    @Scripts.Render("~/plugins/iCheck")
+
+
+
+
+
+
+    <script type="text/javascript">
+
+    $(document).ready(function () {
+
+        $("#myModal5").modal({ backdrop: 'static', keyboard: false }, 'show');
+
+        $("#acepto").click(function () {
+
+            $("#guardar").submit();
+
+        });
+
+        $("#cancelar").click(function () {
+            window.location.href = '@Url.Action("Login", "Account")';
+
+        });
+
+    });
+
+
+</script>
+}

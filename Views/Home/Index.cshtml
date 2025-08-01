@@ -1,0 +1,599 @@
+﻿@using System.Security.Claims;
+@model Nutriciones.Web.ViewModels.DashboardViewModel
+@{
+    ViewBag.Title = "Dashboard";
+}
+
+
+
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="col-xs-12" id="centros" style="">
+            <div class="ibox float-e-margins">
+                <div class="ibox-content">
+                    <div class="input-group col-xs-12">
+                        <div class="col-xs-4 padding-0">
+                            <div class="input-group">
+                                <span class="input-group-addon"> Tipo:</span> @Html.DropDownList("tipo", (IEnumerable<SelectListItem>)ViewBag.tipos, new { @class = "form-control chosen-select" })
+                            </div>
+                        </div>
+
+                        <div class="col-xs-4 padding-0">
+                            <div class="input-group">
+                                <span class="input-group-addon"> Periodo:</span> @Html.DropDownList("periodo", (IEnumerable<SelectListItem>)ViewBag.periodos, new { @class = "form-control chosen-select" })
+                            </div>
+                        </div>
+
+                        <div class="col-xs-4 padding-0">
+                            <div class="input-group">
+                                <span class="input-group-addon">Visualizar:</span> @Html.DropDownList("criterio", (IEnumerable<SelectListItem>)ViewBag.criterios, new { @class = "form-control chosen-select" })
+                            </div>
+                        </div>
+
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+        @if (User.IsInAnyRoles("PedidosLectura", "PedidosEscritura", "PedidosAdmin"))
+        {
+
+        <div class="col-lg-3">
+            <div class="ibox float-e-margins" onclick="location.href='@Url.Action("Index", "Produccion", new { estatusId = 0 })'" >
+                <div class="ibox-title">
+
+                    @if (ViewBag.criterio == 1)
+                    {
+                        <span class="label label-danger pull-right">@ViewBag.periodo</span>
+                    } 
+                    else if (ViewBag.criterio == 2)
+                    {
+                        <span class="label label-info pull-right">@ViewBag.periodo</span>
+                    }
+                    else
+                    {
+                       <span class="label label-success pull-right">@ViewBag.periodo</span>
+                    }
+                    <h5>Total @ViewBag.tipo</h5>
+                </div>
+                <div class="ibox-content">
+
+                    <h1 class="no-margins">@ViewBag.total</h1>
+
+                    <div class="stat-percent font-bold text-success">
+
+                    </div>
+
+                    <small >Total @ViewBag.tipo </small>
+                </div>
+            </div>
+        </div>
+        }
+
+        @if (User.IsInAnyRoles("InterpretacionLectura", "InterpretacionEscritura", "InterpretacionAdmin"))
+        {
+        <div class="col-lg-3">
+            <div class="ibox float-e-margins" onclick="location.href='@Url.Action("Index", "Produccion", new { estatusId = 4,tipo=Model.tipo ,periodo=Model.periodo,criterio=Model.criterio  })'" >
+                <div class="ibox-title">
+                    @if (ViewBag.criterio == 1 || ViewBag.interpretacionCumple >0)
+                    {
+                        <span class="label label-danger pull-right">@ViewBag.periodo</span>
+                    }
+                    else if (ViewBag.criterio == 2)
+                    {
+                        <span class="label label-info pull-right">@ViewBag.periodo</span>
+                    }
+                    else
+                    {
+                        <span class="label label-success pull-right">@ViewBag.periodo</span>
+                    }
+                    <h5>Interpretación</h5>
+                </div>
+                <div class="ibox-content">
+
+                      <h1 class="no-margins">@ViewBag.interpretacion  </h1>
+                        <div class="stat-percent font-bold text-success">
+           
+                        </div>
+                    
+                    <small>@ViewBag.tipo en Estado Interpretación</small>
+                </div>
+            </div>
+        </div>
+
+        }
+
+        @if (User.IsInAnyRoles("EtiquetaLectura", "EtiquetaEscritura", "EtiquetaAdmin"))
+        {
+
+        <div class="col-lg-3">
+            <div class="ibox float-e-margins"onclick="location.href='@Url.Action("Index", "Produccion", new { estatusId = 6 })'" >
+                <div class="ibox-title">
+                    @if (ViewBag.criterio == 1)
+                    {
+                        <span class="label label-danger pull-right">@ViewBag.periodo</span>
+                    }
+                    else if (ViewBag.criterio == 2)
+                    {
+                        <span class="label label-info pull-right">@ViewBag.periodo</span>
+                    }
+                    else
+                    {
+                        <span class="label label-success pull-right">@ViewBag.periodo</span>
+                    }
+                    <h5>Calidad de Etiqueta</h5>
+                </div>
+                <div class="ibox-content">
+
+                    <h1 class="no-margins">@ViewBag.calidad  </h1>
+                    <div class="stat-percent font-bold text-success">
+
+                    </div>
+
+                    <small>@ViewBag.tipo en Estado Calidad de Etiqueta</small>
+                </div>
+            </div>
+        </div>
+        }
+
+@if (User.IsInAnyRoles("ProduccionLectura", "ProduccionEscritura", "ProduccionAdmin"))
+{
+        <div class="col-lg-3">
+            <div class="ibox float-e-margins" onclick="location.href='@Url.Action("Index", "Produccion", new { estatusId = 7 })'" >
+                <div class="ibox-title">
+                    @if (ViewBag.criterio == 1)
+                    {
+                        <span class="label label-danger pull-right">@ViewBag.periodo</span>
+                    }
+                    else if (ViewBag.criterio == 2)
+                    {
+                        <span class="label label-info pull-right">@ViewBag.periodo</span>
+                    }
+                    else
+                    {
+                        <span class="label label-success pull-right">@ViewBag.periodo</span>
+                    }
+                    <h5>Producción</h5>
+                </div>
+                <div class="ibox-content">
+
+                    <h1 class="no-margins">@ViewBag.produccion  </h1>
+                    <div class="stat-percent font-bold text-success">
+
+                    </div>
+
+                    <small>@ViewBag.tipo en Estado Producción</small>
+                </div>
+            </div>
+        </div>
+}
+
+        @if (User.IsInAnyRoles("PTLectura", "PTEscritura", "PTAdmin"))
+        {
+        <div class="col-lg-3">
+            <div class="ibox float-e-margins" onclick="location.href='@Url.Action("Index", "Produccion", new { estatusId = 8 })'" >
+                <div class="ibox-title">
+                    @if (ViewBag.criterio == 1)
+                    {
+                        <span class="label label-danger pull-right">@ViewBag.periodo</span>
+                    }
+                    else if (ViewBag.criterio == 2)
+                    {
+                        <span class="label label-info pull-right">@ViewBag.periodo</span>
+                    }
+                    else
+                    {
+                        <span class="label label-success pull-right">@ViewBag.periodo</span>
+                    }
+                    <h5>Control de calidad PT</h5>
+                </div>
+                <div class="ibox-content">
+
+                    <h1 class="no-margins">@ViewBag.calidadPT  </h1>
+                    <div class="stat-percent font-bold text-success">
+
+                    </div>
+
+                    <small>@ViewBag.tipo en Estado Control de calidad PT</small>
+                </div>
+            </div>
+        </div>
+        }
+
+        @if (User.IsInAnyRoles("EmpaqueLectura", "EmpaqueEscritura", "EmpaqueAdmin"))
+        {
+
+        <div class="col-lg-3">
+            <div class="ibox float-e-margins" onclick="location.href='@Url.Action("Index", "Produccion", new { estatusId = 9 })'" >
+                <div class="ibox-title">
+                    @if (ViewBag.criterio == 1 || ViewBag.empqueCumple > 0)
+                    {
+                        <span class="label label-danger pull-right">@ViewBag.periodo</span>
+                    }
+                    else if (ViewBag.criterio == 2)
+                    {
+                        <span class="label label-info pull-right">@ViewBag.periodo</span>
+                    }
+                    else
+                    {
+                        <span class="label label-success pull-right">@ViewBag.periodo</span>
+                    }
+                    <h5>Empaque</h5>
+                </div>
+                <div class="ibox-content">
+
+                    <h1 class="no-margins">@ViewBag.empaque </h1>
+                    <div class="stat-percent font-bold text-success">
+
+                    </div>
+
+                    <small>@ViewBag.tipo en Estado Empaque</small>
+                </div>
+            </div>
+        </div>
+        }
+
+        @if (User.IsInAnyRoles("SACLectura", "SACEscritura", "SACAdmin"))
+        {
+            <div class="col-lg-3">
+                <div class="ibox float-e-margins" onclick="location.href='@Url.Action("Index", "Produccion", new { estatusId = 16 })'">
+                    <div class="ibox-title">
+                        @if (ViewBag.criterio == 1)
+                        {
+                            <span class="label label-danger pull-right">@ViewBag.periodo</span>
+                        }
+                        else if (ViewBag.criterio == 2)
+                        {
+                            <span class="label label-info pull-right">@ViewBag.periodo</span>
+                        }
+                        else
+                        {
+                            <span class="label label-success pull-right">@ViewBag.periodo</span>
+                        }
+                        <h5>SAC</h5>
+                    </div>
+                    <div class="ibox-content">
+
+                        <h1 class="no-margins">@ViewBag.incidencias </h1>
+                        <div class="stat-percent font-bold text-success">
+
+                        </div>
+
+                        <small>@ViewBag.tipo en SAC</small>
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (User.IsInAnyRoles("LiberacionLectura", "LiberacionEscritura", "LiberacionAdmin"))
+        {
+        <div class="col-lg-3">
+            <div class="ibox float-e-margins" onclick="location.href='@Url.Action("Index", "Produccion", new { estatusId = 15 })'" >
+                <div class="ibox-title">
+                    @if (ViewBag.criterio == 1)
+                    {
+                        <span class="label label-danger pull-right">@ViewBag.periodo</span>
+                    }
+                    else if (ViewBag.criterio == 2)
+                    {
+                        <span class="label label-info pull-right">@ViewBag.periodo</span>
+                    }
+                    else
+                    {
+                        <span class="label label-success pull-right">@ViewBag.periodo</span>
+                    }
+                    <h5>Liberación</h5>
+                </div>
+                <div class="ibox-content">
+
+                    <h1 class="no-margins">@ViewBag.liberacion </h1>
+                    <div class="stat-percent font-bold text-success">
+
+                    </div>
+
+                    <small>@ViewBag.tipo en Estado Liberación</small>
+                </div>
+            </div>
+        </div>
+        }
+
+
+        @if (User.IsInAnyRoles("FacturacionLectura", "FacturacionEscritura", "FacturacionAdmin"))
+        {
+            <div class="col-lg-3">
+                <div class="ibox float-e-margins" onclick="location.href='@Url.Action("Index", "Produccion", new { estatusId = 10 })'">
+                    <div class="ibox-title">
+                        @if (ViewBag.criterio == 1)
+                        {
+                            <span class="label label-danger pull-right">@ViewBag.periodo</span>
+                        }
+                        else if (ViewBag.criterio == 2)
+                        {
+                            <span class="label label-info pull-right">@ViewBag.periodo</span>
+                        }
+                        else
+                        {
+                            <span class="label label-success pull-right">@ViewBag.periodo</span>
+                        }
+                        <h5>Facturación</h5>
+                    </div>
+                    <div class="ibox-content">
+
+                        <h1 class="no-margins">@ViewBag.facturacion </h1>
+                        <div class="stat-percent font-bold text-success">
+
+                        </div>
+
+                        <small>@ViewBag.tipo en Estado Facturación</small>
+                    </div>
+                </div>
+            </div>
+        }
+
+        @if (User.IsInAnyRoles("CartaRutaLectura", "CartaRutaEscritura", "CartaRutaAdmin"))
+        {
+            <div class="col-lg-3">
+                <div class="ibox float-e-margins" onclick="location.href='@Url.Action("Index", "Produccion", new { estatusId = 17 })'">
+                    <div class="ibox-title">
+                        @if (ViewBag.criterio == 1)
+                        {
+                            <span class="label label-danger pull-right">@ViewBag.periodo</span>
+                        }
+                        else if (ViewBag.criterio == 2)
+                        {
+                            <span class="label label-info pull-right">@ViewBag.periodo</span>
+                        }
+                        else
+                        {
+                            <span class="label label-success pull-right">@ViewBag.periodo</span>
+                        }
+                        <h5>Carta de Ruta</h5>
+                    </div>
+                    <div class="ibox-content">
+
+                        <h1 class="no-margins">@ViewBag.cartaRuta </h1>
+                        <div class="stat-percent font-bold text-success">
+
+                        </div>
+
+                        <small>@ViewBag.tipo en Estado Carta de Ruta</small>
+                    </div>
+                </div>
+            </div>
+        }
+
+
+       @if (User.IsInAnyRoles("ConductorLectura", "ConductorEscritura", "ConductorAdmin"))
+        {
+
+        <div class="col-lg-3">
+            <div class="ibox float-e-margins" onclick="location.href='@Url.Action("Index", "Produccion", new { estatusId = 11 })'" >
+                <div class="ibox-title">
+                    @if (ViewBag.criterio == 1)
+                    {
+                        <span class="label label-danger pull-right">@ViewBag.periodo</span>
+                    }
+                    else if (ViewBag.criterio == 2)
+                    {
+                        <span class="label label-info pull-right">@ViewBag.periodo</span>
+                    }
+                    else
+                    {
+                        <span class="label label-success pull-right">@ViewBag.periodo</span>
+                    }
+                    <h5>Despacho</h5>
+                </div>
+                <div class="ibox-content">
+
+                    <h1 class="no-margins">@ViewBag.conductor </h1>
+                    <div class="stat-percent font-bold text-success">
+
+                    </div>
+
+                    <small>@ViewBag.tipo en Estado Despacho</small>
+                </div>
+            </div>
+        </div>
+        }
+
+        @if (User.IsInAnyRoles("ClienteLectura", "ClienteEscritura", "ClienteAdmin"))
+        {
+        <div class="col-lg-3">
+            <div class="ibox float-e-margins" onclick="location.href='@Url.Action("Index", "Produccion", new { estatusId = 12 })'" >
+                <div class="ibox-title">
+                    @if (ViewBag.criterio == 1)
+                    {
+                        <span class="label label-danger pull-right">@ViewBag.periodo</span>
+                    }
+                    else if (ViewBag.criterio == 2)
+                    {
+                        <span class="label label-info pull-right">@ViewBag.periodo</span>
+                    }
+                    else
+                    {
+                        <span class="label label-success pull-right">@ViewBag.periodo</span>
+                    }
+                    <h5>En Ruta</h5>
+                </div>
+                <div class="ibox-content">
+
+                    <h1 class="no-margins">@ViewBag.cliente </h1>
+                    <div class="stat-percent font-bold text-success">
+
+                    </div>
+
+                    <small>@ViewBag.tipo en Ruta</small>
+                </div>
+            </div>
+        </div>
+        }
+
+
+@if (User.IsInAnyRoles("PedidosLectura", "PedidosEscritura", "PedidosAdmin"))
+{
+        <div class="col-lg-3">
+            <div class="ibox float-e-margins" onclick="location.href='@Url.Action("Index", "Produccion", new { estatusId = 13 })'" >
+                <div class="ibox-title">
+                    @if (ViewBag.criterio == 1)
+                    {
+                        <span class="label label-danger pull-right">@ViewBag.periodo</span>
+                    }
+                    else if (ViewBag.criterio == 2)
+                    {
+                        <span class="label label-info pull-right">@ViewBag.periodo</span>
+                    }
+                    else
+                    {
+                        <span class="label label-success pull-right">@ViewBag.periodo</span>
+                    }
+                    <h5>Recibidos</h5>
+                </div>
+                <div class="ibox-content">
+
+                    <h1 class="no-margins">@ViewBag.recibidos </h1>
+                    <div class="stat-percent font-bold text-success">
+
+                    </div>
+
+                    <small>@ViewBag.tipo en Estado Recibido</small>
+                </div>
+            </div>
+        </div>
+}
+
+
+        @if (User.IsInAnyRoles("IncidenciasLectura", "IncidenciasEscritura", "IncidenciasAdmin"))
+        {
+            <div class="col-lg-3">
+                <div class="ibox float-e-margins" onclick="location.href='@Url.Action("Index", "Produccion", new { estatusId = 14 })'">
+                    <div class="ibox-title">
+                        @if (ViewBag.criterio == 1)
+                        {
+                            <span class="label label-danger pull-right">@ViewBag.periodo</span>
+                        }
+                        else if (ViewBag.criterio == 2)
+                        {
+                            <span class="label label-info pull-right">@ViewBag.periodo</span>
+                        }
+                        else
+                        {
+                            <span class="label label-success pull-right">@ViewBag.periodo</span>
+                        }
+                        <h5>Incidencias</h5>
+                    </div>
+                    <div class="ibox-content">
+
+                        <h1 class="no-margins">@ViewBag.incidencias </h1>
+                        <div class="stat-percent font-bold text-success">
+
+                        </div>
+
+                        <small>@ViewBag.tipo en Estado Incidencias</small>
+                    </div>
+                </div>
+            </div>
+        }
+     </div>
+ </div>
+
+
+        @section Styles {
+            @Styles.Render("~/plugins/toastrStyles")
+
+        }
+
+        @section Scripts {
+
+            @Scripts.Render("~/plugins/flot")
+            @Scripts.Render("~/plugins/chartJs")
+            @Scripts.Render("~/plugins/peity")
+@Scripts.Render("~/plugins/toastr")
+
+
+
+
+            <script type="text/javascript">
+
+                setTimeout(function () {
+                    window.location.reload(1);
+                }, 120000);
+
+
+
+                $(document).ready(function () {
+
+                    if ('@ViewBag.bienvenida' == 'True') {
+                        toastr.options = {
+                            "closeButton": true,
+                            "debug": false,
+                            "progressBar": true,
+                            "positionClass": "toast-bottom-right",
+                            "showDuration": "400",
+                            "hideDuration": "1000",
+                            "timeOut": "7000",
+                            "extendedTimeOut": "1000",
+                            "showEasing": "swing",
+                            "hideEasing": "linear",
+                            "showMethod": "fadeIn",
+                            "hideMethod": "fadeOut"
+                        }
+
+                        toastr.success('Bienvenido ' + '@User.GetClaimValue("Usuario")' + '!', '')
+                    }
+
+
+                    //$(document).on('click', '.criterio', function (e) {
+                    //    $(".criterio").removeClass("active");
+                    //    $(this).addClass("active")
+                    //});
+
+                    //$("#mensual, #anual").click(function () {
+
+                    //    seleccion = this.id;
+
+                    //    if (seleccion == "mensual") {
+                    //        cargarMes(1);
+                    //    } else {
+                    //        cargarMes(2);
+                    //    }
+
+                    //});
+
+                    $("#tipo").change(function () {
+
+                        var tipo = $("#tipo").val();
+                        var periodo = $("#periodo").val();
+                        var criterio = $("#criterio").val();
+
+                        var url = '@Url.Action("Index", "Home")?tipo=' + tipo + '&periodo=' + periodo + '&criterio=' + criterio;
+                        window.location.href = url;
+
+                    });
+
+                    $("#periodo").change(function () {
+
+                        var tipo = $("#tipo").val();
+                        var periodo = $("#periodo").val();
+                        var criterio = $("#criterio").val();
+
+                        var url = '@Url.Action("Index", "Home")?tipo=' + tipo + '&periodo=' + periodo + '&criterio=' + criterio;
+                        window.location.href = url;
+
+                    });
+
+                    $("#criterio").change(function () {
+
+                        var tipo = $("#tipo").val();
+                        var periodo = $("#periodo").val();
+                        var criterio = $("#criterio").val();
+
+                        var url = '@Url.Action("Index", "Home")?tipo=' + tipo + '&periodo=' + periodo + '&criterio=' + criterio;
+                        window.location.href = url;
+
+                    });
+
+                });
+            </script>
+        }

@@ -1,0 +1,191 @@
+﻿@using SGR.Web.Helpers
+@using SGR.Web.ViewModels
+@using PagedList.Mvc
+@using PagedList
+
+<link href="/Content/PagedList.css" rel="stylesheet" type="text/css" />
+
+@model PagedList<SGR.Web.ViewModels.RecetaDetalleViewModel>
+
+<div class="panel panel-default tabla-lista">
+    <div class="panel-heading">
+        <strong>Materiales</strong>
+    </div>
+    @using (Html.BeginForm("_PartialRecetaDetalle", "Recetas", new {recetaId=ViewBag.recetaId }, FormMethod.Post, htmlAttributes: new { id = "signupfor" }))
+    {
+        <table class="table table-responsive">
+            <tr>
+                <th style="width:15%">
+                    @Html.DisplayName("Código")
+                </th>
+                <th  style="width:50%">
+                    @Html.DisplayName("Material")
+                </th>
+                <th  style="width:10%">
+                    @Html.DisplayName("Cant")
+                </th>
+                <th  style="width:10%">
+                    @Html.DisplayName("Unidad")
+                </th>
+                <th  style="width:15%">
+                    @Html.DisplayName("Dosis")
+                </th>
+              
+                <th>
+
+                    @Html.NoEncodeActionLink("<span class='btn-bitbucket pull-right fa fa-plus'></span>", "Agregar", "PartialListaMateriales", "Recetas", routeValues: new { recetaId=ViewBag.recetaId },htmlAttributes: new { data_modal = "" })
+                </th>
+                <th></th>
+            </tr>
+
+            @for (int i = 0; i < Model.Count; i++)
+            {
+
+                <tr>
+
+                    <td>
+                        @Html.Hidden("RecetaDetalleViewModel._RecetaDetalleViewModel", (@i + 10))
+                        @Html.Hidden("RecetaDetalleViewModel[" + @i + "].MaterialId", Model[i].MaterialId, new { @readonly = "readonly" })
+                        @Html.Hidden("RecetaDetalleViewModel[" + @i + "].RecetaId", Model[i].RecetaId, new { @readonly = "readonly" })
+                        @Html.Hidden("RecetaDetalleViewModel[" + @i + "].RecetaItemId", Model[i].RecetaItemId, new { @readonly = "readonly" })
+                     
+                        @Html.TextBox("RecetaDetalleViewModel[" + @i + "].MaterialCodigo",
+     Model[i].MaterialCodigo, new { @class = "tabla-margen-hide", @style = "width:100%;", @readonly = "readonly" })
+
+
+                    </td>
+                    <td>
+                        @Html.TextBox("RecetaDetalleViewModel[" + @i + "].Descripcion",
+     Model[i].Descripcion, new { @class = "tabla-margen-hide", @style = "width:100%;", @readonly = "readonly" })
+                    </td>
+                    <td >
+                       
+                        @Html.TextBox("RecetaDetalleViewModel[" + @i + "].Cantidad",
+    Model[i].Cantidad, new { @class = "tabla-margen", @style = "width:100%;", @type = "number" })
+                        @Html.ValidationMessageFor(model => model[i].Cantidad)
+                    </td>
+                    <td >
+                        @Html.TextBox("RecetaDetalleViewModel[" + @i + "].Unidad",
+   Model[i].Unidad, new { @class = "tabla-margen-hide", @style = "width:100%;", @readonly = "readonly" })
+                    </td>
+                    <td >
+                        @Html.DropDownList("RecetaDetalleViewModel[" + @i + "].Dosis",new SelectList( ViewBag.dosis,"Value","Text",Model[i].Dosis), new { @class = "tabla-margen"})
+                        @Html.ValidationMessageFor(model => model[i].Dosis)
+                    </td>
+                    <td>
+                        <div class="pull-right">
+                            <a class="btn-bitbucket pull-right fa fa-trash Eliminar" title="Eliminar" data-original-title="Default tooltip" data-toggle="tooltip" data-id="@Model[i].MaterialId"></a>
+                        </div>
+
+                    </td>
+                </tr>
+            }
+
+        </table>
+    }
+    <div class="col-md-12">
+        <div class="pull-right col-md-3">
+            <hr />
+            <h5> @ViewBag.elementos</h5>
+        </div>
+        <div class="pull-left col-md-9">
+         
+            @if (ViewBag.total >10)
+            {
+             @Html.PagedListPager((IPagedList)Model, page => Url.Action("_PartialRecetaDetalle", "Recetas", new { page, recetaId = ViewBag.recetaId }), new PagedListRenderOptions() { LiElementClasses = new List<string> { "paginacion-detalle" } })
+
+            }
+        </div>
+    </div>
+</div>
+
+@section Scripts {%
+    @Scripts.Render("~/bundles/jqueryval")
+    <script src="~/Scripts/jquery.maskedinput.min.js"></script>
+
+
+}
+
+
+<script type="text/javascript">
+
+    var t = $('table')
+
+    t.on('change', 'input', function (e) {
+
+      //  $("#signupfor").submit();
+    })
+
+    $("#signupfor").submit(function () {
+
+       // var url = "/Recetas/_PartialUpdateRecetaDetalle/-1?recetaId=" + @ViewBag.recetaId; // the script where you handle the form input.
+        var url = '@Url.Action("_PartialUpdateRecetaDetalle", "Recetas", new { recitaId= @ViewBag.recetaId })';
+
+        $.ajax({
+            type: "POST",
+            url: url,
+            data: $("#signupfor").serialize(), // serializes the form's elements.
+            success: function (data) {
+                $('#target').load(data.url); // show response from the php script.
+            }
+        });
+
+        return false; // avoid to execute the actual submit of the form.
+    });
+
+
+
+   
+    $(function () {
+        $.ajaxSetup({ cache: false });
+
+        $(".paginacion-detalle").on("click", function (e) {
+
+            $('#target').load($("a", this).attr('href'));
+           
+            return false;
+        });
+    });
+
+   
+
+    $(function () {
+        $.ajaxSetup({ cache: false });
+
+        $("a[data-modal]").on("click", function (e) {
+
+            $('#myModalContent').load(this.href, function () {
+                $('#myModal').modal({
+                    /*backdrop: 'static',*/
+                    keyboard: true
+                }, 'show');
+                bindForm(this);
+            });
+            return false;
+        });
+    });
+
+    $('.Eliminar').click(function (e) {
+        e.preventDefault();
+
+        var id = $(this).data('id');
+        var recetaId = '@ViewBag.recetaId';
+        //   alert( '@ViewBag.recetaId');
+
+        var url = '@Url.Action("EliminarArticulo", "Recetas")';
+        $.post(url, { materialId: id,recetaId: recetaId},
+             function (result) {
+
+                 if (result.success) {
+                     $('#target').load(result.url); //  Load data from the server and place the returned HTML into the matched element
+                 } else {
+                     $('#myModalContent').html(result);
+                     bindForm(dialog);
+                 }
+
+             });
+
+     });
+
+</script>
+

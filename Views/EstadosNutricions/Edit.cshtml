@@ -1,0 +1,276 @@
+﻿@model Nutriciones.Web.ViewModels.EstadosNutricionViewModel
+@{
+
+}
+
+@using (Html.BeginForm())
+{
+    <div class="row wrapper border-bottom white-bg page-heading">
+        <div class="col-sm-8">
+            <h2>Estados Nutriciones</h2>
+            <ol class="breadcrumb">
+                <li>
+                    @Html.ActionLink("Lista", "Index")
+                </li>
+                <li class="active">
+                    <strong>@ViewBag.Title </strong>
+                </li>
+            </ol>
+        </div>
+        <div class="col-sm-4">
+            <div class="title-action">
+                @Html.ActionLink("Volver a la lista", "Index", null, new { @class = "btn btn-primary" })
+                <input type="submit" value="Guardar" class="btn btn-primary" />
+
+            </div>
+        </div>
+    </div>
+
+
+
+    <div class="wrapper wrapper-content animated fadeInRight">
+        <div class="row">
+            <div class="tabs-container">
+                <div class="tabs">
+                    <ul class="nav nav-tabs">
+                        <li class="active"><a data-toggle="tab" href="#tab-1"><i class="fa fa-user"></i>Datos Medicamento</a></li>
+                        <li id="tab2" class=""><a data-toggle="tab" href="#tab-2"><i class="fa fa-briefcase"></i> <span> SLA</span></a></li>
+                    </ul>
+
+
+                 
+
+                    <div class="form-horizontal">
+                        <div class="tab-content ">
+                            @Html.AntiForgeryToken()
+                            @Html.ValidationSummary(true)
+                            @Html.HiddenFor(model => model.EstadoNutricionId)
+
+                            <div id="tab-1" class="tab-pane active">
+                                <div class="panel-body">
+                                    <div class="col-md-12">
+                                        <div class="animated fadeInDown">
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.Descripcion, new { @class = "control-label col-md-2" })
+                                                <div class="col-md-10">
+                                                    @Html.EditorFor(model => model.Descripcion)
+                                                    @Html.ValidationMessageFor(model => model.Descripcion)
+                                                </div>
+                                            </div>
+
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.SlaProduccionHoras, new { @class = "control-label col-md-2" })
+                                                <div class="col-md-10">
+                                                    @Html.EditorFor(model => model.SlaProduccionHoras)
+                                                    @Html.ValidationMessageFor(model => model.SlaProduccionHoras)
+                                                </div>
+                                            </div>
+
+
+                                            <div class="form-group">
+                                                @Html.LabelFor(model => model.SlaProduccionMinutos, new { @class = "control-label col-md-2" })
+                                                <div class="col-md-10">
+                                                    @Html.EditorFor(model => model.SlaProduccionMinutos)
+                                                    @Html.ValidationMessageFor(model => model.SlaProduccionMinutos)
+                                                </div>
+                                            </div>
+
+
+                                            @Html.HiddenFor(model => model.RowVersion)
+
+                                            <div class="form-group">
+                                                <div class="col-md-offset-2 col-md-10">
+                                                    <input type="submit" value="Guardar" class="btn btn-primary" />
+                                                    @Html.ActionLink("Cancelar", "Index", null, new { @class = "btn btn-white" })
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div id="tab-2" class="tab-pane">
+                                <div class="panel-body">
+                                    <div class="col-md-12">
+                                        <div class="animated fadeInDown">
+
+                                            <div class="panel panel-default tabla-lista">
+                                                <div class="panel-heading">
+                                                    <strong>SLA</strong>
+                                                </div>
+                                                <table class="table table-responsive" id="Rangos">
+                                                    <tr>
+                                                        <th style="width:30%">
+                                                            @Html.DisplayName("Nutrición")
+                                                        </th>
+                                                        <th style="width:20%">
+                                                            @Html.DisplayName("Desde")
+                                                        </th>
+                                                        <th style="width:20%">
+                                                            @Html.DisplayName("Hasta")
+                                                        </th>
+                                                        <th style="width:20%">
+                                                            @Html.DisplayName("Horas SLA")
+                                                        </th>
+                                                        <th style="width:20%">
+                                                            @Html.DisplayName("Minutos SLA")
+                                                        </th>
+
+                                                        <th>
+                                                            <a id="addNewRango" class="btn-bitbucket pull-right fa fa-plus" title="Agregar" data-original-title="Default tooltip" data-toggle="tooltip"></a>
+
+                                                        </th>
+                                                        <th></th>
+                                                    </tr>
+
+                                                    @if (Model != null && Model.EstadosSLAs != null)
+                                                    {
+                                                        for (int i = 0; i < Model.EstadosSLAs.Count(); i++)
+                                                        {
+
+                                                            <tr id="@i">
+                                                                <td>
+
+                                                                    @Html.Hidden("EstadosSLAs.index", @i)
+                                                                    @Html.Hidden("EstadosSLAs[" + @i + "].Id", @i)
+                                                                    @Html.Hidden("EstadosSLAs[" + @i + "].EstadoNutricionSlaId", Model.EstadosSLAs[i].EstadoNutricionSlaId, new { @readonly = "readonly" })
+                                                                    @Html.Hidden("EstadosSLAs[" + @i + "].EstadoNutricionId", Model.EstadosSLAs[i].EstadoNutricionId, new { @readonly = "readonly" })
+                                                                    @Html.Hidden("EstadosSLAs[" + @i + "].RowVersion", Model.EstadosSLAs[i].RowVersion, new { @readonly = "readonly" })
+
+                                                                    @Html.DropDownList("EstadosSLAs[" + @i + "].TipoNutricionId", new SelectList(ViewBag.tiposNutriciones, "Value", "Text", Model.EstadosSLAs[i].TipoNutricionId), "Seleccione  tipo Nutrición", new { @class = "tabla-margen2", @style = "width:100%;height:25px" })
+                                                                    @Html.ValidationMessageFor(model => model.EstadosSLAs[i].TipoNutricionId)
+
+                                                                </td>
+                                                                <td>
+                                                                    @Html.TextBox("EstadosSLAs[" + @i + "].Desde", Model.EstadosSLAs[i].Desde, new { @class = "tabla-margen2", @style = "width:100%;" })
+                                                                    @Html.ValidationMessageFor(model => model.EstadosSLAs[i].Desde)
+
+                                                                </td>
+                                                                <td>
+                                                                    @Html.TextBox("EstadosSLAs[" + @i + "].Hasta", Model.EstadosSLAs[i].Hasta, new { @class = "tabla-margen2", @style = "width:100%;" })
+                                                                    @Html.ValidationMessageFor(model => model.EstadosSLAs[i].Hasta)
+
+                                                                </td>
+                                                                <td>
+                                                                    @Html.TextBox("EstadosSLAs[" + @i + "].Horas", Model.EstadosSLAs[i].Horas, new { @class = "tabla-margen2", @style = "width:100%;" })
+                                                                    @Html.ValidationMessageFor(model => model.EstadosSLAs[i].Horas)
+
+                                                                </td>
+                                                                <td>
+                                                                    @Html.TextBox("EstadosSLAs[" + @i + "].Minutos", Model.EstadosSLAs[i].Minutos, new { @class = "tabla-margen2", @style = "width:100%;" })
+                                                                    @Html.ValidationMessageFor(model => model.EstadosSLAs[i].Minutos)
+
+                                                                </td>
+                                                                <td>
+                                                                    <div class="pull-right">
+                                                                        <a class="btn-bitbucket pull-right fa fa-trash EliminarRango" title="Eliminar" data-original-title="Default tooltip" data-toggle="tooltip" data-id="@i"></a>
+                                                                    </div>
+
+                                                                </td>
+
+                                                            </tr>
+
+                                                        }
+                                                    }
+
+                                                </table>
+                                            </div>
+
+
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+}
+
+
+@section Styles {
+
+    @Styles.Render("~/Content/plugins/dropzone/dropZoneStyles")
+    @Styles.Render("~/plugins/jasnyBootstrapStyles")
+    @Styles.Render("~/plugins/dataPickerStyles")
+    @Styles.Render("~/Content/plugins/chosen/chosenStyles")
+    @Styles.Render("~/plugins/datetimepicker")
+
+    <link href="~/Content/plugins/datetime/bootstrap-datetimepicker.min.css" rel="stylesheet" />
+
+
+
+}
+
+@section Scripts {
+
+    @Scripts.Render("~/plugins/dropZone")
+    @Scripts.Render("~/plugins/dataPicker")
+    @Scripts.Render("~/plugins/jasnyBootstrap")
+    @Scripts.Render("~/plugins/chosen")
+    @Scripts.Render("~/plugins/datetimepicker")
+
+
+
+
+
+
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+
+            var config = {
+                '.chosen-select': { width: "100%" },
+                '.chosen-select-deselect': { allow_single_deselect: true },
+                '.chosen-select-no-single': { disable_search_threshold: 10 },
+                '.chosen-select-no-results': { no_results_text: 'Oops, nothing found!' },
+                '.chosen-select-width': { width: "95%" }
+            }
+
+            for (var selector in config) {
+                $(selector).chosen(config[selector]);
+            }
+
+
+
+            $("#addNewRango").on('click', function () {
+                $("#myloading").show();
+                $.ajax({
+                    async: false,
+                    url: '/EstadosNutricions/NewRango'
+                }).success(function (partialView) {
+
+                    $("#Rangos").find("tbody").append(partialView);
+
+                });
+
+                $("#myloading").hide();
+            });
+
+            $('.EliminarRango').click(function (e) {
+                e.preventDefault();
+
+                var id = $(this).data('id');
+                removeRow(id);
+
+            });
+
+            function removeRow(id) {
+                $('#' + id).remove();
+            }
+
+        });
+
+
+    </script>
+}
+
+
+

@@ -1,0 +1,299 @@
+﻿@model  Nutriciones.Web.ViewModels.CartaRutaViewModel
+
+@{
+
+}
+
+
+
+@Scripts.Render("~/bundles/jquery")
+
+ @using (Html.BeginForm("CartaRuta", "Produccion", new { }, FormMethod.Post, htmlAttributes: new { id = "signupProudccion" }))
+ {
+
+<div class="row wrapper border-bottom white-bg page-heading">
+    <div class="col-lg-8">
+        <h2>@ViewBag.title </h2>
+        <ol class="breadcrumb">
+            <li>
+                <a href="@Url.Action("Index", "Home")">Inicio</a>
+            </li>
+            <li>
+                <a href="@Url.Action("Index", "Produccion", new { estatusId =  Model.estatusId })">Cartas de Ruta</a>
+            </li>
+            <li class="active">
+                <strong>Crear Carta de Ruta</strong>
+            </li>
+       
+              
+           
+</ol>
+
+    </div>
+
+
+    <div class="col-sm-4">
+        <div class="title-action">
+
+            @Html.ActionLink("Volver a la Lista", "Index", "Produccion", null, new { @class = "btn btn-primary" })
+            <input id="guardar" type="submit" value="Guardar" class="btn btn-danger" />
+
+        </div>
+    </div>
+</div>
+
+
+<div class="wrapper wrapper-content animated fadeInRight">
+    <div class="row">
+        <div class="tabs-container">
+            <div class="tabs">
+                <ul class="nav nav-tabs">
+                    <li class="active"><a data-toggle="tab" href="#tab-1"><i class="fa fa-user"></i>Ordenes</a></li>
+
+                </ul>
+
+
+                <div class="form-horizontal">
+
+                    <div class="tab-content ">
+                        @Html.AntiForgeryToken()
+                      
+
+
+                        <div id="tab-1" class="tab-pane active">
+                            <div class="panel-body">
+                                <div class="col-md-12">
+                                    <div class="wrapper wrapper-content animated fadeInRight">
+                                        @Html.ValidationSummary(true)
+                                        @Html.HiddenFor(model => model.estatusId)
+                                        @Html.HiddenFor(model => model.EstatusDescripcion)
+                                        <div class="col-md-12">
+
+
+                                            <div class="col-md-3 padding-0">
+                                                <div class="input-group date fechaHora">
+                                                    <span class="input-group-addon"><i class="fa fa-calendar"></i></span>@Html.EditorFor(model => model.Fecha, new { htmlAttributes = new { @class = "input-sm form-control", placeholder = "Fecha/Hora" } })
+                                                </div>
+                                            </div>
+
+                                            <div class="col-md-5 padding-0">
+                                                <div class="input-group">
+                                                    <span class="input-group-addon"><i class="fa fa-info"></i></span><input type="text" placeholder="Comentarios" class="input-sm form-control" name="Comentarios" id="Comentarios">
+                                                </div>
+                                            </div>
+
+
+                                        </div>
+                                        <div class="ibox-content p-xl">
+                                   
+
+
+                               
+                                                <table class="table cita-table">
+                                                    <thead>
+                                                        <tr>
+                                                            <th style="text-align:left; width:5%">Selección</th>
+                                                            <th style="text-align:left; width:10%">No.</th>
+                                                            <th style="text-align:left; width:18%">Fecha</th>
+                                                            <th style="text-align:left; width:40%">Centro</th>
+                                                            <th style="text-align:left; width:25%">Tipo</th>
+                                                            <th style="text-align:left; width:15%">Conduce</th>
+                                                           
+
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody id="indicadores">
+
+                                                        @if (Model != null && Model.NutricionesDetalle != null)
+                                                        {
+                                                            for (int i = 0; i < Model.NutricionesDetalle.Count(); i++)
+                                                            {
+
+                                                                <tr id="@i">
+                                                                    <td>
+
+                                                                        @Html.Hidden("NutricionesDetalle.index", @i)
+                                                                        @Html.Hidden("NutricionesDetalle[" + @i + "].NutricionPedidoId", Model.NutricionesDetalle[i].NutricionPedidoId, new { @readonly = "readonly" })
+                                                                        @Html.Hidden("NutricionesDetalle[" + @i + "].Fecha", Model.NutricionesDetalle[i].Fecha, new { @readonly = "readonly" })
+                                                                        @Html.Hidden("NutricionesDetalle[" + @i + "].Prestador", Model.NutricionesDetalle[i].Prestador, new { @readonly = "readonly" })
+                                                                        @Html.Hidden("NutricionesDetalle[" + @i + "].TipoNutricion", Model.NutricionesDetalle[i].TipoNutricion, new { @readonly = "readonly" })
+                                                                        @Html.Hidden("NutricionesDetalle[" + @i + "].Conduce", Model.NutricionesDetalle[i].Conduce, new { @readonly = "readonly" })
+
+                                                                        @Html.CheckBox("NutricionesDetalle[" + @i + "].Seleccionado", Model.NutricionesDetalle[i].Seleccionado, new { @class = "small-input" })
+                                                                        @Html.ValidationMessageFor(model => model.NutricionesDetalle[i].Seleccionado)
+
+                                                                    </td>
+                                                                    <td>
+                                                                        @Model.NutricionesDetalle[i].NutricionPedidoId
+                                                                    </td>
+                                                                    <td>
+                                                                        @Model.NutricionesDetalle[i].Fecha
+                                                                    </td>
+                                                                    <td>
+                                                                        @Model.NutricionesDetalle[i].Prestador
+                                                                    </td>
+                                                                    <td>
+                                                                        @Model.NutricionesDetalle[i].TipoNutricion
+                                                                    </td>
+                                                                    <td>
+                                                                        @Model.NutricionesDetalle[i].Conduce
+                                                                    </td>
+                                                                 
+         
+                                                                </tr>
+
+                                                            }
+                                                        }
+                                                    </tbody>
+                                                </table>
+                                          
+
+                 
+
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+      
+
+                                
+
+                                </div>
+                            </div>
+
+
+                        </div>
+                    </div>
+    </div>
+</div>
+
+
+
+}
+
+
+
+
+
+@section Styles {
+
+                                                                            @Styles.Render("~/plugins/jasnyBootstrapStyles")
+    @Styles.Render("~/Content/plugins/chosen/chosenStyles")
+    @Styles.Render("~/Content/plugins/dataTables/dataTablesStyles")
+    @Styles.Render("~/plugins/datetimepicker")
+   @Styles.Render("~/Content/plugins/sweetalert/sweetalertStyles")
+    <link href="~/Content/style.css" rel="stylesheet" />
+    <link href="~/Content/plugins/datetime/bootstrap-datetimepicker.min.css" rel="stylesheet" />
+}
+
+                                                                        @section Scripts {
+
+
+
+                                                                            @Scripts.Render("~/plugins/jasnyBootstrap")
+    @Scripts.Render("~/plugins/chosen")
+    @Scripts.Render("~/plugins/dataTables")
+    @Scripts.Render("~/plugins/datetimepicker")
+    @Scripts.Render("~/plugins/sweetalert")
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/signature_pad/1.5.3/signature_pad.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/signature_pad/1.5.3/signature_pad.min.js"></script>
+    <script type="text/javascript">
+
+
+
+
+        $('.fechaHora').datetimepicker({
+            language: 'en',
+            format: 'dd/mm/yyyy HH:ii P',
+            pickerPosition: "button-right",
+            weekStart: 1,
+            todayHighlight: true,
+            Default: true,
+            todayBtn: true,
+            autoclose: true,
+            todayHighlight: 1,
+            startView: 2,
+            minView: 0,
+            showMeridian: true
+        });
+
+        $(document).ready(function () {
+        if ('@ViewBag.fecha') {
+            $("#Fecha").val('@ViewBag.fecha');
+        }
+
+         
+
+     
+            $("#seleccionar").on("click", function (event) {
+                event.preventDefault();
+
+                $("#myloading").show();
+
+                $('#indicadores tr').each(function () {
+
+                    if (selec == "false") {
+
+                        var row = $(this);
+                        var ck = row.find('input[type="checkbox"]');
+                        ck.prop('checked', true);
+
+                    } else {
+
+                        var row = $(this);
+                        var ck = row.find('input[type="checkbox"]');
+                        ck.prop('checked', false);
+                    }
+                });
+
+                if (selec == "false")
+                    selec = "true";
+                else
+                    selec = "false";
+                $("#myloading").hide();
+            });
+
+
+
+            function calFecha(value) {
+                if (value === null) return "";
+
+                var pattern = /Date\(([^)]+)\)/;
+                var results = pattern.exec(value);
+                var dt = new Date(parseFloat(results[1]));
+
+                return dt.getDate() + "/" + (dt.getMonth() + 1) + "/" + dt.getFullYear();
+            }
+
+
+           
+
+   
+
+            $("#guardar").click(function (event) {
+                event.preventDefault();
+
+
+                    $("#signupProudccion").submit();
+
+            });
+
+         
+
+        });
+
+    </script>
+}
+
+
+
+
+
+
+
+
+
+

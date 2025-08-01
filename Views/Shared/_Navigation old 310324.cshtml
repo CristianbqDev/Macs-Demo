@@ -1,0 +1,285 @@
+﻿@using System.Security.Claims;
+
+<nav class="navbar-default navbar-static-side" role="navigation">
+    <div class="sidebar-collapse">
+        <ul class="nav" id="side-menu">
+            <li class="nav-header">
+                <div class="dropdown profile-element">
+                    <span>
+                        <img alt="image" class="img-circle" src="~/Images/user-male-icon.png" width="30" />
+                    </span>
+                    <a data-toggle="dropdown" class="dropdown-toggle" href="#">
+                        <span class="clear">
+                                <span class="block m-t-xs">
+                                    <strong class="font-bold">@User.GetClaimValue("Usuario")</strong>
+                                </span> <span class="text-muted text-xs block"> <b class="caret"></b></span>
+                        </span>
+                    </a>
+                    <ul class="dropdown-menu animated fadeInRight m-t-xs">
+                        <li>
+                            @using (Html.BeginForm("LogOff", "Account", FormMethod.Post, new { id = "logoutForm" }))
+                            {
+                                @Html.AntiForgeryToken()
+
+                                <a  href="javascript:document.getElementById('logoutForm').submit()" class="m-r-sm text-muted welcome-message"> Salir</a>
+
+                            }
+                        </li>
+                    </ul>
+
+                </div>
+
+                <div class="logo-element">
+                    M+
+                </div>
+            </li>
+
+            @if (!User.IsInAnyRoles("Aprobacion") && !(User.GetClaimValue("TipoUsuario").ToString() == "4") && !(User.GetClaimValue("TipoUsuario").ToString() == "5") && !(User.GetClaimValue("TipoUsuario").ToString() == "8"))
+            {
+            <li class="@Html.IsSelected(controller: "Home")">
+                <a href="@Url.Action("Index", "Home")"><i class="fa fa-th-large"></i> <span class="nav-label">Dashboard</span> </a>
+            </li>
+            }
+
+@if ((User.GetClaimValue("TipoUsuario").ToString() == "4" || User.GetClaimValue("TipoUsuario").ToString() == "3" || User.GetClaimValue("TipoUsuario").ToString() == "5" || User.GetClaimValue("TipoUsuario").ToString() == "1") && !User.IsInAnyRoles("Aprobacion"))
+{
+            <li class="@Html.IsSelected(controller: "Citas")">
+                <a href="@Url.Action("Index", "Citas")"><i class="fa fa-calendar"></i> <span class="nav-label">Citas / Casos</span></a>
+            </li>
+}
+
+            @if ((User.GetClaimValue("TipoUsuario").ToString() == "4" || User.GetClaimValue("TipoUsuario").ToString() == "3" || User.GetClaimValue("TipoUsuario").ToString() == "5" || User.GetClaimValue("TipoUsuario").ToString() == "1") && !User.IsInAnyRoles("Aprobacion"))
+            {
+                <li class="@Html.IsSelected(controller: "Pacientes")">
+                    <a href="@Url.Action("Index", "Pacientes")"><i class="fa fa-user"></i> <span class="nav-label">Pacientes</span></a>
+                </li>
+            }
+
+
+@*@if (User.GetClaimValue("TipoUsuario").ToString() == "4" || User.GetClaimValue("TipoUsuario").ToString() == "5" || User.GetClaimValue("TipoUsuario").ToString() == "1")
+{
+            <li class="@Html.IsSelected(controller: "Pacientes")">
+                <a href="@Url.Action("Index", "Pacientes")"><i class="fa fa-wheelchair"></i> <span class="nav-label">Pacientes</span></a>
+            </li>
+}*@
+
+@if (User.GetClaimValue("TipoUsuario").ToString() == "4" || User.GetClaimValue("TipoUsuario").ToString() == "5" || User.GetClaimValue("TipoUsuario").ToString() == "1")
+{
+         
+}
+@if (User.GetClaimValue("TipoUsuario").ToString() == "1" || User.GetClaimValue("TipoUsuario").ToString() == "7")
+{
+            <li class="@Html.IsSelected(controller: "Prestadores") ">
+                <a href="@Url.Action("Index", "Prestadores")"><i class="fa fa-hospital-o"></i> <span class="nav-label">Centros</span></a>
+            </li>
+}
+@if ( User.GetClaimValue("TipoUsuario").ToString() == "1")
+{
+            @*<li class="@Html.IsSelected(controller: "ARSs")">
+                <a href="@Url.Action("Index", "ARSs")"><i class="fa fa-medkit"></i> <span class="nav-label">Administradoras (ARS)</span></a>
+            </li>*@
+}
+            @if ((User.GetClaimValue("TipoUsuario").ToString() == "4" || User.GetClaimValue("TipoUsuario").ToString() == "8" || User.GetClaimValue("TipoUsuario").ToString() == "5" || User.GetClaimValue("TipoUsuario").ToString() == "1") && !User.IsInAnyRoles("Aprobacion"))
+            {
+            <li class="@Html.IsSelected(controller: "RegistroNutriciones")">
+                <a href="@Url.Action("Index", "RegistroNutriciones")"><i class="fa fa-plus-square-o"></i> <span class="nav-label">Registro de Nutriciones</span></a>
+            </li>
+
+            }
+
+            @if ((User.GetClaimValue("TipoUsuario").ToString() == "4" || User.GetClaimValue("TipoUsuario").ToString() == "8" || User.GetClaimValue("TipoUsuario").ToString() == "5" || User.GetClaimValue("TipoUsuario").ToString() == "1") )
+            {
+                <li class="@Html.IsSelected(controller: "NutricionesPedidos")">
+                    <a href="@Url.Action("Index", "NutricionesPedidos")"><i class="fa fa-paper-plane"></i> <span class="nav-label">Pedido de Nutriciones</span></a>
+                </li>
+
+            }
+
+            @if (User.GetClaimValue("TipoUsuario").ToString() == "4" || User.GetClaimValue("TipoUsuario").ToString() == "8" || User.GetClaimValue("TipoUsuario").ToString() == "5" || User.GetClaimValue("TipoUsuario").ToString() == "1")
+            {
+                if (User.IsInAnyRoles("Aprobacion"))
+                {
+                    <li class="@Html.IsSelected(controller: "Produccion2")">
+                        <a href="@Url.Action("Index", "Aprobacion", new { estatusId = 1 })"><i class="fa fa-paste"></i> <span class="nav-label">Pedidos por Aprobar</span></a>
+                    </li>
+              
+                }
+
+                if (User.IsInAnyRoles("AprobacionActualizacion"))
+                {
+                    <li class="@Html.IsSelected(controller: "Produccion2")">
+                        <a href="@Url.Action("Pedidos", "Aprobacion")"><i class="fa fa-paste"></i> <span class="nav-label">Pedidos Aprobados</span></a>
+                    </li>
+
+                }
+
+                if (User.IsInAnyRoles("Aprobacion"))
+                {
+                   
+                    <li class="@Html.IsSelected(controller: "Reportes")">
+                        <a href="@Url.Action("Entregas", "Reportes")"><i class="fa fa-table"></i> <span class="nav-label">Reporte de Nutriciones</span></a>
+                    </li>
+                }
+
+            }
+
+            @if ((User.GetClaimValue("TipoUsuario").ToString() == "4" || User.GetClaimValue("TipoUsuario").ToString() == "8" || User.GetClaimValue("TipoUsuario").ToString() == "5" || User.GetClaimValue("TipoUsuario").ToString() == "1") && !User.IsInAnyRoles("Aprobacion"))
+            {
+                <li class="@Html.IsSelected(controller: "Reportes")">
+                    <a href="@Url.Action("Entregas", "Reportes")"><i class="fa fa-table"></i> <span class="nav-label">Reporte de Nutriciones</span></a>
+                </li>
+
+            }
+
+@if (User.GetClaimValue("TipoUsuario").ToString() == "7" || User.GetClaimValue("TipoUsuario").ToString() == "1")
+{
+            @*<li class="@Html.IsSelected(controller: "AprobacionNutriciones")">
+                <a href="@Url.Action("Index", "AprobacionNutriciones")"><i class="fa fa-check-square-o"></i> <span class="nav-label">Aprobación de Nutriciones</span></a>
+            </li>*@
+}
+@if (User.GetClaimValue("TipoUsuario").ToString() == "6" || User.GetClaimValue("TipoUsuario").ToString() == "1")
+{
+    if (User.IsInAnyRoles("InterpretacionLectura", "InterpretacionEscritura", "InterpretacionAdmin"))
+    {
+        <li class="@Html.IsSelected(controller: "PedidosManuales")" id="manuales">
+            <a href="@Url.Action("Index", "PedidosManuales")"><i class="fa fa-diamond"> </i> <span class="nav-label">Pedidos Manuales</span></a>
+        </li>
+    }
+
+    if (User.IsInAnyRoles("PedidosLectura", "PedidosEscritura", "PedidosAdmin"))
+    {
+            <li class="@Html.IsSelected(controller: "Produccion2")">
+                <a href="@Url.Action("Index", "Produccion", new { estatusId = 0 })"><i class="fa fa-paste"></i> <span class="nav-label">Pedidos</span></a>
+            </li>
+    }
+
+    if (User.IsInAnyRoles("InterpretacionLectura", "InterpretacionEscritura", "InterpretacionAdmin"))
+    {
+            <li class="@Html.IsSelected(controller: "Produccion2")">
+                <a href="@Url.Action("Index", "Produccion", new { estatusId = 4 })" data-toggle="tooltip" title="Interpretación" data-placement="right" ><i class="fa fa-edit" ></i> <span class="nav-label">Interpretación</span></a>
+            </li>
+    }
+    if (User.IsInAnyRoles("LiberacionLectura", "LiberacionEscritura", "LiberacionAdmin"))
+    {
+        <li class="@Html.IsSelected(controller: "Produccion2")">
+            <a href="@Url.Action("Index", "Produccion", new { estatusId = 15 })" title="Liberación"><i class="fa fa-repeat"></i> <span class="nav-label">Liberación</span></a>
+        </li>
+    }
+    if (User.IsInAnyRoles("EtiquetaLectura", "EtiquetaEscritura", "EtiquetaAdmin"))
+    {
+            <li class="@Html.IsSelected(controller: "Produccion2")">
+                <a href="@Url.Action("Index", "Produccion", new { estatusId = 6 })" title="Calidad de Etiqueta"><i  class="fa fa-picture-o">  </i> <span class="nav-label">Calidad de Etiqueta</span></a>
+            </li>
+    }
+    if (User.IsInAnyRoles("ProduccionLectura", "ProduccionEscritura", "ProduccionAdmin"))
+    {
+            <li class="@Html.IsSelected(controller: "Produccion2")">
+                <a href="@Url.Action("Index", "Produccion", new { estatusId = 7 })" title="Producción"><i class="fa fa-flask"></i> <span class="nav-label">Producción</span></a>
+            </li>
+    }
+    if (User.IsInAnyRoles("PTLectura", "PTEscritura", "PTAdmin"))
+    {
+            <li class="@Html.IsSelected(controller: "Produccion2")">
+                <a href="@Url.Action("Index", "Produccion", new { estatusId = 8 })" title="Control de calidad PT"><i class="fa fa-magic"></i> <span class="nav-label">Control de calidad PT</span></a>
+            </li>
+    }
+    if (User.IsInAnyRoles("EmpaqueLectura", "EmpaqueEscritura", "EmpaqueAdmin"))
+    {
+            <li class="@Html.IsSelected(controller: "Produccion2")">
+                <a href="@Url.Action("Index", "Produccion", new { estatusId = 9 })" title="Empaque"><i class="fa fa-shopping-cart"></i> <span class="nav-label">Empaque</span></a>
+            </li>
+    }
+
+    if (User.IsInAnyRoles("SACLectura", "SACEscritura", "SACAdmin"))
+    {
+        <li class="@Html.IsSelected(controller: "Produccion2")">
+            <a href="@Url.Action("Index", "Produccion", new { estatusId = 16 })" title="SAC"><i class="fa fa-repeat"></i> <span class="nav-label">SAC</span></a>
+        </li>
+    }
+
+   
+
+    if (User.IsInAnyRoles("FacturacionLectura", "FacturacionEscritura", "FacturacionAdmin"))
+    {
+            <li class="@Html.IsSelected(controller: "Produccion2")">
+                <a href="@Url.Action("Index", "Produccion", new { estatusId = 10 })" title="Facturación"><i class="fa fa-laptop"></i> <span class="nav-label">Facturación</span></a>
+            </li>
+    }
+    if (User.IsInAnyRoles("CartaRutaLectura", "CartaRutaEscritura", "CartaRutaAdmin"))
+    {
+        <li class="@Html.IsSelected(controller: "Produccion2")">
+            <a href="@Url.Action("Index", "Produccion", new { estatusId = 17 })" title="Carta de Ruta"><i class="fa fa-car"></i> <span class="nav-label">Carta de Ruta</span></a>
+        </li>
+    }
+    if (User.IsInAnyRoles("ConductorLectura", "ConductorEscritura", "ConductorAdmin"))
+    {
+            <li class="@Html.IsSelected(controller: "Produccion2")">
+                <a href="@Url.Action("Index", "Produccion", new { estatusId = 11 })" title="Despacho"><i class="fa fa-car"></i> <span class="nav-label">Despacho</span></a>
+            </li>
+    }
+    if (User.IsInAnyRoles("ClienteLectura", "ClienteEscritura", "ClienteAdmin"))
+    {
+            <li class="@Html.IsSelected(controller: "Produccion2")">
+                <a href="@Url.Action("Index", "Produccion", new { estatusId = 12 })" title="En Ruta"><i class="fa fa-check"></i> <span class="nav-label">En Ruta</span></a>
+            </li>
+    }
+
+    if (User.IsInAnyRoles("IncidenciasLectura", "IncidenciasEscritura", "IncidenciasAdmin"))
+    {
+        <li class="@Html.IsSelected(controller: "Produccion2")">
+            <a href="@Url.Action("Index", "Produccion", new { estatusId = 14 })" title="Incidencias"><i class="fa fa-repeat"></i> <span class="nav-label">Incidencias</span></a>
+        </li>
+    }
+
+ 
+
+
+}
+@if (User.GetClaimValue("Incidencias").ToString() == "4" || User.GetClaimValue("TipoUsuario").ToString() == "5" || User.GetClaimValue("TipoUsuario").ToString() == "1")
+{
+            @*<li class="@Html.IsSelected(controller: "RecepcionNutriciones")">
+                <a href="@Url.Action("Index", "RecepcionNutriciones")"><i class="fa fa-file-o"></i> <span class="nav-label">Recepción de Nutriciones</span></a>
+            </li>*@
+}
+
+                                    @if (User.IsInAnyRoles("AdministracionLectura", "AdministracionEscritura", "AdministracionAdmin"))
+            {
+
+                                        <li class="@Html.IsSelected(controller: "Administracion")">
+                                            <a href="#"><i class="fa fa-cog"></i> <span class="nav-label" data-i18n="nav.graphs">Administración</span><span class="fa arrow"></span></a>
+
+                                            <ul class="nav nav-second-level collapse @Html.IsSelected(controller: "Administracion", cssClass: "in")">
+                                                <li class="@Html.IsSelected(action: "Usuarios")"><a href="@Url.Action("Usuarios", "Administracion")">Usuarios</a></li>
+                                                <li class="@Html.IsSelected(controller: "Medicamentos")"><a href="@Url.Action("Index", "Medicamentos")">Medicamentos</a></li>
+                                                <li class="@Html.IsSelected(controller: "MedicamentosRangos")"><a href="@Url.Action("Index", "MedicamentosRangos")">Componentes</a></li>
+                                                <li class="@Html.IsSelected(controller: "TipoMedicamentos")"><a href="@Url.Action("Index", "TipoMedicamentos")">Tipos Medicamentos</a></li>
+                                                <li class="@Html.IsSelected(controller: "MedicamentosGrupos")"><a href="@Url.Action("Index", "MedicamentosGrupos")">Grupos de Medicamentos</a></li>
+                                                <li class="@Html.IsSelected(controller: "EstadosNutricions")"><a href="@Url.Action("Index", "EstadosNutricions")">Estados Nutrición</a></li>
+                                                <li class="@Html.IsSelected(controller: "NutricionesCalculos")"><a href="@Url.Action("Index", "NutricionesCalculos")">Nutriciones Calculos</a></li>
+                                                <li class="@Html.IsSelected(controller: "PedidosManuales")"><a href="@Url.Action("Reportes", "PedidosManuales")">Reportes</a></li>
+                                                <li class="@Html.IsSelected(controller: "ARSs")"><a href="@Url.Action("Index", "ARSs")">ARS</a></li>
+                                                <li class="@Html.IsSelected(controller: "Personal")"><a href="@Url.Action("Index", "Personal")">Personal</a></li>
+                                                <li class="@Html.IsSelected(controller: "Unidades")"><a href="@Url.Action("Index", "Unidades")">Unidades</a></li>
+                                                <li class="@Html.IsSelected(controller: "Pacientes")"><a href="@Url.Action("Index", "Pacientes")">Pacientes</a></li>
+                                                <li class="@Html.IsSelected(controller: "Doctores")"><a href="@Url.Action("Index", "Doctores")">Doctores</a></li>
+                                                <li class="@Html.IsSelected(controller: "Areas")"><a href="@Url.Action("Index", "Areas")">Áreas</a></li>
+                                                <li class="@Html.IsSelected(controller: "Camas")"><a href="@Url.Action("Index", "Camas")">Camas</a></li>
+                                            </ul>
+
+            </li>
+            }
+        </ul>
+    </div>
+</nav>
+
+@*<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.3/jquery.min.js"></script>
+<script type="text/javascript">
+    $(document).ready(function() {
+        //$("#manuales").mouseover(function() {
+        //    alert("hello");
+        //});
+
+            //$('[data-toggle="tooltip"]').tooltip();
+        
+    });
+</script>*@

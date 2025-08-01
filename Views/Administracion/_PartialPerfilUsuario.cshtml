@@ -1,0 +1,106 @@
+﻿
+@using Nutriciones.Web.Helpers
+@using Nutriciones.Modelo
+
+@model Nutriciones.Web.ViewModels.RegisterViewModel
+
+
+
+
+<div class="animated fadeInDown">
+    <div class="form-horizontal">
+        @Html.ValidationSummary(true)
+
+
+        @Html.HiddenFor(model => model.PerfilUsuario.PerfilUsuarioId)
+
+        <div class="ibox">
+            <div class="ibox-title">
+                <h5>Perfil Usuario</h5>
+                <div class="ibox-tools">
+                    <a class="collapse-link">
+                        <i class="fa fa-chevron-up"></i>
+                    </a>
+                    <a class="fullscreen-link">
+                        <i class="fa fa-expand"></i>
+                    </a>
+                  
+                </div>
+            </div>
+            <div class="ibox-content">
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.PerfilUsuario.Cedula, new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.PerfilUsuario.Cedula, new { htmlAttributes = new { data_mask = "999-9999999-9" }, })
+                        @Html.ValidationMessageFor(model => model.PerfilUsuario.Cedula)
+                    </div>
+                </div>
+
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.PerfilUsuario.Nombres, new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.PerfilUsuario.Nombres)
+                        @Html.ValidationMessageFor(model => model.PerfilUsuario.Nombres)
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.PerfilUsuario.Apellidos, new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.PerfilUsuario.Apellidos)
+                        @Html.ValidationMessageFor(model => model.PerfilUsuario.Apellidos)
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.PerfilUsuario.Correo, new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.PerfilUsuario.Correo)
+                        @Html.ValidationMessageFor(model => model.PerfilUsuario.Correo)
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.PerfilUsuario.Posicion, new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.PerfilUsuario.Posicion)
+                        @Html.ValidationMessageFor(model => model.PerfilUsuario.Posicion)
+                    </div>
+                </div>
+
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.PerfilUsuario.Celular, new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.PerfilUsuario.Celular)
+                        @Html.ValidationMessageFor(model => model.PerfilUsuario.Celular)
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.PerfilUsuario.Telefono, new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.EditorFor(model => model.PerfilUsuario.Telefono)
+                        @Html.ValidationMessageFor(model => model.PerfilUsuario.Telefono)
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    @Html.LabelFor(model => model.PerfilUsuario.PrestadorIdOrArsId, new { @class = "control-label col-md-2" })
+                    <div class="col-md-10">
+                        @Html.DropDownListFor(model => model.PerfilUsuario.PrestadorIdOrArsId, (IEnumerable<SelectListItem>)ViewBag.prestadorIdOrArs, "Seleccione una opción", new { @class = "form-control" })
+                        @Html.ValidationMessageFor(model => model.PerfilUsuario.PrestadorIdOrArsId)
+                    </div>
+                </div>
+
+               
+            </div>
+        </div>
+
+
+            </div>
+
+</div>
+
